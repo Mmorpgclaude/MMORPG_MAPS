@@ -46,9 +46,18 @@ Não há passagem para outro andar
 
 ## Salas de caça (4 a 7)
 
-Chão de **lajes** como as outras salas (areia só nas beiradas) e **colunas com marca de água em volta, coladas na parede**
-(`ci_column`, às vezes `ci_column_broken`; colisão de 1 tile no pé; nenhuma na boca dos túneis nem na beira da água, e afastadas
-umas das outras). O meio de cada sala continua livre para caçar.
+Chão de **lajes** (areia só nas beiradas), **sem pilastras** (o Ricardo achou repetido). No meio de cada sala, um **mosaico
+gasto** de pastilhas (desenhado no `ov`, plano, anda-se por cima; algumas pastilhas faltando), cada um com um desenho, e um
+tema nas beiradas:
+
+| Sala | Mosaico | Tema |
+|---|---|---|
+| Canal Oeste | onda (azul e verde-água) | a grade + **duas bocas de cano** (x 26-27 e 38-39) despejando no canal por canais estreitos, com pontezinhas |
+| Câmara das Comportas | roda (bronze e ferro) | **duas comportas** (x 118-119 e 139-140) e a **água correndo** no canal entre elas (`fx.flow`) |
+| Reservatório Seco Oeste | sol (ouro e terracota) | **lama seca rachada** nas beiradas (no `ov`), a **linha da água antiga** na face da parede e **3 bocas de cano secas** (`ci_spout_dry`) |
+| Reservatório Seco Leste | flor de água (verde-água) | o **desabamento** no canto nordeste: monte de areia (chão tipo 1), **blocos de pedra caídos** (`ci_rock_m`, `ci_rock_s`: as pedras do kit retingidas na cor do arenito; bloqueiam), **feixe de luz** e **areia caindo** do buraco no teto |
+
+O meio de cada sala continua livre para caçar.
 
 ## Luzes
 
@@ -64,7 +73,7 @@ Galeria e na Grande Cisterna.
 
 **Folha própria** `Assets_Cisternas/folha_cisternas.png` (gerada pelo Ricardo com o prompt de `PROMPT_ASSETS_CISTERNAS.md`).
 As peças foram recortadas dela (reduzidas a 1/3–1/4,2 e a 128 cores); o registro (retângulo na folha, escala, tamanho)
-está em `pecas_folha_cisternas.json`. Do kit só ficaram `firepit` e `jar_broken`.
+está em `pecas_folha_cisternas.json`. Do kit só ficaram `firepit`, `jar_broken` e as pedras `rock_m`/`rock_s` (retingidas como `ci_rock_m`/`ci_rock_s`). `ci_spout_dry` é a boca de cano sem a água.
 
 | Peça | Onde | Colisão |
 |---|---|---|
