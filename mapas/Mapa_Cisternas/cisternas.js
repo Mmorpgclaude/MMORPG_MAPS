@@ -52,7 +52,10 @@ function cityCisterns(){
     boca escura de um túnel na rocha (x 128-131), que é a porta para as Grutas Esquecidas (ge). WLR = linha do pé da parede. */
  const GB=GATES.find(g=>g[3]==139),WLR=GB[1],BK0=WLR-9,BK1=WLR;
  for(let y=WLR-7;y<=WLR+1;y++){const t=WLR-y,x0=123+(t>5?2:t>3?1:0),x1=136-(t>5?2:t>3?1:0);for(let x=x0;x<=x1;x++){const i=y*W+x;if(TY[i]!=4){TY[i]=2;Z[i]=7}}}   /* lajes, como o resto da sala */
- for(let y=BK0;y<WLR-7;y++)for(let x=128;x<=131;x++){const i=y*W+x;TY[i]=2;Z[i]=7}   /* o túnel no fundo */
+ for(let y=BK0;y<WLR-7;y++)for(let x=128;x<=131;x++){const i=y*W+x;TY[i]=2;Z[i]=7}
+ /* areia que escorreu do túnel e se espalhou na frente da entrada (em leque, mais fina nas pontas) */
+ for(let y=BK0;y<=WLR-1;y++)for(let x=124;x<=136;x++){const i=y*W+x;if(TY[i]==3||TY[i]==4)continue;const d=Math.hypot((x-129.5)/(1.6+(y-BK0)*.42),(y-BK0)/9);
+  if(d+(hq(x*7,y*3)-.5)*.35<1)TY[i]=1}   /* o túnel no fundo */
  const PONTES=[],ponte=(ax,ay,bx,by)=>{const n=Math.ceil(Math.hypot(bx-ax,by-ay)*2),bb=[1e9,1e9,-1,-1];for(let s2=0;s2<=n;s2++){const x=ax+(bx-ax)*s2/n,y=ay+(by-ay)*s2/n;
   for(let j=-1;j<=0;j++)for(let k=-1;k<=0;k++){const tx=Math.round(x+k),ty=Math.round(y+j),i=ty*W+tx;if(TY[i]==4){TY[i]=0;BR[i]=1;bb[0]=Math.min(bb[0],tx);bb[1]=Math.min(bb[1],ty);bb[2]=Math.max(bb[2],tx);bb[3]=Math.max(bb[3],ty)}}}
   PONTES.push([ax==bx?'v':'h',...bb])};
@@ -255,6 +258,9 @@ function cityCisterns(){
     og.fillStyle='rgb('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+')';og.fillRect(x,y,1,1)}}}
   /* restos de muro: dois altos na frente do recuo (ao lado das comportas) e dois mais baixos lá dentro */
   for(const [w,h,tx2,ty2,sd] of[[40,78,122,WLR,401],[40,72,137,WLR,402],[30,52,124,WLR-4,403],[30,56,135,WLR-4,404]]){const c=stub(w,h,sd);put(c,tx2*T+8-(w>>1),(ty2+1)*T-2);S[ty2*W+tx2]=1}
+  /* duas pilastras da cisterna dos lados da entrada, com uma luz fraca entre elas */
+  for(const [x,f] of[[126,false],[134,true]])aPut('ci_column',x,WLR-6,{bw:0,res:0,flip:f});
+  dark.push([cxp,(WLR-7)*T,90,.55]);
   aRes(120,BK0-2,139,WLR+4)}
  {const cells=[];for(let x=126;x<=134;x++)if(F[BK0*W+x])cells.push(x,BK0);doors.push({m:'ge',cells,x:60*T+8,y:115*T})}
  /* Reservatório Seco Oeste: bocas de cano secas na parede de cima (o reservatório secou) */

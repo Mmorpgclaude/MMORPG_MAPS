@@ -70,6 +70,10 @@ Ricardo (`Assets_Cisternas/referencia_passagem.png`), sem copiar a imagem, só c
 - no fundo, a **boca do túnel em arco** aberta na rocha, com borda de blocos e escura por dentro (no `ov`), e o túnel
   (x 128-131, linhas 19-20) escurecendo.
 
+- **duas pilastras** da cisterna (`ci_column`) dos lados da boca (x 126 e 134, linha 22; bloqueiam o pé), com uma luz fraca
+  entre elas;
+- um **leque de areia** (chão tipo 1) que escorreu do túnel e se espalha na frente da entrada.
+
 O caminho do meio (x 128-131) fica livre.
 
 **Porta:** o fundo do túnel (128-131, 19), campo `doors`, levam às **Grutas Esquecidas** (`ge`), chegando lá em (60, 115).
