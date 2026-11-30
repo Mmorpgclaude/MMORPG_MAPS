@@ -45,9 +45,8 @@ function cityCisterns(){
   for(let j=-1;j<=0;j++)for(let k=-1;k<=0;k++){const tx=Math.round(x+k),ty=Math.round(y+j),i=ty*W+tx;if(TY[i]==4){TY[i]=0;BR[i]=1;bb[0]=Math.min(bb[0],tx);bb[1]=Math.min(bb[1],ty);bb[2]=Math.max(bb[2],tx);bb[3]=Math.max(bb[3],ty)}}}
   PONTES.push([ax==bx?'v':'h',...bb])};
  ponte(80,36,80,68);ponte(54,52,106,52);ponte(31,35,31,42);ponte(129,35,129,42);
- /* no cruzamento das pontes, uma plataforma de pedra (x 76-83, y 46-54) com a escada descendo para o andar de baixo:
-    a boca da escada são os tiles x 78-81, y 48-51 (a linha 51 é a porta; 48-50 bloqueiam) */
- const PLAT=[76,46,83,54],STAIR=[78,48,81,51];
+ /* no cruzamento das pontes, uma plataforma de pedra (x 77-82, y 49-54) com o pilar central da cisterna no meio */
+ const PLAT=[77,49,82,54];
  for(let y=PLAT[1];y<=PLAT[3];y++)for(let x=PLAT[0];x<=PLAT[2];x++){const i=y*W+x;if(TY[i]==4||TY[i]==0){TY[i]=0;BR[i]=1}}
  /* tira bolsões sem ligação com a saída */
  {const seen=new Uint8Array(W*H),q=[(H-2)*W+60];seen[q[0]]=1;while(q.length){const i=q.pop(),x=i%W,y=(i/W)|0;for(const [dx,dy] of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const n=ny*W+nx;if(!seen[n]&&TY[n]!=3&&TY[n]!=4){seen[n]=1;q.push(n)}}}
@@ -108,15 +107,10 @@ function cityCisterns(){
   /* a plataforma: o piso da ponte repetido, mureta nas bordas (aberta onde as pontes chegam) e a escada no meio */
   {const X0=PLAT[0]*T,Y0=PLAT[1]*T,X1=(PLAT[2]+1)*T,Y1=(PLAT[3]+1)*T;
    for(let y=Y0;y<Y1;y+=38)for(let x=X0;x<X1;x+=24){const w=Math.min(24,X1-x),h=Math.min(38,Y1-y);og.drawImage(BV,11,12,w,h,x,y,w,h)}
-   const gapV=x=>x>=79*T-2&&x<81*T+2,gapH=y=>y>=51*T-2&&y<53*T+2;
+   const gapV=x=>x>=79*T-4&&x<81*T+4,gapH=y=>y>=51*T-4&&y<53*T+4;
    for(let y=Y0;y<Y1;y+=8){const h=Math.min(8,Y1-y);if(!gapH(y)){og.drawImage(BV,0,20,9,h,X0-4,y,8,h);og.drawImage(BV,BV.width-9,20,9,h,X1-4,y,8,h)}}
    for(let x=X0-4;x<X1+4;x+=8){const w=Math.min(8,X1+4-x);if(!gapV(x)){og.drawImage(BH,30,0,w,9,x,Y0-5,w,9);og.drawImage(BH,30,BH.height-14,w,14,x,Y1-6,w,14)}}
-   /* a escada: o corredor de degraus descendo (recortado da escada do portal do Templo da Água), com a mureta em volta */
-   const SX=STAIR[0]*T,SY=STAIR[1]*T,SW=(STAIR[2]-STAIR[0]+1)*T,SH=(STAIR[3]-STAIR[1]+1)*T;
-   og.drawImage(ART.ci_stairs,SX,SY,SW,SH);
-   og.fillStyle='rgba(10,6,4,.55)';og.fillRect(SX,SY,SW,5);
-   og.drawImage(BH,30,0,SW,9,SX,SY-8,SW,9);
-   for(let y=SY-4;y<SY+SH;y+=8){const h=Math.min(8,SY+SH-y);og.drawImage(BV,0,20,9,h,SX-7,y,8,h);og.drawImage(BV,BV.width-9,20,9,h,SX+SW-1,y,8,h)}}}
+  }}
  /* ===== objetos: peças prontas do kit, pelo ajudante do Deserto ===== */
  const WA=W,WALKA=i=>F[i]===1,ROADA=i=>RDD[i];
  /* ===== v10.22: ajudante da arte do Deserto (tools/art_ds, folhas do Ricardo). O mesmo texto vai nos três geradores do
@@ -184,9 +178,12 @@ function cityCisterns(){
  for(let k=3;k<=6;k++){const h=HALLS[k];torch(Math.round(h[0]-h[2]*.55),Math.round(h[1]-h[3]*.62));torch(Math.round(h[0]+h[2]*.55),Math.round(h[1]-h[3]*.62),{flip:true});
   roots(Math.round(h[0]+h[2]*(k%2?.2:-.2)),Math.round(h[1]-h[3]*.9),k<5?'ci_roots':'ci_roots_s');
   aScat(['jar_broken','ci_column_broken'],2,700+k,(x,y)=>{const e=Math.hypot((x-h[0])/h[2],(y-h[1])/h[3]);return e>.85&&e<1.05},{bw:0,road:0})}
- /* a escada da plataforma: o fundo da boca bloqueia, a linha de baixo é a porta para o andar de baixo (ci2, ainda não feito) */
- for(let y=STAIR[1];y<STAIR[3];y++)for(let x=STAIR[0]-0;x<=STAIR[2];x++)S[y*W+x]=1;aRes(PLAT[0],PLAT[1],PLAT[2],PLAT[3]);
- const doors=[{m:'ci2',cells:[78,51,79,51,80,51,81,51],x:80*T,y:110*T}];dark.push([80*T,50*T,70,.6]);
+ /* o pilar central da cisterna no meio da plataforma (bloqueia 2 × 2; dá a volta pelos lados), com o feixe de luz da grelha
+    caindo em cima; e colunas quebradas afundadas na água, com a água batendo nelas (fx.sunk) */
+ {const c=ART.ci_column;put(mkA('ci_column'),80*T-(c.width>>1),53*T);for(const [x,y] of[[79,51],[80,51],[79,52],[80,52]])S[y*W+x]=1;
+  aRes(PLAT[0],PLAT[1],PLAT[2],PLAT[3]);dark.push([80*T,51*T,90,.6])}
+ for(const [x,y,f] of[[66,47,0],[97,58,1],[70,58,0]]){if(TY[y*W+x]!=4)continue;const c0=mkA('ci_column_broken',!!f),h=Math.round(c0.height*.68),c=mk(c0.width,h);
+  c.getContext('2d').drawImage(c0,0,0);const yb=(y+1)*T-4;put(c,x*T+8-(c.width>>1),yb);fx.sunk.push([x*T+8,yb-3,c.width])}   /* só a parte de cima: o pé fica embaixo da água */
  /* Coração da Cisterna: a sala final — a Deusa da Água na parede do fundo, despejando o jarro na nascente; colunas e tochas */
  {let yt=3;while(yt<14&&!(F[yt*W+79]&&F[yt*W+80]&&F[yt*W+81]))yt++;const c=ART.ci_statue,ty=Math.max(yt+1,13);aPut('ci_statue',80,ty,{bw:2,br:2,res:1,m:0});
   const e=last();fx.fall.push([e.x+Math.round(c.width*.77),e.y-Math.round(c.height*.67),e.y-Math.round(c.height*.36)]);dark.push([80*T,ty*T-40,120,.8])}
@@ -206,5 +203,4 @@ function cityCisterns(){
  return {gen:{data:genD,ov:oc.toDataURL('image/png')},W,H,floor:fc.toDataURL('image/png'),S,ents:ents.map(e=>({x:e.x,y:e.y,z:e.z,sw:e.sw,sh:e.sh,lb:e.lb,url:e.img.toDataURL('image/png')})),fx,dark,
   zones:{names:zn,z:Z},
   /* saída: a borda sul (colunas 56-63) volta para o Acampamento dos Nômades, na frente da porta (px) */
-  doors,
   portals:{trig:[{k:'edge',m:'cm',x:61*16+8,y:89*16}],cells:[56,57,58,59,60,61,62,63].flatMap(x=>[x,H-1,0])}}}
