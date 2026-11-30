@@ -48,11 +48,14 @@ cactos) só na beirada. Ruas e brechas na muralha ligam tudo.
 
 ## Masmorra
 
-Perto da muralha sul, por dentro, fica o **Templo da Água**: um prédio de arenito (tiles x 53-69, y 78-83) com o **portal antigo
-esculpido** (`ruin_gate_open`: o `ruin_gate` do kit com o vão limpo, sem a areia) na fachada sul, com uma **escada descendo
-para o escuro** desenhada no vão (no `ov`; é só desenho, a porta é plana), duas colunas e dois obeliscos dos lados, dois braseiros
-acesos e uma rua de lajes ligando à rua central. A porta são os tiles do vão (60-62, 84), campo `doors`, e leva às
-**Cisternas da Cidade** (`ci`), chegando lá em (60, 115).
+Perto da muralha sul, por dentro, fica o **Templo da Água**: um prédio de arenito (tiles x 53-69, y 78-83) com o **portal do
+templo** (`templo_portal`, 136 × 126 px) na fachada sul. A peça foi **recortada da imagem de referência do Ricardo**
+(`Assets_Cidade/referencia_templo_agua.png`, reduzida a 1/3 e a 128 cores) e já traz a **escada descendo para o escuro**, os
+degraus de fora e as **duas tochas de parede** (com luz `dark` em cada uma). Dos lados: duas colunas (x 55 e 67), dois
+obeliscos (x 53 e 69), dois braseiros acesos (x 57 e 65, linha 88), pedras (bloqueiam), jarros e tufos de capim seco
+(`dry_tuft`, o `dry_grass` do kit em 45 %, não bloqueia). Uma rua de lajes liga o portal à rua central e desce até os braseiros.
+Colisão do portal: as pilastras (x 57-59 e 63-65, linhas 83-84); o vão é livre. A porta são os tiles do vão (60-62, 84),
+campo `doors`, e leva às **Cisternas da Cidade** (`ci`), chegando lá em (60, 115).
 
 ## Luzes (`dark`) e efeitos (`fx`)
 

@@ -34,7 +34,7 @@ function merchantCity(){
  const CX0=34,CX1=116,CY0=22,CY1=92;
  const MK=[75,50],WELL=[100,74];                                  /* Grande Mercado e Praça do Poço */
  const HC=[[100,33,10,8],[50,77,11,9],[75,10,30,7],[75,107,30,7],[16,57,12,18],[132,90,12,12]];  /* áreas de caça [x,y,rx,ry] */
- const ROADS=[[[149,50],[134,50],[116,50],[36,50]],[[75,24],[75,90]],[[75,80],[61,84]],[[116,50],[100,60],[100,74]],[[75,90],[75,104]],[[75,22],[75,12]],[[34,50],[22,55]]];
+ const ROADS=[[[149,50],[134,50],[116,50],[36,50]],[[75,24],[75,90]],[[75,80],[61,84]],[[61,85],[61,88]],[[116,50],[100,60],[100,74]],[[75,90],[75,104]],[[75,22],[75,12]],[[34,50],[22,55]]];
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const ins=x>=CX0-2&&x<=CX1+2&&y>=CY0-2&&y<=CY1+2;if(ins)continue;
   if(HC.some(h=>Math.hypot((x-h[0])/h[2],(y-h[1])/h[3])<1.15))continue;if(Math.abs(y-50)<5&&x>110)continue;solid(x,y,2)}
  for(const L of ROADS)carve(L,3,3);
@@ -183,29 +183,17 @@ function merchantCity(){
  const last=()=>ents[ents.length-1];
  const doors=[];
  {const og=oc.getContext('2d');let gx=61*T+8;const gb=85*T;
-  for(let k=0;k<7;k++){og.fillStyle='rgba(16,10,6,'+(.3+k*.11)+')';og.beginPath();og.ellipse(gx,gb-36,24-k*2,28-k*2,0,0,Math.PI*2);og.fill()}
-  /* a escada descendo no vão (desenho no ov, embaixo do portal): degraus de blocos de arenito gastos, com juntas, quinas
-    claras, espelhos escuros e areia acumulada; as paredes do corredor se fecham e tudo escurece com a profundidade */
-  {const P=(r,g,b,x,y)=>{og.fillStyle='rgb('+(r|0)+','+(g|0)+','+(b|0)+')';og.fillRect(x,y,1,1)};
-   const cx=gx+1,yb=gb-24,yt=gb-72,HH=yb-yt,NS=5;
-   for(let y=yt;y<=yb;y++){const t=(yb-y)/HH,dk=Math.pow(1-t,1.5),half=11*(1-.5*t);
-    for(let x=cx-12;x<=cx+12;x++){const dx=x-cx,n=hq(x*7,y*3);let r,g,b;
-     if(Math.abs(dx)>half){/* parede lateral do corredor: blocos com junta, mais escura no fundo */
-      const side=dx<0?1:.8,jt=(Math.floor((y+(dx<0?0:3))/5)+Math.floor(x/6))%2,joint=((y+(dx<0?0:3))%5==0);
-      const k=(joint?.6:.85+.15*n)*side*(.12+.6*dk);r=150*k;g=104*k;b=66*k}
-     else{/* degraus: posição dentro do degrau (0 = quina de cima, 1 = pé do espelho) */
-      const sv=Math.pow(t,.85)*NS,si=Math.floor(sv),f=sv-si,u=1-f;
-      const blk=Math.floor((dx+half+hq(si,5)*6)/(9-t*3)),joint=Math.abs(((dx+half+hq(si,5)*6)%(9-t*3)))<.8;
-      let k;if(u<.16)k=1.18;else if(u<.62)k=.95+.1*hq(blk,si);else k=.58;
-      if(joint&&u>=.16)k*=.75;if(n<.06)k*=.8;if(u<.16&&hq(x,si*11)<.12)k*=.7;
-      k*=.1+.9*dk;r=208*k;g=162*k;b=104*k;
-      if(si<=1&&hq(x>>1,y)<.55-t*2.2&&u<.75){r=224*(.4+.6*dk);g=182*(.4+.6*dk);b=116*(.4+.6*dk)}}
-     P(r,g,b,x,y)}}
-   for(let y=yt-4;y<yt+6;y++)for(let x=cx-12;x<=cx+12;x++){og.fillStyle='rgba(8,5,3,'+(.85-(y-yt+4)*.08)+')';og.fillRect(x,y,1,1)}}
-  aPut('ruin_gate_open',61,84,{bw:3,br:1,cols:[-3,-2,2,3],res:1});   /* o portal com o vão limpo (sem a areia), para a escada aparecer */
-  for(const [x,f] of[[56,false],[66,true]])aPut('column',x,84,{bw:0,res:0,flip:f});
-  for(const [x,f] of[[54,false],[68,true]])aPut('obelisk',x,85,{bw:1,res:0,flip:f});
-  for(const x of[57,65]){aPut('firepit',x,87,{bw:1,res:0});const e=last(),px=e.x+(e.sw>>1),py=e.y-10;fx.fire.push([px,py]);dark.push([px,py,120,1])}
+  /* o portal com a escada descendo: peça recortada da imagem de referência do Ricardo (templo_portal), com as duas tochas
+     de parede desenhadas; o vão da escada fica nos tiles 60-62 da linha 84 (a porta) e os degraus de fora na linha 85 */
+  aPut('templo_portal',61,85,{bw:4,br:2,cols:[-4,-3,-2,2,3,4],res:1,walk:true});last().x-=5;
+  for(let j=0;j<2;j++)for(const i of[-4,-3,-2,2,3,4])S[(84-j)*W+61+i]=1;
+  for(const tx of[938,1018])dark.push([tx,1331,70,.9]);
+  for(const [x,f] of[[55,false],[67,true]])aPut('column',x,84,{bw:0,res:0,flip:f});
+  for(const [x,f] of[[53,false],[69,true]])aPut('obelisk',x,85,{bw:1,res:0,flip:f});
+  for(const x of[57,65]){aPut('firepit',x,88,{bw:1,res:0});const e=last(),px=e.x+(e.sw>>1),py=e.y-10;fx.fire.push([px,py]);dark.push([px,py,120,1])}
+  /* enfeites da referência, só na beirada: pedras (bloqueiam), jarros e capim seco (não bloqueia) */
+  aPut('rock_s',57,85,{res:0});aPut('rock_red2',66,86,{res:0});aPut('jar',54,87,{bw:0,res:0});aPut('jar',68,87,{bw:0,res:0});
+  for(const [x,y] of[[52,86],[58,87],[63,88],[70,86],[59,90],[56,89]])aPut('dry_tuft',x,y,{walk:true,res:0});
   aRes(52,78,70,91);dark.push([gx,gb-28,80,.7]);
   doors.push({m:'ci',cells:[60,84,61,84,62,84],x:60*16+8,y:115*16})}
  const fire=(tx,ty)=>{if(aNear('firepit',tx,ty,{})){const e=last(),x=e.x+(e.sw>>1),y=e.y-10;fx.fire.push([x,y]);dark.push([x,y,110,1])}};
