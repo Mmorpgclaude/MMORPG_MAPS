@@ -184,12 +184,24 @@ function merchantCity(){
  const doors=[];
  {const og=oc.getContext('2d');let gx=61*T+8;const gb=85*T;
   for(let k=0;k<7;k++){og.fillStyle='rgba(16,10,6,'+(.3+k*.11)+')';og.beginPath();og.ellipse(gx,gb-36,24-k*2,28-k*2,0,0,Math.PI*2);og.fill()}
-  /* a escada descendo no vão (desenho no ov, embaixo do portal): degraus de arenito que estreitam e escurecem até sumir */
-  {const P=(c,x,y,w,h)=>{og.fillStyle=c;og.fillRect(x,y,w,h)};const N=8,base=gb-27,top=gb-66;gx+=1;
-   for(let k=0;k<N;k++){const t=k/(N-1),y=Math.round(base-(base-top)*Math.pow(t,.85)),h=Math.max(2,Math.round(6-t*3)),w=Math.round(20-t*8),x=gx-(w>>1),
-     d=1-t*.82,c=(r,g,b)=>'rgb('+((r*d)|0)+','+((g*d)|0)+','+((b*d)|0)+')';
-    P(c(214,178,124),x,y,w,1);P(c(186,148,98),x,y+1,w,Math.max(1,h-3));P(c(120,88,58),x,y+h-2,w,2);P(c(70,48,30),x-1,y,1,h);P(c(70,48,30),x+w,y,1,h)}
-   for(let k=0;k<6;k++){P('rgba(10,6,4,'+(.18+k*.12)+')',gx-11+k,top-6+k*2,22-k*2,6)}gx-=1;}
+  /* a escada descendo no vão (desenho no ov, embaixo do portal): degraus de blocos de arenito gastos, com juntas, quinas
+    claras, espelhos escuros e areia acumulada; as paredes do corredor se fecham e tudo escurece com a profundidade */
+  {const P=(r,g,b,x,y)=>{og.fillStyle='rgb('+(r|0)+','+(g|0)+','+(b|0)+')';og.fillRect(x,y,1,1)};
+   const cx=gx+1,yb=gb-24,yt=gb-72,HH=yb-yt,NS=5;
+   for(let y=yt;y<=yb;y++){const t=(yb-y)/HH,dk=Math.pow(1-t,1.5),half=11*(1-.5*t);
+    for(let x=cx-12;x<=cx+12;x++){const dx=x-cx,n=hq(x*7,y*3);let r,g,b;
+     if(Math.abs(dx)>half){/* parede lateral do corredor: blocos com junta, mais escura no fundo */
+      const side=dx<0?1:.8,jt=(Math.floor((y+(dx<0?0:3))/5)+Math.floor(x/6))%2,joint=((y+(dx<0?0:3))%5==0);
+      const k=(joint?.6:.85+.15*n)*side*(.12+.6*dk);r=150*k;g=104*k;b=66*k}
+     else{/* degraus: posição dentro do degrau (0 = quina de cima, 1 = pé do espelho) */
+      const sv=Math.pow(t,.85)*NS,si=Math.floor(sv),f=sv-si,u=1-f;
+      const blk=Math.floor((dx+half+hq(si,5)*6)/(9-t*3)),joint=Math.abs(((dx+half+hq(si,5)*6)%(9-t*3)))<.8;
+      let k;if(u<.16)k=1.18;else if(u<.62)k=.95+.1*hq(blk,si);else k=.58;
+      if(joint&&u>=.16)k*=.75;if(n<.06)k*=.8;if(u<.16&&hq(x,si*11)<.12)k*=.7;
+      k*=.1+.9*dk;r=208*k;g=162*k;b=104*k;
+      if(si<=1&&hq(x>>1,y)<.55-t*2.2&&u<.75){r=224*(.4+.6*dk);g=182*(.4+.6*dk);b=116*(.4+.6*dk)}}
+     P(r,g,b,x,y)}}
+   for(let y=yt-4;y<yt+6;y++)for(let x=cx-12;x<=cx+12;x++){og.fillStyle='rgba(8,5,3,'+(.85-(y-yt+4)*.08)+')';og.fillRect(x,y,1,1)}}
   aPut('ruin_gate_open',61,84,{bw:3,br:1,cols:[-3,-2,2,3],res:1});   /* o portal com o vão limpo (sem a areia), para a escada aparecer */
   for(const [x,f] of[[56,false],[66,true]])aPut('column',x,84,{bw:0,res:0,flip:f});
   for(const [x,f] of[[54,false],[68,true]])aPut('obelisk',x,85,{bw:1,res:0,flip:f});
