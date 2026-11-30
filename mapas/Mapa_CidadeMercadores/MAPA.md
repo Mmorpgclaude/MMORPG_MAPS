@@ -46,6 +46,12 @@ As quatro áreas de caça de fora (Norte, Oeste, Sul e Sudeste) são ligadas por
 Seis áreas de caça: o meio de cada uma fica livre; enfeites (pedras com colisão, mato seco sem colisão, colunas e
 cactos) só na beirada. Ruas e brechas na muralha ligam tudo.
 
+## Masmorra
+
+Perto da muralha sul, por dentro, há uma **ruína** (bloco de arenito, tiles x 55-67, y 82-85) com uma **boca de pedra** na face
+sul (a peça `passagem_boca.png`, a mesma da passagem do Templo para a Tumba): porta nos tiles (59-63, 86), campo `doors`, que
+leva às **Cisternas da Cidade** (`ci`), chegando lá em (60, 115).
+
 ## Luzes (`dark`) e efeitos (`fx`)
 
 - **Luz:** a fogueira do posto de batedores na estrada (raio 110).
