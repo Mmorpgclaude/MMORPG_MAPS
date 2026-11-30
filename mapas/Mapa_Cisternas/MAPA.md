@@ -63,10 +63,11 @@ O meio de cada sala continua livre para caçar.
 
 Entre as duas comportas da Câmara das Comportas a parede da cisterna desabou e abriu uma **gruta natural** (ideia da
 referência do Ricardo, `Assets_Cisternas/referencia_passagem.png`; a imagem não é copiada). Um recuo na parede (tiles x
-123-136, a partir da linha 26) com a **boca da gruta** no fundo: a entrada de caverna da folha do Acampamento
-(`cave_sand`), **escurecida** para o subsolo (`ci_cave_fundo`, `ci_cave_frente`, `ci_cave_chao`), com entulho da parede caída
-(`ci_rock_m`, `ci_rock_s`, bloqueiam) e raízes descendo por cima. A pedra em volta da boca e as pedrinhas da frente bloqueiam;
-o funil do meio é livre.
+123-136, a partir da linha 26, chão de areia) com a **boca da gruta** no fundo: a entrada de caverna da folha do
+Acampamento (`cave_sand`), **sem as plantinhas secas** e **retingida na cor da areia do chão** (`ci_cave_fundo`,
+`ci_cave_frente`, `ci_cave_chao`), com entulho da parede caída na mesma cor (`ci_sand_m`, `ci_sand_s`: as pedras do kit
+retingidas; bloqueiam). Sem raízes (pedido do Ricardo). A pedra em volta da boca e as pedrinhas da frente bloqueiam; o funil do
+meio é livre.
 
 **Porta:** os tiles da boca (128-132, 26), campo `doors`, levam às **Grutas Esquecidas** (`ge`), chegando lá em (60, 115).
 A saída sul das Grutas volta para cá, na frente da boca: tile (130, 28).

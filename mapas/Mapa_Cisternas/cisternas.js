@@ -51,7 +51,7 @@ function cityCisterns(){
     referência do Ricardo, referencia_passagem.png): um recuo na parede (x 123-136) com a boca da gruta no fundo — a boca é a
     porta para as Grutas Esquecidas (ge). CDR = a fileira da porta. */
  const GB=GATES.find(g=>g[3]==139),CDR=Math.floor((GB[1]*T+10-67)/T)+2;
- for(let y=CDR;y<=GB[1]+1;y++)for(let x=123;x<=136;x++){const i=y*W+x;if(TY[i]==3){TY[i]=0;Z[i]=7}}
+ for(let y=CDR;y<=GB[1]+1;y++)for(let x=123;x<=136;x++){const i=y*W+x;if(TY[i]==3){TY[i]=1;Z[i]=7}}   /* chão de areia no recuo */
  const PONTES=[],ponte=(ax,ay,bx,by)=>{const n=Math.ceil(Math.hypot(bx-ax,by-ay)*2),bb=[1e9,1e9,-1,-1];for(let s2=0;s2<=n;s2++){const x=ax+(bx-ax)*s2/n,y=ay+(by-ay)*s2/n;
   for(let j=-1;j<=0;j++)for(let k=-1;k<=0;k++){const tx=Math.round(x+k),ty=Math.round(y+j),i=ty*W+tx;if(TY[i]==4){TY[i]=0;BR[i]=1;bb[0]=Math.min(bb[0],tx);bb[1]=Math.min(bb[1],ty);bb[2]=Math.max(bb[2],tx);bb[3]=Math.max(bb[3],ty)}}}
   PONTES.push([ax==bx?'v':'h',...bb])};
@@ -228,10 +228,10 @@ function cityCisterns(){
   for(const x of[cx-2,cx-1,cx+2,cx+3])if(F[yt*W+x])S[yt*W+x]=1;aRes(cx-3,yt-1,cx+4,yt+1);dark.push([gx,yb-20,70,.5])}
  /* salas de caça (4 a 7): meio livre; tochas e raízes na parede de cima, jarros quebrados e coluna quebrada só na beirada */
  for(let k=3;k<=6;k++){const h=HALLS[k];torch(Math.round(h[0]-h[2]*.55),Math.round(h[1]-h[3]*.62));torch(Math.round(h[0]+h[2]*.55),Math.round(h[1]-h[3]*.62),{flip:true});
-  roots(Math.round(h[0]+h[2]*(k%2?.2:-.2)),Math.round(h[1]-h[3]*.9),k<5?'ci_roots':'ci_roots_s');
+  if(k!=6)roots(Math.round(h[0]+h[2]*(k%2?.2:-.2)),Math.round(h[1]-h[3]*.9),k<5?'ci_roots':'ci_roots_s');   /* na Câmara das Comportas não (a boca da gruta fica ali) */
   aScat(['jar_broken'],2,700+k,(x,y)=>{const e=Math.hypot((x-h[0])/h[2],(y-h[1])/h[3]);return e>.85&&e<1.05},{bw:0,road:0})}
- /* a boca da gruta (a entrada de caverna da folha do Acampamento, escurecida para o subsolo): o chão de terra em volta (no ov),
-    a pedra em volta da boca e as pedrinhas da frente; a porta é a boca. Em volta, entulho da parede caída e raízes. */
+ /* a boca da gruta (a entrada de caverna de arenito da folha do Acampamento, na cor da areia do chão): o chão de terra em volta (no ov),
+    a pedra em volta da boca e as pedrinhas da frente; a porta é a boca. Em volta, entulho da parede caída. */
  const doors=[];
  {const og=oc.getContext('2d'),g={w:202,h:192,boca:[72,52,147,104],split:116},cx=130*T,x0=Math.round(cx-g.w/2),top=(CDR+1)*T-6-g.boca[3];
   og.drawImage(ART.ci_cave_chao,x0,top);
@@ -244,9 +244,8 @@ function cityCisterns(){
    for(let py=ty*T+8;py<ty*T+16;py++)for(let px=tx*T;px<tx*T+16;px++){const lx=px-x0,ly=py-fy;if(lx>=0&&ly>=0&&lx<g.w&&ly<fh&&q[(ly*g.w+lx)*4+3])c++}
    if(c>40)S[ty*W+tx]=1}
   aRes(tx0-1,CDR-3,tx1+1,Math.ceil((top+g.h)/T));
-  /* entulho da parede da cisterna caída nos cantos do recuo, e raízes descendo por cima da boca */
-  for(const [n,x,y,f] of[['ci_rock_m',123,CDR+2,0],['ci_rock_s',136,CDR+2,1],['ci_rock_s',125,CDR+4,0]]){const i=y*W+x;if(F[i]&&!S[i])aPut(n,x,y,{res:0,flip:!!f})}
-  for(const [n,x,f] of[['ci_roots_s',125,0],['ci_roots',134,1]])aPut(n,x,CDR-2,{walk:true,res:0,bw:0,flip:!!f});
+  /* entulho da parede da cisterna caída nos cantos do recuo */
+  for(const [n,x,y,f] of[['ci_sand_m',123,CDR+2,0],['ci_sand_s',136,CDR+2,1],['ci_sand_s',125,CDR+4,0]]){const i=y*W+x;if(F[i]&&!S[i])aPut(n,x,y,{res:0,flip:!!f})}
   const cells=[];for(let x=mx0;x<=mx1;x++)cells.push(x,CDR);doors.push({m:'ge',cells,x:60*T+8,y:115*T})}
  /* Reservatório Seco Oeste: bocas de cano secas na parede de cima (o reservatório secou) */
  for(const x of[26,33,40]){const p=onWall(x,77);if(p)aPut('ci_spout_dry',p[0],p[1],{walk:true,res:1,bw:0,dy:-8})}

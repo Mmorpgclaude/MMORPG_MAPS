@@ -36,11 +36,11 @@
   "nome": "Cidade dos Mercadores"
  },
  {
-  "id": "ci",
-  "nome": "Cisternas da Cidade"
- },
- {
   "id": "ge",
   "nome": "Grutas Esquecidas"
+ },
+ {
+  "id": "ci",
+  "nome": "Cisternas da Cidade"
  }
 ]
