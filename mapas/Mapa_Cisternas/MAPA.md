@@ -64,11 +64,9 @@ O meio de cada sala continua livre para caçar.
 Entre as duas comportas da Câmara das Comportas a **parede da cisterna desmoronou** — feito a partir da referência do
 Ricardo (`Assets_Cisternas/referencia_passagem.png`), sem copiar a imagem, só com o material da própria área:
 
-- um **recuo de chão de terra** (x 123-136, linhas 21-28), mais escuro para o fundo;
+- um **recuo** (x 123-136, linhas 21-28) com o **mesmo chão de lajes da sala** (pedido do Ricardo);
 - **restos de muro quebrados** dos dois lados (dois altos ao lado das comportas, dois mais baixos lá dentro), feitos com os
   blocos de pedra das pontes (`ci_bridge_v`), topo quebrado em degraus e borda escura (objetos, bloqueiam o pé);
-- **montes de entulho** de blocos encostados neles e **pedras soltas** (`ci_rubble_m`, `ci_rubble_s`: as rochas da área
-  escurecidas), dos dois lados do caminho (bloqueiam); pedaços de bloco espalhados no chão (no `ov`);
 - no fundo, a **boca do túnel em arco** aberta na rocha, com borda de blocos e escura por dentro (no `ov`), e o túnel
   (x 128-131, linhas 19-20) escurecendo.
 
