@@ -47,13 +47,12 @@ function cityCisterns(){
  /* e, nas salas de cima: duas bocas de cano no Canal Oeste (x 26-27 e 38-39) e a segunda comporta da Câmara das Comportas (x 118-119) */
  for(const [cx,nm,ys] of[[60,'ci_spout',52],[69,'ci_gate',52],[90,'ci_grate',52],[99,'ci_spout',52],[26,'ci_spout',38],[38,'ci_spout',38],[118,'ci_gate',38]]){let yw=ys;while(yw>30&&TY[(yw-1)*W+cx]==4)yw--;
   let yt=yw;while(yt>3&&TY[(yt-1)*W+cx]!=3&&TY[(yt-1)*W+cx+1]!=3)yt--;for(let y=yt;y<yw;y++){setW(cx,y);setW(cx+1,y)}GC.push([cx,yt,nm])}
- /* Câmara das Comportas: entre as duas comportas corre um muro de pedra da cisterna (o mesmo material das pontes), e ele
-    está quebrado no meio (ideia da referência do Ricardo): pelo rombo entra-se numa fenda na rocha (x 128-132) cujo fundo é a
-    porta para as Grutas Esquecidas (ge). WLR = a linha do pé do muro (o chão começa nela). */
- const GB=GATES.find(g=>g[3]==139),WLR=GB[1],BK0=WLR-6,BK1=WLR+1;
- for(let x=121;x<=138;x++){for(let y=BK0;y<WLR;y++){const i=y*W+x;if(TY[i]!=4){TY[i]=3;Z[i]=0}}for(let y=WLR;y<=WLR+1;y++){const i=y*W+x;if(TY[i]==3){TY[i]=2;Z[i]=7}}}
- for(let y=BK0;y<WLR;y++){const w=y<BK0+2?1:2;for(let x=130-w;x<=130+w;x++){const i=y*W+x;TY[i]=0;Z[i]=7}}
- for(let y=WLR;y<=WLR+2;y++)for(let x=127;x<=133;x++)if(hq(x,y*3)<.55&&TY[y*W+x]!=4)TY[y*W+x]=1;   /* poeira e areia do desmoronamento */
+ /* Câmara das Comportas: entre as duas comportas a parede da cisterna desmoronou (ideia da referência do Ricardo, feita com o
+    material da própria área): um recuo de terra (x 123-136, linhas WLR-7 a WLR) entre restos de muro e entulho, e no fundo a
+    boca escura de um túnel na rocha (x 128-131), que é a porta para as Grutas Esquecidas (ge). WLR = linha do pé da parede. */
+ const GB=GATES.find(g=>g[3]==139),WLR=GB[1],BK0=WLR-9,BK1=WLR;
+ for(let y=WLR-7;y<=WLR+1;y++){const t=WLR-y,x0=123+(t>5?2:t>3?1:0),x1=136-(t>5?2:t>3?1:0);for(let x=x0;x<=x1;x++){const i=y*W+x;if(TY[i]!=4){TY[i]=0;Z[i]=7}}}
+ for(let y=BK0;y<WLR-7;y++)for(let x=128;x<=131;x++){const i=y*W+x;TY[i]=0;Z[i]=7}   /* o túnel no fundo */
  const PONTES=[],ponte=(ax,ay,bx,by)=>{const n=Math.ceil(Math.hypot(bx-ax,by-ay)*2),bb=[1e9,1e9,-1,-1];for(let s2=0;s2<=n;s2++){const x=ax+(bx-ax)*s2/n,y=ay+(by-ay)*s2/n;
   for(let j=-1;j<=0;j++)for(let k=-1;k<=0;k++){const tx=Math.round(x+k),ty=Math.round(y+j),i=ty*W+tx;if(TY[i]==4){TY[i]=0;BR[i]=1;bb[0]=Math.min(bb[0],tx);bb[1]=Math.min(bb[1],ty);bb[2]=Math.max(bb[2],tx);bb[3]=Math.max(bb[3],ty)}}}
   PONTES.push([ax==bx?'v':'h',...bb])};
@@ -232,34 +231,46 @@ function cityCisterns(){
  for(let k=3;k<=6;k++){const h=HALLS[k];torch(Math.round(h[0]-h[2]*.55),Math.round(h[1]-h[3]*.62));torch(Math.round(h[0]+h[2]*.55),Math.round(h[1]-h[3]*.62),{flip:true});
   if(k!=6)roots(Math.round(h[0]+h[2]*(k%2?.2:-.2)),Math.round(h[1]-h[3]*.9),k<5?'ci_roots':'ci_roots_s');   /* na Câmara das Comportas não (a boca da gruta fica ali) */
   aScat(['jar_broken'],2,700+k,(x,y)=>{const e=Math.hypot((x-h[0])/h[2],(y-h[1])/h[3]);return e>.85&&e<1.05},{bw:0,road:0})}
- /* o muro quebrado: as pedras do muro são o piso de blocos das pontes (ci_bridge_v), com a mureta das pontes (ci_bridge_h) no
-    topo, escurecendo para o pé; no meio o muro caiu (as pontas quebradas em degraus, com a borda escura) e mostra a fenda
-    escura; pedaços do próprio muro caídos no chão (no ov) e três blocos grandes caídos (objetos, bloqueiam) */
+ /* o desmoronamento, feito com as pedras da própria cisterna (os blocos das pontes, ci_bridge_v/ci_bridge_h) e a rocha da caverna:
+    restos de muro quebrados dos lados do recuo, montes de entulho de blocos encostados neles (bloqueiam), pedaços soltos no
+    chão de terra (no ov) e, no fundo, a boca do túnel em arco, escura, aberta na rocha */
  const doors=[];
- {const og=oc.getContext('2d'),BV=ART.ci_bridge_v,BH=ART.ci_bridge_h,yl=WLR*T,MH=64,X0=121*T-4,MW=18*T+8,cxp=130*T+8;
-  /* a fenda escurece para o fundo */
-  for(let y=BK0*T;y<yl;y+=2){const a=.95-.6*(y-BK0*T)/(yl-BK0*T);for(let x=127;x<=133;x++){const t=TY[Math.floor(y/T)*W+x];if(t==3||t==4)continue;og.fillStyle='rgba(8,5,4,'+a.toFixed(2)+')';og.fillRect(x*T,y,T,2)}}
-  /* o muro inteiro numa tela à parte */
-  const [wc,,wq]=cmCv(MW,MH);
-  for(let y=6;y<MH;y+=38)for(let x=0;x<MW;x+=24)wq.drawImage(BV,11,12,24,38,x+((y/38|0)%2?12:0)-12,y,24,38);
-  for(let x=0;x<MW;x+=30)wq.drawImage(BH,30,0,30,10,x,0,30,10);
-  for(let y=10;y<MH;y++){wq.fillStyle='rgba(20,12,8,'+(.05+.45*(y-10)/(MH-10)).toFixed(2)+')';wq.fillRect(0,y,MW,1)}
-  wq.fillStyle='rgba(20,12,8,.8)';wq.fillRect(0,MH-2,MW,2);
-  /* pedaços do muro caídos: recortes da própria tela (antes de abrir o rombo) */
-  const chunk=(w,h,k)=>{const [c,,q]=cmCv(w+2,h+3);const sx=8+(hq(k,331)*(MW-w-16)|0),sy=8+(hq(k,332)*(MH-h-10)|0);
-   q.fillStyle='rgb(40,28,20)';q.fillRect(0,1,w+2,h+2);q.drawImage(wc,sx,sy,w,h,1,0,w,h);q.fillStyle='rgba(255,240,210,.18)';q.fillRect(1,0,w,1);return c};
-  const big=[chunk(20,15,1),chunk(17,13,2),chunk(22,14,3)];
-  for(let k=0;k<22;k++){const w=6+(hq(k,321)*8|0),h=4+(hq(k,322)*5|0),c=chunk(w,h,k+10),x=Math.round(cxp-60+hq(k,323)*120),y=Math.round(yl+4+hq(k,324)*40);
-   if(Math.abs(x-cxp)<12)continue;const t=TY[Math.floor(y/T)*W+Math.floor(x/T)];if(t==3||t==4)continue;og.fillStyle='rgba(10,6,4,.35)';og.fillRect(x+1,y+h+1,w+1,2);og.drawImage(c,x,y)}
-  /* o rombo: no meio o muro some; dos lados as pontas quebradas descem em degraus */
-  const id=wq.getImageData(0,0,MW,MH),d=id.data,keep=new Uint8Array(MW*MH);
-  for(let x=0;x<MW;x++){const dd=Math.abs(X0+x-cxp);let top=0;if(dd<38)top=MH;else if(dd<66){top=Math.round(MH*(1-(dd-38)/28)/6)*6+((hq(x>>2,341)*3|0)-1)*3}
-   for(let y=0;y<MH;y++)keep[y*MW+x]=y>=top?1:0}
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const o=(y*MW+x)*4;if(!keep[y*MW+x]){d[o+3]=0;continue}
-   const edge=(x>0&&!keep[y*MW+x-1])||(x<MW-1&&!keep[y*MW+x+1])||(y>0&&!keep[(y-1)*MW+x]);if(edge){d[o]=38;d[o+1]=26;d[o+2]=18}}
-  wq.putImageData(id,0,0);og.drawImage(wc,X0,yl-MH);
-  /* três blocos grandes do muro caídos na frente (bloqueiam) */
-  for(const [c,tx,ty] of[[big[0],126,WLR+1],[big[1],134,WLR+1],[big[2],127,WLR+3]]){const i=ty*W+tx;if(!F[i])continue;put(c,tx*T+8-(c.width>>1),(ty+1)*T-2);S[i]=1}
+ {const og=oc.getContext('2d'),BV=ART.ci_bridge_v,BH=ART.ci_bridge_h,yl=WLR*T,cxp=130*T;
+  /* textura de blocos da cisterna, numa tela grande, para recortar */
+  const [tx,,tq]=cmCv(96,96);for(let y=0;y<96;y+=38)for(let x=-12;x<96;x+=24)tq.drawImage(BV,11,12,24,38,x+((y/38|0)%2?12:0),y,24,38);tq.fillStyle='rgba(34,22,14,.32)';tq.fillRect(0,0,96,96);
+  /* um resto de muro: blocos da cisterna, topo quebrado em degraus, borda escura, escurece para o pé */
+  const stub=(w,h,sd)=>{const [c,,q]=cmCv(w,h);q.drawImage(tx,(hq(sd,1)*40)|0,(hq(sd,2)*40)|0,w,h,0,0,w,h);
+   const d=q.getImageData(0,0,w,h),D=d.data,top=[];for(let x=0;x<w;x++){const k=Math.floor(x/6);top[x]=Math.round((hq(k,sd)*.55+(x<w/2?.0:.12))*h/6)*6+(x%6==0?1:0)}
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const o=(y*w+x)*4;if(y<top[x]){D[o+3]=0;continue}const k=.62+.38*(1-y/h)*(x<3?1.15:1)*(x>w-3?.8:1);
+    const e=y==top[x]||x==0||x==w-1||(x>0&&y<top[x-1])||(x<w-1&&y<top[x+1]);if(e){D[o]=40;D[o+1]=28;D[o+2]=20}else{D[o]*=k;D[o+1]*=k;D[o+2]*=k}}
+   q.putImageData(d,0,0);return c};
+  /* um monte de entulho: pedaços de bloco empilhados, os de baixo maiores */
+  const pile=(w,h,sd)=>{const [c,,q]=cmCv(w,h),P=[];for(let k=0;k<22;k++){const u=hq(k,sd)*2-1,v=hq(k,sd+1),hy=Math.sqrt(Math.max(0,1-u*u));
+    const bw=7+(hq(k,sd+2)*9|0),bh=5+(hq(k,sd+3)*6|0),x=Math.round(w/2+u*(w/2-bw/2-1)-bw/2),y=Math.round(h-2-bh-v*hy*(h-bh-4));P.push([x,y,bw,bh,k])}
+   P.sort((a,b)=>a[1]+a[3]-b[1]-b[3]);
+   for(const [x,y,bw,bh,k] of P){const dk=.55+.45*(y+bh)/h;q.fillStyle='rgb(30,20,14)';q.fillRect(x-1,y-1,bw+2,bh+2);q.drawImage(tx,(hq(k,sd+4)*70)|0,(hq(k,sd+5)*70)|0,bw,bh,x,y,bw,bh);
+    q.fillStyle='rgba(16,10,6,'+(1-dk).toFixed(2)+')';q.fillRect(x,y,bw,bh);q.fillStyle='rgba(255,236,200,.18)';q.fillRect(x,y,bw,1);q.fillRect(x,y,1,bh);q.fillStyle='rgba(16,10,6,.35)';q.fillRect(x,y+bh-2,bw,2)}return c};
+  /* chão de terra do recuo, um pouco mais escuro no fundo */
+  for(let y=(WLR-7)*T;y<yl+8;y+=2){const a=.1+.45*Math.max(0,(yl-y))/(7*T);for(let x=122;x<=137;x++){const t=TY[Math.floor(y/T)*W+x];if(t==3||t==4)continue;og.fillStyle='rgba(30,20,12,'+a.toFixed(2)+')';og.fillRect(x*T,y,T,2)}}
+  /* o túnel escurece para o fundo */
+  for(let y=BK0*T;y<(WLR-7)*T+8;y+=2){const a=.97-.4*(y-BK0*T)/((WLR-7-BK0)*T);for(let x=127;x<=132;x++){const t=TY[Math.floor(y/T)*W+x];if(t==3||t==4)continue;og.fillStyle='rgba(6,4,3,'+a.toFixed(2)+')';og.fillRect(x*T,y,T,2)}}
+  /* a boca em arco na rocha, por cima da entrada do túnel: escuro dentro, borda de pedra mais clara */
+  {const ay=(WLR-7)*T+6,ah=46,aw=34;for(let y=ay-ah-6;y<ay;y++)for(let x=cxp-aw-6;x<=cxp+aw+6;x++){const yy=ay-y,w=(yy>ah-aw?aw*Math.sqrt(Math.max(0,1-((yy-(ah-aw))/aw)**2)):aw)+(hq(x>>1,y>>1)-.5)*3,dd=Math.abs(x-cxp);
+   if(dd<w){const e=Math.min(1,(w-dd)/10);og.fillStyle='rgb('+((10+40*(1-e))|0)+','+((7+28*(1-e))|0)+','+((5+20*(1-e))|0)+')';og.fillRect(x,y,1,1)}
+   else if(dd<w+9&&yy<ah+9){const rim=dd-w,u=((x-cxp+60)%12+12)%12,v=((y+ (Math.floor((x-cxp+60)/12)%2?4:0))%8+8)%8;let c=[128,94,64];
+    if(u==0||v==0)c=[44,30,20];else if(rim<1.5||yy>ah+7)c=[44,30,20];else{const k=.8+.3*hq(x>>2,y>>2);c=c.map(t=>t*k)}
+    og.fillStyle='rgb('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+')';og.fillRect(x,y,1,1)}}}
+  /* pedaços soltos no chão do recuo e na frente */
+  for(let k=0;k<26;k++){const w=5+(hq(k,321)*7|0),h=4+(hq(k,322)*4|0),x=Math.round(cxp-100+hq(k,323)*200),y=Math.round(yl-90+hq(k,324)*130);
+   if(Math.abs(x-cxp)<18)continue;const t=TY[Math.floor(y/T)*W+Math.floor(x/T)];if(t==3||t==4)continue;
+   og.fillStyle='rgba(10,6,4,.35)';og.fillRect(x+1,y+h+1,w+1,2);og.fillStyle='rgb(38,26,18)';og.fillRect(x-1,y-1,w+2,h+2);og.drawImage(tx,(hq(k,325)*70)|0,(hq(k,326)*70)|0,w,h,x,y,w,h);og.fillStyle='rgba(255,236,200,.16)';og.fillRect(x,y,w,1)}
+  /* restos de muro: dois altos na frente do recuo (ao lado das comportas) e dois mais baixos lá dentro */
+  for(const [w,h,tx2,ty2,sd] of[[40,78,122,WLR,401],[40,72,137,WLR,402],[30,52,124,WLR-4,403],[30,56,135,WLR-4,404]]){const c=stub(w,h,sd);put(c,tx2*T+8-(w>>1),(ty2+1)*T-2);S[ty2*W+tx2]=1}
+  /* montes de entulho encostados nos muros, dos dois lados do caminho (bloqueiam) */
+  for(const [w,h,tx2,ty2,sd] of[[52,34,125,WLR-1,411],[52,32,134,WLR-1,412],[42,28,125,WLR-6,413],[42,28,134,WLR-6,414],[34,22,124,WLR+1,415]]){const c=pile(w,h,sd);put(c,tx2*T+8-(w>>1),(ty2+1)*T-2);
+   for(let x=tx2-1;x<=tx2+1;x++)if(F[ty2*W+x])S[ty2*W+x]=1}
+  /* pedras soltas do desmoronamento (as rochas da área, escurecidas) na frente dos montes */
+  for(const [n,tx2,ty2,f] of[['ci_rubble_m',126,WLR-2,0],['ci_rubble_s',133,WLR-2,1],['ci_rubble_s',124,WLR-5,1],['ci_rubble_m',135,WLR-5,1],['ci_rubble_s',126,WLR+1,0]]){const i=ty2*W+tx2;if(F[i]){aPut(n,tx2,ty2,{res:0,flip:!!f})}}
   aRes(120,BK0-2,139,WLR+4)}
  {const cells=[];for(let x=126;x<=134;x++)if(F[BK0*W+x])cells.push(x,BK0);doors.push({m:'ge',cells,x:60*T+8,y:115*T})}
  /* Reservatório Seco Oeste: bocas de cano secas na parede de cima (o reservatório secou) */

@@ -14,7 +14,7 @@
 
 ## Entrada e saída
 
-- **Entra:** pela **parede quebrada** da Câmara das Comportas das Cisternas (`ci`), tiles (127-132, 22) de lá (campo `doors`).
+- **Entra:** pela **parede quebrada** da Câmara das Comportas das Cisternas (`ci`), tiles (128-131, 19) de lá (campo `doors`).
   Chega aqui em **(60, 115)**.
 - **Sai:** pela **borda sul, colunas 56-63**: `{k:'edge', m:'ci', x:2088, y:504}` — volta para as Cisternas, no tile
   (130, 31), na frente da parede quebrada.

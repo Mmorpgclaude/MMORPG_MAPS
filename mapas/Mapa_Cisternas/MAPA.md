@@ -61,15 +61,21 @@ O meio de cada sala continua livre para caçar.
 
 ## Passagem para as Grutas Esquecidas (`ge`)
 
-Entre as duas comportas da Câmara das Comportas corre um **muro de pedra da cisterna** (linha 28), feito com o próprio
-material da área: o piso de blocos das pontes (`ci_bridge_v`) como pedras do muro e a mureta das pontes (`ci_bridge_h`) no
-topo, escurecendo para o pé (desenhado no `ov`, sobre a rocha, onde não se anda). **No meio o muro caiu** (ideia da
-referência do Ricardo, sem copiar a imagem): as pontas quebradas descem em degraus, com a borda escura, e o rombo mostra uma
-**fenda escura na rocha** (x 128-132, linhas 22-27). **Pedaços do próprio muro** estão caídos no chão em frente (no `ov`) e três
-blocos grandes caídos bloqueiam; um pouco de areia do desmoronamento no chão. As tochas da sala ficam presas no muro.
+Entre as duas comportas da Câmara das Comportas a **parede da cisterna desmoronou** — feito a partir da referência do
+Ricardo (`Assets_Cisternas/referencia_passagem.png`), sem copiar a imagem, só com o material da própria área:
 
-**Porta:** a fileira do fundo da fenda (129-131, 22), campo `doors`, levam às **Grutas Esquecidas** (`ge`), chegando lá em (60, 115).
-A saída sul das Grutas volta para cá, na frente da fenda: tile (130, 31).
+- um **recuo de chão de terra** (x 123-136, linhas 21-28), mais escuro para o fundo;
+- **restos de muro quebrados** dos dois lados (dois altos ao lado das comportas, dois mais baixos lá dentro), feitos com os
+  blocos de pedra das pontes (`ci_bridge_v`), topo quebrado em degraus e borda escura (objetos, bloqueiam o pé);
+- **montes de entulho** de blocos encostados neles e **pedras soltas** (`ci_rubble_m`, `ci_rubble_s`: as rochas da área
+  escurecidas), dos dois lados do caminho (bloqueiam); pedaços de bloco espalhados no chão (no `ov`);
+- no fundo, a **boca do túnel em arco** aberta na rocha, com borda de blocos e escura por dentro (no `ov`), e o túnel
+  (x 128-131, linhas 19-20) escurecendo.
+
+O caminho do meio (x 128-131) fica livre.
+
+**Porta:** o fundo do túnel (128-131, 19), campo `doors`, levam às **Grutas Esquecidas** (`ge`), chegando lá em (60, 115).
+A saída sul das Grutas volta para cá, na frente do desmoronamento: tile (130, 31).
 
 ## Luzes
 
