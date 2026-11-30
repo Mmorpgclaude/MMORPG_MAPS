@@ -24,10 +24,12 @@ Nada de bichos vivos, de abutres no céu (`fx.bird` fica vazio) nem de ossadas d
 | Borda | Faixa | Leva para | Gatilho |
 |---|---|---|---|
 | **Leste** | linhas **46-54** (9 tiles, o padrão do Deserto) | Al-Sahrah (`dq`) | `{k:'edge', m:'dq', x:24, dy:0}` |
+| **Oeste** | linhas **46-54** | Cidade dos Mercadores (`cm`) | `{k:'edge', m:'cm', x:2360, dy:0}` |
 
 **Em Al-Sahrah é preciso abrir um portão na muralha oeste, na mesma faixa (linhas 46-54 da borda oeste)**, deslocamento 0.
 O Ricardo escolheu essa ligação (a cidade é murada e hoje não tem saída para o oeste).
-Norte, sul e oeste são fechados (dunas altas, `M = 2`).
+
+Norte e sul são fechados (dunas altas, `M = 2`). A passagem oeste leva à Cidade dos Mercadores (`cm`), com uma placa.
 
 ## Áreas (zonas)
 

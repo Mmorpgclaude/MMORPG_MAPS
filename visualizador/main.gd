@@ -358,6 +358,11 @@ func _crossing(tx: int, ty: int) -> bool:
 			var t: Dictionary = M.portals.trig[int(C[i + 2])]
 			if ids.has(t.m) and t.has("x") and t.has("y"):
 				load_map(t.m, Vector2(t.x, t.y)); return true
+			# passagem de borda entre áreas abertas: x fixo e a mesma linha (dy) ou y fixo e a mesma coluna (dx)
+			if ids.has(t.m) and t.has("x") and t.has("dy"):
+				load_map(t.m, Vector2(t.x, player.position.y + float(t.dy) * T)); return true
+			if ids.has(t.m) and t.has("y") and t.has("dx"):
+				load_map(t.m, Vector2(player.position.x + float(t.dx) * T, t.y)); return true
 	return false
 
 func _show_menu(lista: Array) -> void:

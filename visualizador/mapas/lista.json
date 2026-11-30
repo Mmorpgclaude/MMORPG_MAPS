@@ -16,10 +16,6 @@
   "nome": "Lago Subterrâneo"
  },
  {
-  "id": "nd",
-  "nome": "Acampamento dos Nômades"
- },
- {
   "id": "ga",
   "nome": "Gruta do Arco Vermelho"
  },
@@ -30,5 +26,13 @@
  {
   "id": "tr",
   "nome": "Tumba do Rei da Areia"
+ },
+ {
+  "id": "cm",
+  "nome": "Cidade dos Mercadores"
+ },
+ {
+  "id": "nd",
+  "nome": "Acampamento dos Nômades"
  }
 ]
