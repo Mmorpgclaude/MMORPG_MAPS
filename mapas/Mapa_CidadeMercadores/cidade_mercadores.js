@@ -41,6 +41,8 @@ function merchantCity(){
  /* areia fora dos muros: o deserto avança só nas pontas (dunas altas nos cantos do mapa) */
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const ins=x>=CX0-3&&x<=CX1+3&&y>=CY0-3&&y<=CY1+3;if(ins)continue;const d=vn(x*16,y*16,120,29);
   if(d>.66&&!HC.some(h=>Math.hypot((x-h[0])/h[2],(y-h[1])/h[3])<1.05)&&ROADS.every(L=>L.every((p,k)=>k==0||(()=>{const [ax,ay]=L[k-1],[bx,by]=p,t=Math.max(0,Math.min(1,((x-ax)*(bx-ax)+(y-ay)*(by-ay))/((bx-ax)**2+(by-ay)**2||1)));return Math.hypot(x-ax-t*(bx-ax),y-ay-t*(by-ay))>4})())))solid(x,y,2)}
+ /* caminhos de areia por fora da muralha ligando as áreas de caça (pedido do Ricardo): Oeste ↔ Norte, Oeste ↔ Sul, Sul ↔ Sudeste */
+ carve([[16,44],[18,30],[28,17],[46,10]],3.4,11);carve([[16,70],[18,86],[30,99],[50,106]],3.4,12);carve([[100,107],[114,104],[127,96]],3.4,13);
  /* areia que entrou na cidade: montes baixos encostados na muralha, por dentro */
  for(let y=CY0+2;y<=CY1-2;y++)for(let x=CX0+2;x<=CX1-2;x++){const dw=Math.min(x-CX0-2,CX1-2-x,y-CY0-2,CY1-2-y),d=vn(x*16,y*16,60,31);
   if(dw<2+d*3&&d>.55&&Math.abs(y-50)>5&&Math.abs(x-75)>5)solid(x,y,2)}

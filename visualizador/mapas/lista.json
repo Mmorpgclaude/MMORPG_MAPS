@@ -28,11 +28,11 @@
   "nome": "Tumba do Rei da Areia"
  },
  {
-  "id": "cm",
-  "nome": "Cidade dos Mercadores"
- },
- {
   "id": "nd",
   "nome": "Acampamento dos Nômades"
+ },
+ {
+  "id": "cm",
+  "nome": "Cidade dos Mercadores"
  }
 ]

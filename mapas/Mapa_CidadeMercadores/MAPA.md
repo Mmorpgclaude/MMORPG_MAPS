@@ -40,6 +40,9 @@ com a estrada de areia até a borda e uma placa "Cidade dos Mercadores". Norte, 
 | 10 | Dunas do Oeste, **caça** | fora dos muros, a oeste (pela brecha da muralha oeste) |
 | 11 | Ruínas do Sudeste, **caça** | fora dos muros, a sudeste |
 
+As quatro áreas de caça de fora (Norte, Oeste, Sul e Sudeste) são ligadas por **caminhos de areia por fora da muralha**
+(Oeste ↔ Norte, Oeste ↔ Sul, Sul ↔ Sudeste), formando um anel em volta da cidade.
+
 Seis áreas de caça: o meio de cada uma fica livre; enfeites (pedras com colisão, mato seco sem colisão, colunas e
 cactos) só na beirada. Ruas e brechas na muralha ligam tudo.
 
