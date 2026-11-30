@@ -44,6 +44,12 @@ dar a volta pela margem. Mais raízes nas paredes, mais feixes de luz das grelha
 Não há passagem para outro andar
 (o Ricardo preferiu enfeites).
 
+## Salas de caça (4 a 7)
+
+Chão de **lajes** como as outras salas (areia só nas beiradas) e **colunas com marca de água em volta, coladas na parede**
+(`ci_column`, às vezes `ci_column_broken`; colisão de 1 tile no pé; nenhuma na boca dos túneis nem na beira da água, e afastadas
+umas das outras). O meio de cada sala continua livre para caçar.
+
 ## Luzes
 
 Escura (no visualizador: `escuro` 0,62): tochas nas paredes, a fogueira da Chegada e luz entrando por grelhas do teto na

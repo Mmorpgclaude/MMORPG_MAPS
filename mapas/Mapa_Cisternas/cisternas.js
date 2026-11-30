@@ -19,7 +19,7 @@ function cityCisterns(){
  const zn=['Cisternas da Cidade','Chegada','Galeria das Colunas','Grande Cisterna','Reservatório Seco Oeste','Reservatório Seco Leste','Canal Oeste','Câmara das Comportas','Coração da Cisterna'];
  /* ===== grade: rocha em tudo, os salões e os túneis são escavados ===== */
  const TY=new Uint8Array(W*H).fill(3),SL=new Uint8Array(W*H);
- const HALLS=[[60,110,10,6,1,1],[80,92,21,9,2,1],[80,52,33,21,3,1],[33,90,19,15,4,0],[127,90,19,15,5,0],[31,40,19,16,6,0],[129,40,19,16,7,0],[80,14,20,7,8,1]];   /* [x, y, rx, ry, zona, lajes] */
+ const HALLS=[[60,110,10,6,1,1],[80,92,21,9,2,1],[80,52,33,21,3,1],[33,90,19,15,4,1],[127,90,19,15,5,1],[31,40,19,16,6,1],[129,40,19,16,7,1],[80,14,20,7,8,1]];   /* [x, y, rx, ry, zona, lajes] */
  const TUN=[[60,118,60,110,4],[60,110,80,92,4],[80,92,80,52,4],[60,92,33,90,4],[100,92,127,90,4],[33,90,31,40,4],[127,90,129,40,4],[54,48,31,40,4],[106,48,129,40,4],[80,36,80,14,3.6]];       /* túneis entre os salões: [x0, y0, x1, y1, largura] */
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=x*16,Y=y*16;
   for(const [hx,hy,rx,ry,zz,sl] of HALLS){const e=Math.hypot((x-hx)/rx,(y-hy)/ry)+(vn(X,Y,46,110)-.5)*.42;if(e<1){TY[y*W+x]=0;Z[y*W+x]=zz;if(sl&&e<.86)SL[y*W+x]=1}}}
@@ -191,7 +191,11 @@ function cityCisterns(){
  /* salas de caça (4 a 7): meio livre; tochas e raízes na parede de cima, jarros quebrados e coluna quebrada só na beirada */
  for(let k=3;k<=6;k++){const h=HALLS[k];torch(Math.round(h[0]-h[2]*.55),Math.round(h[1]-h[3]*.62));torch(Math.round(h[0]+h[2]*.55),Math.round(h[1]-h[3]*.62),{flip:true});
   roots(Math.round(h[0]+h[2]*(k%2?.2:-.2)),Math.round(h[1]-h[3]*.9),k<5?'ci_roots':'ci_roots_s');
-  aScat(['jar_broken','ci_column_broken'],2,700+k,(x,y)=>{const e=Math.hypot((x-h[0])/h[2],(y-h[1])/h[3]);return e>.85&&e<1.05},{bw:0,road:0})}
+  /* colunas com marca de água em volta, coladas na parede (o meio fica livre); pula a boca dos túneis e a beira da água */
+  const PC=[];  for(let a=0;a<16;a++){const t=a/16*6.283+.2,x=Math.round(h[0]+Math.cos(t)*h[2]*.84),y=Math.round(h[1]+Math.sin(t)*h[3]*.8),i=y*W+x;
+   let ok=F[i]&&!S[i]&&!AUSE[i]&&!BR[i]&&RDD[i]>=3.5;for(let j=-1;j<=1&&ok;j++)for(let q=-1;q<=1;q++){const n=(y+j)*W+x+q;if(TY[n]==4||BR[n])ok=false}
+   if(ok&&PC.every(([px,py])=>Math.abs(px-x)>2||Math.abs(py-y)>6)){PC.push([x,y]);aPut(a%5==3?'ci_column_broken':'ci_column',x,y,{bw:0,res:1})}}
+  aScat(['jar_broken'],2,700+k,(x,y)=>{const e=Math.hypot((x-h[0])/h[2],(y-h[1])/h[3]);return e>.85&&e<1.05},{bw:0,road:0})}
  /* o pilar central da cisterna no meio da plataforma (bloqueia 2 × 2; dá a volta pelos lados), com o feixe de luz da grelha
     caindo em cima; e colunas quebradas afundadas na água, com a água batendo nelas (fx.sunk) */
  {const c=ART.ci_column;put(mkA('ci_column'),80*T-(c.width>>1),53*T);for(const [x,y] of[[79,51],[80,51],[79,52],[80,52]])S[y*W+x]=1;
