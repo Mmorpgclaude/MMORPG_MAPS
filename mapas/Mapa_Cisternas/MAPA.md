@@ -33,6 +33,14 @@
 | 7 | Câmara das Comportas (129, 40), **caça** | idem |
 | 8 | Coração da Cisterna (80, 14) | a **sala final** (pronta para um chefão): a nascente, luz azulada vinda do fundo, colunas |
 
+## Escada para o andar de baixo
+
+No cruzamento das pontes da Grande Cisterna há uma **plataforma de pedra** (tiles x 76-83, y 46-54, andável, desenhada no `ov`
+com o piso e a mureta das pontes) e, no meio dela, a **boca de uma escada descendo** (tiles x 78-81, y 48-51). Os degraus são
+recortados da escada do portal do Templo da Água (`ci_stairs`). As linhas 48-50 da boca bloqueiam; a **linha 51 (x 78-81) é
+a porta**, no campo `doors`, para o andar de baixo: id proposto **`ci2`**, que **ainda não existe** — o jogo não deve ligar
+essa porta até o mapa existir (o visualizador ignora porta para mapa que não tem).
+
 ## Luzes
 
 Escura (no visualizador: `escuro` 0,62): tochas nas paredes, a fogueira da Chegada e luz entrando por grelhas do teto na
