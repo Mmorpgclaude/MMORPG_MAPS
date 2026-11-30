@@ -41,13 +41,22 @@ function cityCisterns(){
  const GATES=[];
  for(const [cx,nm] of[[20,'ci_grate'],[139,'ci_gate']]){let yt=36;while(yt>3&&TY[(yt-1)*W+cx]!=3&&TY[(yt-1)*W+cx+1]!=3)yt--;
   for(let y=yt;y<=36;y++){setW(cx,y);setW(cx+1,y)}GATES.push([(cx+1)*T,yt,nm,cx])}
+ /* Grande Cisterna: quatro canais estreitos descem da parede norte até o reservatório — duas bocas de cano (x 60-61 e
+    99-100), a comporta (x 69-70) e a grade (x 90-91); cada canal tem uma pontezinha de pedra perto da parede */
+ const GC=[];
+ for(const [cx,nm] of[[60,'ci_spout'],[69,'ci_gate'],[90,'ci_grate'],[99,'ci_spout']]){let yw=52;while(yw>30&&TY[(yw-1)*W+cx]==4)yw--;
+  let yt=yw;while(yt>3&&TY[(yt-1)*W+cx]!=3&&TY[(yt-1)*W+cx+1]!=3)yt--;for(let y=yt;y<yw;y++){setW(cx,y);setW(cx+1,y)}GC.push([cx,yt,nm])}
  const PONTES=[],ponte=(ax,ay,bx,by)=>{const n=Math.ceil(Math.hypot(bx-ax,by-ay)*2),bb=[1e9,1e9,-1,-1];for(let s2=0;s2<=n;s2++){const x=ax+(bx-ax)*s2/n,y=ay+(by-ay)*s2/n;
   for(let j=-1;j<=0;j++)for(let k=-1;k<=0;k++){const tx=Math.round(x+k),ty=Math.round(y+j),i=ty*W+tx;if(TY[i]==4){TY[i]=0;BR[i]=1;bb[0]=Math.min(bb[0],tx);bb[1]=Math.min(bb[1],ty);bb[2]=Math.max(bb[2],tx);bb[3]=Math.max(bb[3],ty)}}}
   PONTES.push([ax==bx?'v':'h',...bb])};
  ponte(80,36,80,68);ponte(54,52,106,52);ponte(31,35,31,42);ponte(129,35,129,42);
+ for(const [cx,yt] of GC)ponte(cx-1,yt+3,cx+2,yt+3);
  /* no cruzamento das pontes, uma plataforma de pedra (x 77-82, y 49-54) com o pilar central da cisterna no meio */
  const PLAT=[77,49,82,54];
  for(let y=PLAT[1];y<=PLAT[3];y++)for(let x=PLAT[0];x<=PLAT[2];x++){const i=y*W+x;if(TY[i]==4||TY[i]==0){TY[i]=0;BR[i]=1}}
+ /* tira pedaços soltos de rocha (1 tile com chão em volta), que pareciam um pedaço do teto caído no chão */
+ for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(TY[i]!=3)continue;const nb=[TY[i-1],TY[i+1],TY[i-W],TY[i+W]],fl=nb.filter(t=>t!=3);
+  if(fl.length>=3){const d=fl.find(t=>t!=4);TY[i]=d!=null?d:4}}
  /* tira bolsões sem ligação com a saída */
  {const seen=new Uint8Array(W*H),q=[(H-2)*W+60];seen[q[0]]=1;while(q.length){const i=q.pop(),x=i%W,y=(i/W)|0;for(const [dx,dy] of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const n=ny*W+nx;if(!seen[n]&&TY[n]!=3&&TY[n]!=4){seen[n]=1;q.push(n)}}}
   for(let i=0;i<W*H;i++)if(TY[i]!=3&&TY[i]!=4&&!seen[i])TY[i]=3}
@@ -170,7 +179,12 @@ function cityCisterns(){
  for(const [x,y,rr] of[[72,92,130],[88,92,130],[64,52,150],[96,52,150],[80,40,130],[80,64,130]])dark.push([x*T,y*T,rr,.75]);fx.beam.push([72*T,90*T],[88*T,90*T]);
  /* Grande Cisterna: colunas em volta da água (no chão da margem), tochas e raízes */
  for(let k=0;k<12;k++){const t=k/12*6.283,x=Math.round(80+Math.cos(t)*28),y=Math.round(52+Math.sin(t)*17),i=y*W+x;if(F[i]&&!S[i]&&!BR[i]&&Math.abs(x-80)>2&&Math.abs(y-52)>2)aPut(k%3==2?'ci_column_broken':'ci_column',x,y,{bw:0,res:0})}
- for(const [x,y,f] of[[56,36,0],[104,36,1],[66,33,1],[94,33,0]])torch(x,y,{flip:!!f});roots(72,32,'ci_roots');roots(90,32,'ci_roots_s');
+ for(const [x,y,f] of[[56,36,0],[104,36,1],[66,33,1],[94,33,0]])torch(x,y,{flip:!!f});roots(75,32,'ci_roots_s');roots(85,32,'ci_roots');roots(56,38,'ci_roots_s');roots(104,38,'ci_roots');
+ /* as bocas de cano, a comporta e a grade no alto dos canais da Grande Cisterna */
+ for(const [cx,yt,nm] of GC){const c=ART[nm],gx=(cx+1)*T;
+  if(nm=='ci_spout'){const yb=yt*T+14,px=gx-(c.width>>1)-2;put(mkA(nm),px,yb);fx.fall.push([px+22,yb-c.height+30,yb-3])}
+  else{const yb=yt*T+10;put(mkA(nm),gx-(c.width>>1),yb);for(const x of[cx-2,cx-1,cx+2,cx+3])if(F[yt*W+x])S[yt*W+x]=1;dark.push([gx,yb-20,70,.5])}
+  aRes(cx-3,yt-1,cx+4,yt+4)}
  /* a comporta e a grade na parede norte, no alto dos canais que descem (a água já bloqueia; os pés do arco também) */
  for(const [gx,yt,nm,cx] of GATES){const c=ART[nm],yb=yt*T+10;put(mkA(nm),gx-(c.width>>1),yb);
   for(const x of[cx-2,cx-1,cx+2,cx+3])if(F[yt*W+x])S[yt*W+x]=1;aRes(cx-3,yt-1,cx+4,yt+1);dark.push([gx,yb-20,70,.5])}
@@ -194,7 +208,10 @@ function cityCisterns(){
   for(let k=0;k<500&&fx.ripple.length<60;k++){const x=4+hq(k,171)*(W-8)|0,y=4+hq(k,172)*(H-8)|0;if(isW(x,y))fx.ripple.push([x*T+8,y*T+8,hq(k,173)*6.28])}
   for(let k=0;k<500&&fx.drop.length<16;k++){const x=4+hq(k,174)*(W-8)|0,y=4+hq(k,175)*(H-8)|0;if(isW(x,y))fx.drop.push([x*T+8,y*T+8,hq(k,176)*7])}
   for(let k=0;k<500&&fx.mist.length<8;k++){const x=4+hq(k,177)*(W-8)|0,y=4+hq(k,178)*(H-8)|0;if(isW(x,y))fx.mist.push([x*T+8,y*T+8,hq(k,179)*6.28])}
-  fx.beam.push([80*T,46*T])}
+  fx.beam.push([80*T,46*T],[66*T,50*T],[94*T,55*T],[72*T,60*T]);for(const [x,y] of[[66,50],[94,55],[72,60]])dark.push([x*T,y*T,120,.6]);
+  /* Grande Cisterna: névoa mais forte e mais gotas pingando do teto no reservatório */
+  for(let k=0;k<400&&fx.mist.length<18;k++){const x=58+hq(k,181)*44|0,y=42+hq(k,182)*20|0;if(isW(x,y))fx.mist.push([x*T+8,y*T+8,hq(k,183)*6.28])}
+  for(let k=0;k<400&&fx.drop.length<28;k++){const x=58+hq(k,184)*44|0,y=42+hq(k,185)*20|0;if(isW(x,y))fx.drop.push([x*T+8,y*T+8,hq(k,186)*7])}}
  /* poeira no ar e areia escorrendo do teto */
  for(let k=0;k<90;k++){const x=4+hq(k,61)*(W-8)|0,y=4+hq(k,62)*(H-8)|0;if(F[y*W+x])fx.dust.push([x*T+8,y*T+8,hq(k,63)*6.28])}
  for(let k=0;k<200&&fx.sand.length<16;k++){const x=4+hq(k,64)*(W-8)|0,y=4+hq(k,65)*(H-8)|0;if(F[y*W+x]&&!F[(y-1)*W+x])fx.sand.push([x*T+8,y*T-4,hq(k,66)*6.28])}

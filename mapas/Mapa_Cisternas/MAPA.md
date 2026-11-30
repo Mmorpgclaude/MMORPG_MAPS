@@ -38,7 +38,10 @@
 No cruzamento das pontes há uma **plataforma de pedra** (tiles x 77-82, y 49-54, andável, desenhada no `ov` com o piso e a
 mureta das pontes) com o **pilar central da cisterna** (`ci_column`, bloqueia os tiles x 79-80, y 51-52; dá a volta pelos
 lados) e o feixe de luz da grelha do teto caindo em cima. Na água, **três colunas quebradas afundadas** (`ci_column_broken`,
-só a parte de cima, em (66, 47), (97, 58) e (70, 58)), com a água batendo nelas (`fx.sunk`). Não há passagem para outro andar
+só a parte de cima, em (66, 47), (97, 58) e (70, 58)), com a água batendo nelas (`fx.sunk`). Na parede norte, **quatro canais estreitos** descem até o reservatório: duas **bocas de cano** (x 60-61 e 99-100) despejando
+água (`fx.fall`), a **comporta** (x 69-70) e a **grade** (x 90-91); cada canal tem uma pontezinha de pedra perto da parede, para
+dar a volta pela margem. Mais raízes nas paredes, mais feixes de luz das grelhas (4), e névoa e gotas mais fortes sobre a água.
+Não há passagem para outro andar
 (o Ricardo preferiu enfeites).
 
 ## Luzes
