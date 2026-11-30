@@ -49,7 +49,8 @@ cactos) só na beirada. Ruas e brechas na muralha ligam tudo.
 ## Masmorra
 
 Perto da muralha sul, por dentro, fica o **Templo da Água**: um prédio de arenito (tiles x 53-69, y 78-83) com o **portal antigo
-esculpido** (`ruin_gate`) na fachada sul, o vão escuro pintado no `ov`, duas colunas e dois obeliscos dos lados, dois braseiros
+esculpido** (`ruin_gate_open`: o `ruin_gate` do kit com o vão limpo, sem a areia) na fachada sul, com uma **escada descendo
+para o escuro** desenhada no vão (no `ov`; é só desenho, a porta é plana), duas colunas e dois obeliscos dos lados, dois braseiros
 acesos e uma rua de lajes ligando à rua central. A porta são os tiles do vão (60-62, 84), campo `doors`, e leva às
 **Cisternas da Cidade** (`ci`), chegando lá em (60, 115).
 

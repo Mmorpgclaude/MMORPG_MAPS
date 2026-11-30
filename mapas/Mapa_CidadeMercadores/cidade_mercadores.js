@@ -182,9 +182,15 @@ function merchantCity(){
     porta no vão; colunas e obeliscos dos lados, dois braseiros acesos e a praça de lajes na frente. Chega nas Cisternas em (60, 115). */
  const last=()=>ents[ents.length-1];
  const doors=[];
- {const og=oc.getContext('2d'),gx=61*T+8,gb=85*T;
+ {const og=oc.getContext('2d');let gx=61*T+8;const gb=85*T;
   for(let k=0;k<7;k++){og.fillStyle='rgba(16,10,6,'+(.3+k*.11)+')';og.beginPath();og.ellipse(gx,gb-36,24-k*2,28-k*2,0,0,Math.PI*2);og.fill()}
-  aPut('ruin_gate',61,84,{bw:3,br:1,cols:[-3,-2,2,3],res:1});
+  /* a escada descendo no vão (desenho no ov, embaixo do portal): degraus de arenito que estreitam e escurecem até sumir */
+  {const P=(c,x,y,w,h)=>{og.fillStyle=c;og.fillRect(x,y,w,h)};const N=8,base=gb-27,top=gb-66;gx+=1;
+   for(let k=0;k<N;k++){const t=k/(N-1),y=Math.round(base-(base-top)*Math.pow(t,.85)),h=Math.max(2,Math.round(6-t*3)),w=Math.round(20-t*8),x=gx-(w>>1),
+     d=1-t*.82,c=(r,g,b)=>'rgb('+((r*d)|0)+','+((g*d)|0)+','+((b*d)|0)+')';
+    P(c(214,178,124),x,y,w,1);P(c(186,148,98),x,y+1,w,Math.max(1,h-3));P(c(120,88,58),x,y+h-2,w,2);P(c(70,48,30),x-1,y,1,h);P(c(70,48,30),x+w,y,1,h)}
+   for(let k=0;k<6;k++){P('rgba(10,6,4,'+(.18+k*.12)+')',gx-11+k,top-6+k*2,22-k*2,6)}gx-=1;}
+  aPut('ruin_gate_open',61,84,{bw:3,br:1,cols:[-3,-2,2,3],res:1});   /* o portal com o vão limpo (sem a areia), para a escada aparecer */
   for(const [x,f] of[[56,false],[66,true]])aPut('column',x,84,{bw:0,res:0,flip:f});
   for(const [x,f] of[[54,false],[68,true]])aPut('obelisk',x,85,{bw:1,res:0,flip:f});
   for(const x of[57,65]){aPut('firepit',x,87,{bw:1,res:0});const e=last(),px=e.x+(e.sw>>1),py=e.y-10;fx.fire.push([px,py]);dark.push([px,py,120,1])}
