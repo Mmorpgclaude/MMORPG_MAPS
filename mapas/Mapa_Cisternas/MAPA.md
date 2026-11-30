@@ -61,12 +61,14 @@ O meio de cada sala continua livre para caçar.
 
 ## Passagem para as Grutas Esquecidas (`ge`)
 
-Entre as duas comportas da Câmara das Comportas a **parede está quebrada** (pedido do Ricardo, no lugar da boca de
-caverna): uma **fenda irregular** aberta na rocha (x ~126-134 embaixo, estreitando para cima, linhas 22-29), que **escurece
-para o fundo** (no `ov`), com **blocos da parede caídos** no chão em volta (desenhados no `ov`, planos) e montinhos de entulho
-dos lados (`ci_sand_s`, bloqueiam). Sem raízes.
+Entre as duas comportas da Câmara das Comportas corre um **muro de pedra da cisterna** (linha 28), feito com o próprio
+material da área: o piso de blocos das pontes (`ci_bridge_v`) como pedras do muro e a mureta das pontes (`ci_bridge_h`) no
+topo, escurecendo para o pé (desenhado no `ov`, sobre a rocha, onde não se anda). **No meio o muro caiu** (ideia da
+referência do Ricardo, sem copiar a imagem): as pontas quebradas descem em degraus, com a borda escura, e o rombo mostra uma
+**fenda escura na rocha** (x 128-132, linhas 22-27). **Pedaços do próprio muro** estão caídos no chão em frente (no `ov`) e três
+blocos grandes caídos bloqueiam; um pouco de areia do desmoronamento no chão. As tochas da sala ficam presas no muro.
 
-**Porta:** a fileira do fundo da fenda (127-132, 22), campo `doors`, levam às **Grutas Esquecidas** (`ge`), chegando lá em (60, 115).
+**Porta:** a fileira do fundo da fenda (129-131, 22), campo `doors`, levam às **Grutas Esquecidas** (`ge`), chegando lá em (60, 115).
 A saída sul das Grutas volta para cá, na frente da fenda: tile (130, 31).
 
 ## Luzes
