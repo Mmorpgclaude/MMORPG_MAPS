@@ -61,16 +61,13 @@ O meio de cada sala continua livre para caçar.
 
 ## Passagem para as Grutas Esquecidas (`ge`)
 
-Entre as duas comportas da Câmara das Comportas a parede da cisterna desabou e abriu uma **gruta natural** (ideia da
-referência do Ricardo, `Assets_Cisternas/referencia_passagem.png`; a imagem não é copiada). Um recuo na parede (tiles x
-123-136, a partir da linha 26, chão de areia) com a **boca da gruta** no fundo: a entrada de caverna da folha do
-Acampamento (`cave_sand`), **sem as plantinhas secas** e **retingida na mesma cor do monte de pedras ao lado** (`ci_cave_fundo`,
-`ci_cave_frente`, `ci_cave_chao`), com entulho da parede caída na mesma cor (`ci_sand_m`, `ci_sand_s`: as pedras do kit
-retingidas; bloqueiam). Sem raízes (pedido do Ricardo). A pedra em volta da boca e as pedrinhas da frente bloqueiam; o funil do
-meio é livre.
+Entre as duas comportas da Câmara das Comportas a **parede está quebrada** (pedido do Ricardo, no lugar da boca de
+caverna): uma **fenda irregular** aberta na rocha (x ~126-134 embaixo, estreitando para cima, linhas 22-29), que **escurece
+para o fundo** (no `ov`), com **blocos da parede caídos** no chão em volta (desenhados no `ov`, planos) e montinhos de entulho
+dos lados (`ci_sand_s`, bloqueiam). Sem raízes.
 
-**Porta:** os tiles da boca (128-132, 26), campo `doors`, levam às **Grutas Esquecidas** (`ge`), chegando lá em (60, 115).
-A saída sul das Grutas volta para cá, na frente da boca: tile (130, 28).
+**Porta:** a fileira do fundo da fenda (127-132, 22), campo `doors`, levam às **Grutas Esquecidas** (`ge`), chegando lá em (60, 115).
+A saída sul das Grutas volta para cá, na frente da fenda: tile (130, 31).
 
 ## Luzes
 

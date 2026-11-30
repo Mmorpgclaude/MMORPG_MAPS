@@ -3,7 +3,7 @@
    terra escura, raízes grossas descendo do teto, a Entrada com o acampamento de quem abriu a passagem, o Corredor das
    Raízes, CINCO salões largos para caçar (Salão do Eco, Salão Oeste, Grande Gruta, Salão das Estalactites e Salão do
    Sudeste) e, no fundo, a Câmara Funda, com luz entrando por uma fenda do teto.
-   Entrada e saída: a porta da boca da gruta, no fundo da parede desabada da Câmara das Comportas, nas Cisternas da Cidade (ci), no Acampamento leva para cá (chega em (60, 115)); a saída é a borda sul (colunas 56-63),
+   Entrada e saída: a porta da parede quebrada da Câmara das Comportas, nas Cisternas da Cidade (ci), no Acampamento leva para cá (chega em (60, 115)); a saída é a borda sul (colunas 56-63),
    que volta para a frente da porta. Lugar de dentro: tamanho livre (160 × 120).
    Chão: pintor por pixel de caverna (o mesmo nas duas cavernas do Acampamento), espelhado em ge_floor.gdshader.
    gen_data: R = andável, G = distância até o caminho principal × 10, B = tipo do chão × 40
@@ -136,4 +136,4 @@ function forgottenGrottoes(){
  return {gen:{data:genD,ov:oc.toDataURL('image/png')},W,H,floor:fc.toDataURL('image/png'),S,ents:ents.map(e=>({x:e.x,y:e.y,z:e.z,sw:e.sw,sh:e.sh,lb:e.lb,url:e.img.toDataURL('image/png')})),fx,dark,
   zones:{names:zn,z:Z},doors:DOORS,
   /* saída: a borda sul (colunas 56-63) volta para o mapa de cima, na frente da porta (px) */
-  portals:{trig:[{k:'edge',m:'ci',x:130*16+8,y:28*16+8}],cells:[56,57,58,59,60,61,62,63].flatMap(x=>[x,H-1,0])}}}
+  portals:{trig:[{k:'edge',m:'ci',x:130*16+8,y:31*16+8}],cells:[56,57,58,59,60,61,62,63].flatMap(x=>[x,H-1,0])}}}
