@@ -43,7 +43,21 @@ Galeria e na Grande Cisterna.
 - **Chegada:** (60, 113)
 - **Grande Cisterna:** (80, 66)
 
-## Arte (provisória)
+## Arte
 
-Peças do kit em `arte/` (`column`, `column_broken`, `jar`, `jar_broken`, `goods`, `firepit`, `lamppost`). Uma folha própria
-(comportas, grades de ferro, tochas de parede, colunas com marcas de água) deixaria tudo no nível do resto.
+**Folha própria** `Assets_Cisternas/folha_cisternas.png` (gerada pelo Ricardo com o prompt de `PROMPT_ASSETS_CISTERNAS.md`).
+As peças foram recortadas dela (reduzidas a 1/3–1/4,2 e a 128 cores); o registro (retângulo na folha, escala, tamanho)
+está em `pecas_folha_cisternas.json`. Do kit só ficaram `firepit` e `jar_broken`.
+
+| Peça | Onde | Colisão |
+|---|---|---|
+| `ci_torch1`, `ci_torch2` (tochas de parede) | presas na face da parede norte das salas, com luz e brilho (`fx.lamp`) | não (estão na parede) |
+| `ci_roots`, `ci_roots_s` (raízes) | na parede norte da Grande Cisterna e das salas de caça | não |
+| `ci_column`, `ci_column_broken` (colunas com marca de água) | Galeria, Grande Cisterna, Coração; quebrada na beirada das salas de caça | no pé |
+| `ci_spout` (boca de cano) | no alto dos canais da Galeria, despejando água (`fx.fall`) | a água já bloqueia |
+| `ci_gate` (comporta) e `ci_grate` (grade) | na parede norte da Câmara das Comportas (x 139-140) e do Canal Oeste (x 20-21), no alto de um canal estreito novo que desce até o canal da sala | os pés do arco |
+| `ci_bridge_v`, `ci_bridge_h` (pontes de pedra) | desenhadas no `ov` sobre as pontes (as pontas inteiras e o meio repetido); planas, andáveis | não |
+| `ci_statue` (Deusa da Água) | Coração da Cisterna, tile (80, 13), despejando o jarro na nascente (`fx.fall` + `fx.deep`) | 5 × 2 tiles no pé |
+| `ci_chest`, `ci_bedroll`, `ci_lantern`, `ci_pickaxe`, `ci_shovel` | o acampamento abandonado dos exploradores, na Chegada | no pé |
+
+`fx.fall` (novo em `fx_ci.gd`): `[x, y0, y1]`, fios de água caindo com um respingo embaixo.

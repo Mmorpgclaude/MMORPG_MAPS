@@ -36,8 +36,14 @@ function cityCisterns(){
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(Math.hypot((x-80)/23,(y-52)/12.5)+(vn(x*16,y*16,40,140)-.5)*.12<1)setW(x,y)}
  for(let x0=66;x0<=94;x0+=7)for(let y=85;y<=99;y++){if(y>=90&&y<=94)continue;setW(x0,y);setW(x0+1,y)}
  for(const [x0,x1] of[[14,50],[110,146]])for(let x=x0;x<=x1;x++)for(let y=37;y<=39;y++)setW(x,y);
- const ponte=(ax,ay,bx,by)=>{const n=Math.ceil(Math.hypot(bx-ax,by-ay)*2);for(let s2=0;s2<=n;s2++){const x=ax+(bx-ax)*s2/n,y=ay+(by-ay)*s2/n;
-  for(let j=-1;j<=0;j++)for(let k=-1;k<=0;k++){const tx=Math.round(x+k),ty=Math.round(y+j),i=ty*W+tx;if(TY[i]==4){TY[i]=0;BR[i]=1}}}};
+ /* um canal estreito desce da parede norte até o canal de cada sala de cima: sai da grade (Canal Oeste, x 20-21) e da
+    comporta (Câmara das Comportas, x 139-140); GATES guarda [x do meio em px, linha do topo, peça] */
+ const GATES=[];
+ for(const [cx,nm] of[[20,'ci_grate'],[139,'ci_gate']]){let yt=36;while(yt>3&&TY[(yt-1)*W+cx]!=3&&TY[(yt-1)*W+cx+1]!=3)yt--;
+  for(let y=yt;y<=36;y++){setW(cx,y);setW(cx+1,y)}GATES.push([(cx+1)*T,yt,nm,cx])}
+ const PONTES=[],ponte=(ax,ay,bx,by)=>{const n=Math.ceil(Math.hypot(bx-ax,by-ay)*2),bb=[1e9,1e9,-1,-1];for(let s2=0;s2<=n;s2++){const x=ax+(bx-ax)*s2/n,y=ay+(by-ay)*s2/n;
+  for(let j=-1;j<=0;j++)for(let k=-1;k<=0;k++){const tx=Math.round(x+k),ty=Math.round(y+j),i=ty*W+tx;if(TY[i]==4){TY[i]=0;BR[i]=1;bb[0]=Math.min(bb[0],tx);bb[1]=Math.min(bb[1],ty);bb[2]=Math.max(bb[2],tx);bb[3]=Math.max(bb[3],ty)}}}
+  PONTES.push([ax==bx?'v':'h',...bb])};
  ponte(80,36,80,68);ponte(54,52,106,52);ponte(31,35,31,42);ponte(129,35,129,42);
  /* tira bolsões sem ligação com a saída */
  {const seen=new Uint8Array(W*H),q=[(H-2)*W+60];seen[q[0]]=1;while(q.length){const i=q.pop(),x=i%W,y=(i/W)|0;for(const [dx,dy] of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const n=ny*W+nx;if(!seen[n]&&TY[n]!=3&&TY[n]!=4){seen[n]=1;q.push(n)}}}
@@ -84,8 +90,17 @@ function cityCisterns(){
  for(let y=0;y<FH;y++)for(let x=0;x<FW;x++){const c=paint(x,y),o=(y*FW+x)*4;Dd[o]=c[0];Dd[o+1]=c[1];Dd[o+2]=c[2];Dd[o+3]=255}
  fcx.putImageData(im,0,0);
  const [oc,ofc]=cmCv(FW,FH);
- /* passarelas de tábuas (planas, no ov) */
- for(let i=0;i<W*H;i++)if(BR[i]){const x=(i%W)*T,y=((i/W)|0)*T;for(let k=0;k<4;k++){ofc(k%2?'#6a4628':'#8a6038',x,y+k*4,16,4);ofc('#3a2414',x,y+k*4+3,16,1)}}
+ /* pontes de pedra (planas, no ov): a peça da folha (ci_bridge_v / ci_bridge_h) com as pontas inteiras e o meio repetido
+    no comprimento; no cruzamento o piso da vertical cobre as muretas da horizontal */
+ {const og=oc.getContext('2d');const BV=ART.ci_bridge_v,BH=ART.ci_bridge_h;
+  const vert=(x0,y0,y1)=>{const cx=x0-(BV.width>>1),a=16,b=BV.height-18,m=b-a;og.drawImage(BV,0,0,BV.width,a,cx,y0,BV.width,a);
+   let y=y0+a;while(y<y1-18){const h=Math.min(m,y1-18-y);og.drawImage(BV,0,a,BV.width,h,cx,y,BV.width,h);y+=h}og.drawImage(BV,0,b,BV.width,18,cx,y1-18,BV.width,18)};
+  const horz=(x0,x1,yc)=>{const cy=yc-(BH.height>>1)+4,a=14,b=BH.width-14,m=b-a;og.drawImage(BH,0,0,a,BH.height,x0,cy,a,BH.height);
+   let x=x0+a;while(x<x1-14){const w=Math.min(m,x1-14-x);og.drawImage(BH,a,0,w,BH.height,x,cy,w,BH.height);x+=w}og.drawImage(BH,b,0,14,BH.height,x1-14,cy,14,BH.height)};
+  for(const [d,x0,y0,x1,y1] of PONTES)if(d=='v')vert((x0+1)*T,y0*T-10,(y1+1)*T+10);
+  for(const [d,x0,y0,x1,y1] of PONTES)if(d=='h'){horz(x0*T-10,(x1+1)*T+10,(y0+1)*T);
+   for(const [d2,vx0,vy0,vx1,vy1] of PONTES)if(d2=='v'&&vx0>=x0&&vx1<=x1&&vy0<=y0&&vy1>=y1){const ix=(vx0+1)*T-(BV.width>>1)+8,iw=BV.width-16;
+    og.drawImage(BV,8,30,iw,40,ix,(y0+1)*T-20,iw,40)}}}
  /* ===== objetos: peças prontas do kit, pelo ajudante do Deserto ===== */
  const WA=W,WALKA=i=>F[i]===1,ROADA=i=>RDD[i];
  /* ===== v10.22: ajudante da arte do Deserto (tools/art_ds, folhas do Ricardo). O mesmo texto vai nos três geradores do
@@ -119,27 +134,45 @@ function cityCisterns(){
 
  aRes(54,H-10,65,H-1);   /* a saída fica livre */
  const last=()=>ents[ents.length-1];
- const torch=(tx,ty,o={})=>{if(aNear('lamppost',tx,ty,Object.assign({m:0,bw:0,road:1},o))){const e=last(),x=e.x+(o.flip?18:e.sw-18),y=e.z+30;fx.lamp.push([x,y]);dark.push([x,y,120,1])}};
+ /* tocha de parede (ci_torch1/2) e raízes (ci_roots/_s): presas na face da parede norte — no tile de chão mais perto
+    de (tx,ty) que tem rocha logo acima; não bloqueiam (ficam na parede) */
+ const onWall=(tx,ty)=>{for(let d=0;d<=8;d++)for(let j=-d;j<=d;j++)for(let i=-d;i<=d;i++){if(Math.max(Math.abs(i),Math.abs(j))!=d)continue;
+   const x=tx+i,y=ty+j,k=y*W+x;if(x>2&&y>2&&x<W-3&&y<H-3&&F[k]&&!F[k-W]&&!F[k-W-1]&&!F[k-W+1]&&!S[k]&&!AUSE[k]&&!BR[k])return [x,y]}return null};
+ const torch=(tx,ty,o={})=>{const p=onWall(tx,ty);if(!p)return;const c=aPut(o.flip?'ci_torch2':'ci_torch1',p[0],p[1],{walk:true,res:1,bw:0,dy:-12}),e=last(),x=e.x+(c.width>>1),y=e.y-c.height+9;
+  fx.lamp.push([x,y]);dark.push([x,y,120,1])};
+ const roots=(tx,ty,n)=>{const p=onWall(tx,ty);if(p)aPut(n,p[0],p[1],{walk:true,res:1,bw:0,dy:-10})};
  const fire=(tx,ty)=>{if(aNear('firepit',tx,ty,{road:1})){const e=last(),x=e.x+(e.sw>>1),y=e.y-10;fx.fire.push([x,y]);dark.push([x,y,140,1])}};
+ fx.fall=[];
  const HALL=k=>HALLS[k];
  const inHall=(k,f=1)=>(x,y)=>{const h=HALLS[k];return Math.hypot((x-h[0])/h[2],(y-h[1])/h[3])<f};
  const rim=k=>(x,y)=>{const h=HALLS[k],e=Math.hypot((x-h[0])/h[2],(y-h[1])/h[3]);return e>.62&&e<1.1};
- /* Chegada: os exploradores acamparam aqui */
- fire(55,110);aNear('goods',53,107,{});torch(66,107,{flip:true});
- /* Galeria das Colunas: duas fileiras de colunas na beira dos canais, tochas nas paredes */
- for(let x0=66;x0<=94;x0+=7)for(const y of[86,98]){const i=y*W+x0-1;if(F[i]&&!S[i])aPut('column',x0-1,y,{bw:0,res:0})}
- torch(60,88);torch(100,88,{flip:true});
+ /* Chegada: o acampamento abandonado dos exploradores — fogueira, baú aberto, saco de dormir, lampião, picareta e pá */
+ fire(55,110);aNear('ci_chest',53,108,{road:1,bw:0,m:0});aNear('ci_bedroll',58,108,{road:1,bw:0,fit:0});
+ if(aNear('ci_lantern',56,107,{road:1,bw:0,fit:0,m:0})){const e=last();fx.lamp.push([e.x+9,e.y-12]);dark.push([e.x+9,e.y-12,90,.9])}
+ aNear('ci_pickaxe',64,106,{road:1,bw:0,fit:0});aNear('ci_shovel',66,106,{road:1,bw:0,fit:0});torch(66,105,{flip:true});
+ /* Galeria das Colunas: colunas com marca de água na beira dos canais; no alto de cada canal, uma boca de cano na parede
+    despejando água */
+ for(let x0=66;x0<=94;x0+=7)for(const y of[86,98]){const i=y*W+x0-2;if(F[i]&&!S[i])aPut('ci_column',x0-2,y,{bw:0,res:0})}
+ for(let x0=66;x0<=94;x0+=7){let yt=88;while(yt>3&&TY[(yt-1)*W+x0]==4)yt--;if(TY[yt*W+x0]!=4||TY[(yt-1)*W+x0]!=3)continue;
+  const c=ART.ci_spout,px=(x0+1)*T-(c.width>>1)-2,yb=yt*T+14;put(mkA('ci_spout'),px,yb);fx.fall.push([px+22,yb-c.height+30,yb-3])}
+ torch(60,86);torch(100,86,{flip:true});
  /* luz que entra por grelhas do teto na Galeria e na Grande Cisterna */
  for(const [x,y,rr] of[[72,92,130],[88,92,130],[64,52,150],[96,52,150],[80,40,130],[80,64,130]])dark.push([x*T,y*T,rr,.75]);fx.beam.push([72*T,90*T],[88*T,90*T]);
- /* Grande Cisterna: colunas em volta da água (no chão da margem) e tochas */
- for(let k=0;k<12;k++){const t=k/12*6.283,x=Math.round(80+Math.cos(t)*28),y=Math.round(52+Math.sin(t)*17),i=y*W+x;if(F[i]&&!S[i]&&!BR[i]&&Math.abs(x-80)>2&&Math.abs(y-52)>2)aPut(k%3==2?'column_broken':'column',x,y,{bw:0,res:0})}
- for(const [x,y,f] of[[54,40,0],[106,40,1],[54,64,0],[106,64,1]])torch(x,y,{flip:!!f});
- /* salas de caça (4 a 7): meio livre; tochas no alto e jarros quebrados só na beirada */
+ /* Grande Cisterna: colunas em volta da água (no chão da margem), tochas e raízes */
+ for(let k=0;k<12;k++){const t=k/12*6.283,x=Math.round(80+Math.cos(t)*28),y=Math.round(52+Math.sin(t)*17),i=y*W+x;if(F[i]&&!S[i]&&!BR[i]&&Math.abs(x-80)>2&&Math.abs(y-52)>2)aPut(k%3==2?'ci_column_broken':'ci_column',x,y,{bw:0,res:0})}
+ for(const [x,y,f] of[[56,36,0],[104,36,1],[66,33,1],[94,33,0]])torch(x,y,{flip:!!f});roots(72,32,'ci_roots');roots(90,32,'ci_roots_s');
+ /* a comporta e a grade na parede norte, no alto dos canais que descem (a água já bloqueia; os pés do arco também) */
+ for(const [gx,yt,nm,cx] of GATES){const c=ART[nm],yb=yt*T+10;put(mkA(nm),gx-(c.width>>1),yb);
+  for(const x of[cx-2,cx-1,cx+2,cx+3])if(F[yt*W+x])S[yt*W+x]=1;aRes(cx-3,yt-1,cx+4,yt+1);dark.push([gx,yb-20,70,.5])}
+ /* salas de caça (4 a 7): meio livre; tochas e raízes na parede de cima, jarros quebrados e coluna quebrada só na beirada */
  for(let k=3;k<=6;k++){const h=HALLS[k];torch(Math.round(h[0]-h[2]*.55),Math.round(h[1]-h[3]*.62));torch(Math.round(h[0]+h[2]*.55),Math.round(h[1]-h[3]*.62),{flip:true});
-  aScat(['jar_broken','column_broken'],2,700+k,(x,y)=>{const e=Math.hypot((x-h[0])/h[2],(y-h[1])/h[3]);return e>.85&&e<1.05},{bw:0,road:0})}
- /* Coração da Cisterna: a sala final — a nascente no meio (luz azulada vinda do fundo), colunas e tochas */
- for(const x of[66,94])aNear('column',x,12,{bw:0,road:0});torch(62,16);torch(98,16,{flip:true});
- fx.deep=[[80*T,14*T,1,0],[76*T,15*T,1,2],[84*T,13*T,1,4]];dark.push([80*T,14*T,110,.7]);
+  roots(Math.round(h[0]+h[2]*(k%2?.2:-.2)),Math.round(h[1]-h[3]*.9),k<5?'ci_roots':'ci_roots_s');
+  aScat(['jar_broken','ci_column_broken'],2,700+k,(x,y)=>{const e=Math.hypot((x-h[0])/h[2],(y-h[1])/h[3]);return e>.85&&e<1.05},{bw:0,road:0})}
+ /* Coração da Cisterna: a sala final — a Deusa da Água na parede do fundo, despejando o jarro na nascente; colunas e tochas */
+ {let yt=3;while(yt<14&&!(F[yt*W+79]&&F[yt*W+80]&&F[yt*W+81]))yt++;const c=ART.ci_statue,ty=Math.max(yt+1,13);aPut('ci_statue',80,ty,{bw:2,br:2,res:1,m:0});
+  const e=last();fx.fall.push([e.x+Math.round(c.width*.77),e.y-Math.round(c.height*.67),e.y-Math.round(c.height*.36)]);dark.push([80*T,ty*T-40,120,.8])}
+ for(const x of[66,94])aNear('ci_column',x,12,{bw:0,road:0});torch(62,10);torch(98,10,{flip:true});
+ fx.deep=[[80*T,17*T,1,0],[76*T,18*T,1,2],[84*T,17*T,1,4]];dark.push([80*T,17*T,110,.7]);
  /* vida na água: ondinhas e reflexos, gotas pingando do teto, névoa fina sobre a água */
  {const isW=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&TY[y*W+x]==4;
   for(let k=0;k<500&&fx.ripple.length<60;k++){const x=4+hq(k,171)*(W-8)|0,y=4+hq(k,172)*(H-8)|0;if(isW(x,y))fx.ripple.push([x*T+8,y*T+8,hq(k,173)*6.28])}

@@ -2,7 +2,7 @@ extends "res://scripts/fx_base.gd"
 ## Cisternas da Cidade (ci), embaixo da Cidade dos Mercadores: poeira flutuando no ar parado, areia escorrendo das frestas do teto,
 ## o fogo das fogueiras dos exploradores (D.fire, como no fx_dx.gd do kit) e o brilho das lanternas (D.lamp).
 ## Vida no lago: ondinhas e reflexos (D.ripple), gotas pingando do teto e abrindo círculos na água (D.drop), névoa fina sobre
-## a água, mais forte à noite (D.mist), feixes de luz de fendas do teto (D.beam) e a água batendo na estátua afundada (D.statue).
+## a água, mais forte à noite (D.mist), fios de água caindo das bocas de cano e do jarro da Deusa (D.fall [x, y0, y1]), feixes de luz de fendas do teto (D.beam) e a água batendo na estátua afundada (D.statue).
 ## Listas do gerador: D.dust [x, y, fase], D.sand [x, y, fase], D.fire [x, y], D.lamp [x, y].
 
 func _flick(i: float) -> float:
@@ -39,6 +39,16 @@ func _lago() -> void:
 		for j in 5:
 			var u := fmod(tt * 0.25 + j * 0.2 + P[3], 1.0)
 			fr(Color(col.r, col.g, col.b, 0.6 * sin(u * PI) * p), roundi(P[0] + sin(j * 2.3) * 30.0), roundi(P[1] + cos(j * 1.7) * 14.0), 1, 1)
+	# fios de água caindo (bocas de cano e o jarro da Deusa): gotas claras descendo e um respingo embaixo
+	for P in D.get("fall", []):
+		if not inview(P[0], P[2], 60): continue
+		var L: float = P[2] - P[1]
+		for k in 6:
+			var u := fmod(tt * 1.6 + k / 6.0 + P[0] * 0.01, 1.0)
+			fr(Color(0.8, 0.96, 1.0, 0.75 * (1.0 - u * 0.5)), roundi(P[0] + sin(k * 2.1) * 1.5), roundi(P[1] + u * L), 1, 3)
+		for k in 2:
+			var v := fmod(tt * 0.9 + k * 0.5, 1.0)
+			ell(P[0], P[2], 2.0 + v * 7.0, 1.0 + v * 3.0, Color(0.75, 0.92, 1.0, 0.5 * (1.0 - v)), true, 14)
 	# a água batendo nas ruínas afundadas
 	for R in D.get("sunk", []):
 		if not inview(R[0], R[1], 60): continue

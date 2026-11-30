@@ -32,11 +32,11 @@
   "nome": "Acampamento dos Nômades"
  },
  {
-  "id": "ci",
-  "nome": "Cisternas da Cidade"
- },
- {
   "id": "cm",
   "nome": "Cidade dos Mercadores"
+ },
+ {
+  "id": "ci",
+  "nome": "Cisternas da Cidade"
  }
 ]
