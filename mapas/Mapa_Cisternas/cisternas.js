@@ -16,10 +16,10 @@ function cityCisterns(){
  const S=new Array(W*H).fill(0),Z=new Array(W*H).fill(0),ents=[],dark=[];
  const fx={dust:[],sand:[],fire:[],lamp:[],glint:[],ripple:[],drop:[],mist:[],beam:[],statue:null,sunk:[],deep:[]};
  const put=(cv,x,ybase,lb)=>{const e={img:cv,x:Math.round(x),y:ybase,z:ybase-cv.height+2,sw:cv.width,sh:cv.height};if(lb)e.lb=lb;ents.push(e)};
- const zn=['Cisternas da Cidade','Chegada','Galeria das Colunas','Grande Cisterna','Reservatório Seco Oeste','Reservatório Seco Leste','Canal Oeste','Câmara das Comportas','Coração da Cisterna'];
+ const zn=['Cisternas da Cidade','Chegada','Galeria das Colunas','Grande Cisterna','Reservatório Seco Oeste','Reservatório Seco Leste','Canal Oeste','Câmara das Comportas','Coração da Cisterna','Galeria Desabada'];
  /* ===== grade: rocha em tudo, os salões e os túneis são escavados ===== */
  const TY=new Uint8Array(W*H).fill(3),SL=new Uint8Array(W*H);
- const HALLS=[[60,110,10,6,1,1],[80,92,21,9,2,1],[80,52,33,21,3,1],[33,90,19,15,4,1],[127,90,19,15,5,1],[31,40,19,16,6,1],[129,40,19,16,7,1],[80,14,20,7,8,1]];   /* [x, y, rx, ry, zona, lajes] */
+ const HALLS=[[60,110,10,6,1,1],[80,92,21,9,2,1],[80,52,33,21,3,1],[33,90,19,15,4,1],[127,90,19,15,5,1],[31,40,19,16,6,1],[129,40,19,16,7,1],[80,14,20,7,8,1],[131,8,15,5,9,0]];   /* [x, y, rx, ry, zona, lajes] */
  const TUN=[[60,118,60,110,4],[60,110,80,92,4],[80,92,80,52,4],[60,92,33,90,4],[100,92,127,90,4],[33,90,31,40,4],[127,90,129,40,4],[54,48,31,40,4],[106,48,129,40,4],[80,36,80,14,3.6]];       /* túneis entre os salões: [x0, y0, x1, y1, largura] */
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=x*16,Y=y*16;
   for(const [hx,hy,rx,ry,zz,sl] of HALLS){const e=Math.hypot((x-hx)/rx,(y-hy)/ry)+(vn(X,Y,46,110)-.5)*.42;if(e<1){TY[y*W+x]=0;Z[y*W+x]=zz;if(sl&&e<.86)SL[y*W+x]=1}}}
@@ -47,6 +47,13 @@ function cityCisterns(){
  /* e, nas salas de cima: duas bocas de cano no Canal Oeste (x 26-27 e 38-39) e a segunda comporta da Câmara das Comportas (x 118-119) */
  for(const [cx,nm,ys] of[[60,'ci_spout',52],[69,'ci_gate',52],[90,'ci_grate',52],[99,'ci_spout',52],[26,'ci_spout',38],[38,'ci_spout',38],[118,'ci_gate',38]]){let yw=ys;while(yw>30&&TY[(yw-1)*W+cx]==4)yw--;
   let yt=yw;while(yt>3&&TY[(yt-1)*W+cx]!=3&&TY[(yt-1)*W+cx+1]!=3)yt--;for(let y=yt;y<yw;y++){setW(cx,y);setW(cx+1,y)}GC.push([cx,yt,nm])}
+ /* Câmara das Comportas: a parede norte desabou entre as duas comportas (referência do Ricardo, referencia_passagem.png):
+    um recuo com chão de terra e entulho (x 123-136) e, no fundo, a boca de um túnel que sobe até a Galeria Desabada (131, 8).
+    BRx/BRy = canto de cima da peça do chão (px); a peça do arco fica logo acima. */
+ const GB=GATES.find(g=>g[3]==139),BRY=GB[1]*T+10-67,BRX=1955,BR0=Math.floor(BRY/T);
+ for(let y=BR0;y<=GB[1]+1;y++)for(let x=123;x<=136;x++){const i=y*W+x;if(TY[i]==3){TY[i]=0;Z[i]=7}}
+ {const ax=130.5,ay=BR0+1,bx=131,by=8,n=Math.ceil(Math.hypot(bx-ax,by-ay)*2);for(let s2=0;s2<=n;s2++){const x=ax+(bx-ax)*s2/n,y=ay+(by-ay)*s2/n;
+  for(let j=Math.floor(y-3);j<=Math.ceil(y+3);j++)for(let i=Math.floor(x-3);i<=Math.ceil(x+3);i++)if(Math.hypot(i+.5-x,j+.5-y)<=2.3&&TY[j*W+i]==3)TY[j*W+i]=0}}
  const PONTES=[],ponte=(ax,ay,bx,by)=>{const n=Math.ceil(Math.hypot(bx-ax,by-ay)*2),bb=[1e9,1e9,-1,-1];for(let s2=0;s2<=n;s2++){const x=ax+(bx-ax)*s2/n,y=ay+(by-ay)*s2/n;
   for(let j=-1;j<=0;j++)for(let k=-1;k<=0;k++){const tx=Math.round(x+k),ty=Math.round(y+j),i=ty*W+tx;if(TY[i]==4){TY[i]=0;BR[i]=1;bb[0]=Math.min(bb[0],tx);bb[1]=Math.min(bb[1],ty);bb[2]=Math.max(bb[2],tx);bb[3]=Math.max(bb[3],ty)}}}
   PONTES.push([ax==bx?'v':'h',...bb])};
@@ -127,6 +134,11 @@ function cityCisterns(){
     onda (Canal Oeste), roda (Câmara das Comportas), sol (Reservatório Seco Oeste) e flor de água (Reservatório Seco Leste).
     Pastilhas de 4 px com rejunte, algumas faltando; e no Seco Oeste, placas de lama rachada nas beiradas e a linha da água
     antiga na face da parede */
+ /* o chão de terra com o entulho do desabamento (peça ci_brecha_chao, no ov) */
+ oc.getContext('2d').drawImage(ART.ci_brecha_chao,BRX,BRY);
+ /* o túnel escurece para dentro da boca (mais escuro no fundo do arco) e clareia de novo perto da Galeria Desabada */
+ {const og=oc.getContext('2d'),yA=BRY-128;for(let Y=14*T;Y<BRY+8;Y+=2){let a;if(Y>yA+40)a=.5+.42*(BRY+8-Y)/(BRY+8-yA-40);else if(Y>yA)a=.92;else a=.92*(Y-14*T)/(yA-14*T);
+   for(let x=124;x<=137;x++){const t=TY[Math.floor(Y/T)*W+x];if(t==3||t==4)continue;og.fillStyle='rgba(10,6,4,'+a.toFixed(2)+')';og.fillRect(x*T,Y,T,2)}}}
  const MOS=[[31,48,88,'onda'],[129,48,88,'roda'],[33,90,112,'sol'],[127,91,112,'flor']];
  {const og=oc.getContext('2d');
   const C={cr:[198,180,142],te:[52,122,112],tl:[96,170,150],bl:[40,82,112],go:[204,162,64],tc:[172,98,62],dk:[72,52,40],ru:[152,82,42],ir:[62,56,52],wh:[232,224,200]};
@@ -225,6 +237,15 @@ function cityCisterns(){
  for(let k=3;k<=6;k++){const h=HALLS[k];torch(Math.round(h[0]-h[2]*.55),Math.round(h[1]-h[3]*.62));torch(Math.round(h[0]+h[2]*.55),Math.round(h[1]-h[3]*.62),{flip:true});
   roots(Math.round(h[0]+h[2]*(k%2?.2:-.2)),Math.round(h[1]-h[3]*.9),k<5?'ci_roots':'ci_roots_s');
   aScat(['jar_broken'],2,700+k,(x,y)=>{const e=Math.hypot((x-h[0])/h[2],(y-h[1])/h[3]);return e>.85&&e<1.05},{bw:0,road:0})}
+ /* a passagem desabada: o arco com as paredes quebradas (o vão do túnel é transparente); o entulho dos lados bloqueia,
+    o meio (x 127-131) é o caminho */
+ {const c=ART.ci_brecha;put(mkA('ci_brecha'),BRX,BRY);
+  for(let j=0;j<=6;j++){for(let x=122;x<=126;x++)if(F[(BR0+j)*W+x])S[(BR0+j)*W+x]=1;for(let x=132;x<=136;x++)if(F[(BR0+j)*W+x])S[(BR0+j)*W+x]=1}
+  for(let j=7;j<=8;j++)for(let x=122;x<=124;x++)if(F[(BR0+j)*W+x])S[(BR0+j)*W+x]=1;
+  aRes(121,BR0-8,137,BR0+9)}
+ /* Galeria Desabada (sala de caça nova, atrás da passagem): tochas na parede, pedras caídas e raízes só na beirada */
+ torch(122,5);torch(140,5,{flip:true});roots(131,4,'ci_roots');
+ for(const [n,x,y] of[['ci_rock_m',118,10],['ci_rock_s',144,9],['ci_rock_s',121,12]]){const i=y*W+x;if(F[i]&&!S[i])aNear(n,x,y,{road:0,m:0})}
  /* Reservatório Seco Oeste: bocas de cano secas na parede de cima (o reservatório secou) */
  for(const x of[26,33,40]){const p=onWall(x,77);if(p)aPut('ci_spout_dry',p[0],p[1],{walk:true,res:1,bw:0,dy:-8})}
  /* Reservatório Seco Leste: o desabamento — luz e areia caindo do buraco no teto, blocos de pedra caídos no monte de areia */
