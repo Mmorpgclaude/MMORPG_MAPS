@@ -31,7 +31,6 @@
 | 5 | Reservatório Seco Leste (127, 90), **caça** | vazio no meio |
 | 6 | Canal Oeste (31, 40), **caça** | um canal atravessado por uma ponte plana |
 | 7 | Câmara das Comportas (129, 40), **caça** | idem |
-| 9 | Galeria Desabada (131, 8), **caça** | atrás da passagem desabada da Câmara das Comportas; tochas, pedras caídas e raízes só na beirada |
 | 8 | Coração da Cisterna (80, 14) | a **sala final** (pronta para um chefão): a nascente, luz azulada vinda do fundo, colunas |
 
 ## Meio da Grande Cisterna
@@ -60,13 +59,17 @@ tema nas beiradas:
 
 O meio de cada sala continua livre para caçar.
 
-## Passagem desabada (Câmara das Comportas → Galeria Desabada)
+## Passagem para as Grutas Esquecidas (`ge`)
 
-Entre as duas comportas, a parede norte desabou (referência do Ricardo: `Assets_Cisternas/referencia_passagem.png`, recortada
-em escala 0,581): um **recuo** (tiles x 123-136) com o **chão de terra e entulho** (`ci_brecha_chao`, no `ov`) e, no fundo, o
-**arco quebrado** com as paredes e as árvores secas (`ci_brecha`, objeto; o vão do túnel é transparente). Por ele sobe um túnel
-(escurecido no `ov` dentro do arco) até a **Galeria Desabada** (zona 9), uma sala de caça nova em (131, 8). O entulho dos lados
-bloqueia; o caminho é o meio (x 127-131). É um túnel de verdade, sem porta.
+Entre as duas comportas da Câmara das Comportas a parede da cisterna desabou e abriu uma **gruta natural** (ideia da
+referência do Ricardo, `Assets_Cisternas/referencia_passagem.png`; a imagem não é copiada). Um recuo na parede (tiles x
+123-136, a partir da linha 26) com a **boca da gruta** no fundo: a entrada de caverna da folha do Acampamento
+(`cave_sand`), **escurecida** para o subsolo (`ci_cave_fundo`, `ci_cave_frente`, `ci_cave_chao`), com entulho da parede caída
+(`ci_rock_m`, `ci_rock_s`, bloqueiam) e raízes descendo por cima. A pedra em volta da boca e as pedrinhas da frente bloqueiam;
+o funil do meio é livre.
+
+**Porta:** os tiles da boca (128-132, 26), campo `doors`, levam às **Grutas Esquecidas** (`ge`), chegando lá em (60, 115).
+A saída sul das Grutas volta para cá, na frente da boca: tile (130, 28).
 
 ## Luzes
 

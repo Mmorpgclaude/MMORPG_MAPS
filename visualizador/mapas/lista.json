@@ -38,5 +38,9 @@
  {
   "id": "ci",
   "nome": "Cisternas da Cidade"
+ },
+ {
+  "id": "ge",
+  "nome": "Grutas Esquecidas"
  }
 ]
