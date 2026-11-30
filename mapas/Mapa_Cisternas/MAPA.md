@@ -14,8 +14,8 @@
 
 ## Entrada e saída
 
-- **Entra:** pela **boca de pedra na face sul de uma ruína** perto da muralha sul da Cidade dos Mercadores (a mesma peça da
-  passagem do Templo para a Tumba): porta nos tiles (59-63, 86) da Cidade (campo `doors`). Chega aqui na **Chegada (60, 115)**.
+- **Entra:** pelo **portal do Templo da Água**, perto da muralha sul da Cidade dos Mercadores: porta nos tiles (60-62, 84)
+  da Cidade (campo `doors`). Chega aqui na **Chegada (60, 115)**.
 - **Sai:** pela **borda sul, colunas 56-63**: `{k:'edge', m:'cm', x, y}` — volta para a Cidade, no tile (61, 89), na frente
   da boca.
 

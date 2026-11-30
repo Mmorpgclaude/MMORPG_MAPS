@@ -34,7 +34,7 @@ function merchantCity(){
  const CX0=34,CX1=116,CY0=22,CY1=92;
  const MK=[75,50],WELL=[100,74];                                  /* Grande Mercado e Praça do Poço */
  const HC=[[100,33,10,8],[50,77,11,9],[75,10,30,7],[75,107,30,7],[16,57,12,18],[132,90,12,12]];  /* áreas de caça [x,y,rx,ry] */
- const ROADS=[[[149,50],[134,50],[116,50],[36,50]],[[75,24],[75,90]],[[116,50],[100,60],[100,74]],[[75,90],[75,104]],[[75,22],[75,12]],[[34,50],[22,55]]];
+ const ROADS=[[[149,50],[134,50],[116,50],[36,50]],[[75,24],[75,90]],[[75,80],[61,84]],[[116,50],[100,60],[100,74]],[[75,90],[75,104]],[[75,22],[75,12]],[[34,50],[22,55]]];
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const ins=x>=CX0-2&&x<=CX1+2&&y>=CY0-2&&y<=CY1+2;if(ins)continue;
   if(HC.some(h=>Math.hypot((x-h[0])/h[2],(y-h[1])/h[3])<1.15))continue;if(Math.abs(y-50)<5&&x>110)continue;solid(x,y,2)}
  for(const L of ROADS)carve(L,3,3);
@@ -51,9 +51,9 @@ function merchantCity(){
  const gap=(x,y)=>(y>=46&&y<=54&&x>=CX1-1)||(x>=71&&x<=79&&y<=CY0+1)||(x>=71&&x<=79&&y>=CY1-1)||(y>=46&&y<=54&&x<=CX0+1)
   ||(x>=50&&x<=55&&y<=CY0+1)||(x>=96&&x<=102&&y>=CY1-1)||(y>=70&&y<=74&&x<=CX0+1)||(y>=28&&y<=31&&x>=CX1-1);
  for(let y=CY0;y<=CY1;y++)for(let x=CX0;x<=CX1;x++)if(wallAt(x,y)&&!gap(x,y))solid(x,y,3);
- /* a ruína da entrada das Cisternas: um bloco de arenito perto da muralha sul; a boca fica na face sul dele */
- for(let y=82;y<=85;y++)for(let x=55;x<=67;x++)solid(x,y,3);
- for(let y=86;y<=90;y++)for(let x=55;x<=67;x++){F[y*W+x]=1;M[y*W+x]=0}
+ /* o Templo da Água (entrada das Cisternas): o prédio de arenito perto da muralha sul; a fachada fica na face sul dele */
+ for(let y=78;y<=83;y++)for(let x=53;x<=69;x++){if((x==53||x==69)&&y<80)continue;solid(x,y,3)}
+ for(let y=84;y<=90;y++)for(let x=53;x<=69;x++){F[y*W+x]=1;M[y*W+x]=0}
  /* quarteirões de casas sem teto (blocos de arenito), longe das ruas, das praças e dos pátios de caça */
  const livre=(x0,y0,w,h)=>{for(let y=y0-2;y<=y0+h+1;y++)for(let x=x0-2;x<=x0+w+1;x++){
    if(Math.abs(y-50)<5||Math.abs(x-75)<5)return false;if(Math.hypot((x-MK[0])/16,(y-MK[1])/13)<1)return false;if(Math.hypot((x-WELL[0])/11,(y-WELL[1])/10)<1)return false;
@@ -178,17 +178,18 @@ function merchantCity(){
   BONEZ=['skull_horns','skull_horns2','bones_small','skull_small','vertebrae'],CACTI=['cactus_s','cactus_m','cactus_big','cactus_barrel','cactus_flower'];
 
  aRes(W-10,43,W-1,57);   /* passagem livre */
- /* entrada das Cisternas (ci): a boca de pedra (a mesma peça da passagem do Templo para a Tumba, encaixada na face sul da
-    ruína), com luz fraca lá dentro. A porta são os tiles da boca; chega nas Cisternas em (60, 115). */
- const doors=[];
- {const G={"w": 172, "h": 127, "mx": 86, "mb": 86},A=ART.passagem_boca,CX=61*T+8,BY=86*T+4,x0=CX-G.mx,y0=BY-G.mb,og=oc.getContext('2d');og.drawImage(A,x0,y0);
-  const [c,,q]=cmCv(G.w,G.h);q.drawImage(A,0,0);const d=q.getImageData(0,0,G.w,G.h).data;
-  for(let ty=86;ty*T<y0+G.h;ty++)for(let tx=Math.floor(x0/T);tx<=Math.floor((x0+G.w-1)/T);tx++){if(tx>=59&&tx<=63)continue;let n=0;
-   for(let py=ty*T;py<ty*T+16;py++)for(let px=tx*T;px<tx*T+16;px++){const lx=px-x0,ly=py-y0;if(lx>=0&&ly>=0&&lx<G.w&&ly<G.h&&d[(ly*G.w+lx)*4+3])n++}
-   if(n>60)S[ty*W+tx]=1}
-  aRes(53,82,69,91);dark.push([CX,BY-14,90,.8]);
-  doors.push({m:'ci',cells:[59,86,60,86,61,86,62,86,63,86],x:60*16+8,y:115*16})}
+ /* Templo da Água — entrada das Cisternas (ci): o portal antigo esculpido na fachada, com o vão escuro (pintado no ov) e a
+    porta no vão; colunas e obeliscos dos lados, dois braseiros acesos e a praça de lajes na frente. Chega nas Cisternas em (60, 115). */
  const last=()=>ents[ents.length-1];
+ const doors=[];
+ {const og=oc.getContext('2d'),gx=61*T+8,gb=85*T;
+  for(let k=0;k<7;k++){og.fillStyle='rgba(16,10,6,'+(.3+k*.11)+')';og.beginPath();og.ellipse(gx,gb-36,24-k*2,28-k*2,0,0,Math.PI*2);og.fill()}
+  aPut('ruin_gate',61,84,{bw:3,br:1,cols:[-3,-2,2,3],res:1});
+  for(const [x,f] of[[56,false],[66,true]])aPut('column',x,84,{bw:0,res:0,flip:f});
+  for(const [x,f] of[[54,false],[68,true]])aPut('obelisk',x,85,{bw:1,res:0,flip:f});
+  for(const x of[57,65]){aPut('firepit',x,87,{bw:1,res:0});const e=last(),px=e.x+(e.sw>>1),py=e.y-10;fx.fire.push([px,py]);dark.push([px,py,120,1])}
+  aRes(52,78,70,91);dark.push([gx,gb-28,80,.7]);
+  doors.push({m:'ci',cells:[60,84,61,84,62,84],x:60*16+8,y:115*16})}
  const fire=(tx,ty)=>{if(aNear('firepit',tx,ty,{})){const e=last(),x=e.x+(e.sw>>1),y=e.y-10;fx.fire.push([x,y]);dark.push([x,y,110,1])}};
  /* Portão Leste: colunas dos dois lados da entrada da muralha, estandartes rasgados e um posto de batedores da tribo */
  aNear('column',CX1+1,44,{bw:0,road:0,res:0,m:0});aNear('column',CX1+1,56,{bw:0,road:0,res:0,m:0});
