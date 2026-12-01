@@ -96,8 +96,12 @@ FENDA = dict(
     do cristal e raios de luz; na beirada da arena, um anel de pedras com símbolos e pilares de cristal alternados, e tochas
     nas paredes. O meio da arena fica livre para a luta. */
  {const cx=63;let wy=-1;for(let y=2;y<15;y++)if(F[y*W+cx]&&!F[(y-1)*W+cx]){wy=y;break}
-  if(wy>0)aPut('fp_portal',cx,wy,{walk:true,res:1,bw:0,dy:-6});
-  const gy=wy+6,gc=aPut('fp_giant',cx,gy,{bw:2,br:2,res:1}),E=last(),gx=E.x+(gc.width>>1),gyp=E.y-gc.height*.5;fx.crystal.push([gx,gyp,0]);dark.push([gx,gyp,170,.95]);fx.rays.push([gx,gyp]);
+  /* o portal é a porta para o Santuário do Guardião (sg), a área só do chefão: o vão (x 62-64 na linha da parede) é a porta,
+     os pés do arco bloqueiam; uma luz azul fraca no vão mostra que está ativo */
+  if(wy>0){aPut('fp_portal',cx,wy,{walk:true,res:1,bw:0,dy:-6});for(const x of[cx-4,cx-3,cx+3,cx+4])S[wy*W+x]=1;
+   const cells=[];for(let x=cx-1;x<=cx+1;x++)cells.push(x,wy);DOORS.push({m:'sg',cells,x:60*16+8,y:66*16});
+   fx.crystal.push([cx*T+8,wy*T-30,1.3]);fx.crystal.push([cx*T+8,wy*T-12,2.6]);dark.push([cx*T+8,wy*T-24,80,.9])}
+  const gy=wy+7,gc=aPut('fp_giant',cx,gy,{bw:2,br:2,res:1}),E=last(),gx=E.x+(gc.width>>1),gyp=E.y-gc.height*.5;fx.crystal.push([gx,gyp,0]);dark.push([gx,gyp,170,.95]);fx.rays.push([gx,gyp]);
   fx.float=[];for(const [n,dx,dy,ph] of[['fp_float1',-5,-1,0],['fp_float2',5,-2,1.6],['fp_float3',-6,3,3.1],['fp_float4',6,2,4.4]])fx.float.push([(cx+dx)*T+8,(gy+dy)*T,{'$i':n},ph]);
   var FXIMG={};for(const n of['fp_float1','fp_float2','fp_float3','fp_float4']){const c=mk(ART[n].width,ART[n].height);c.getContext('2d').drawImage(ART[n],0,0);FXIMG[n]=c.toDataURL('image/png')}
   const h=HALLS[7],ring=[['fp_rune1',-2.75],['fp_pillar',-2.35],['fp_rune3',-1.95],['fp_rune2',-1.2],['fp_pillar',-.8],['fp_rune1',-.4]];
