@@ -31,7 +31,13 @@
 | 5 | Salão das Agulhas (30, 32), **caça** | estalactites por toda a parede de cima, alguns veios de cristal, gotas pingando e poças no chão |
 | 6 | Salão Azul (96, 36), **caça** | veios de cristal azul na face das paredes (no `ov`) e cristais médios |
 | 7 | Salão do Eco Fundo (140, 62), **caça** | um poço de água escura num canto (bloqueia), com o reflexo das tochas, névoa e estalagmites em volta |
-| 8 | Coração do Abismo (62, 15) | o **cristal gigante** da folha no meio de um anel de **pedras com símbolos**, o **portal antigo apagado** na parede do fundo e **pedras flutuantes** subindo e descendo em volta do cristal (`fx.float`, imagens em `fx/`), com luz azul, **raios de luz azul girando** (`fx.rays`) e um **selo antigo** desenhado no chão em volta (círculos e marcas, no `ov`) — pronto para um chefão |
+| 8 | Coração do Abismo (63, 15) — **arena do chefão** | sala grande (~42 × 20 tiles) com o **meio livre** para a luta; no meio, um **grande selo antigo** desenhado no chão (três anéis, marcas e um hexagrama azul apagado; anda-se por cima). Na parede do fundo, o **portal antigo apagado** e, na frente dele, o **cristal gigante** com as **pedras flutuantes** e os **raios de luz**. Na beirada norte, pedras com símbolos e pilares de cristal alternados; 4 tochas na parede |
+
+## Chefão (para quem integrar)
+
+- **Onde nasce:** no centro do selo, tile **(63, 17)** (px 1016, 280).
+- **A arena:** o salão do Coração do Abismo, zona 8; o meio fica livre (nenhum objeto entre as linhas 12 e 24, x 48-78).
+- **Por onde se chega:** o túnel do sul (vindo do Salão Azul) e a abertura do lado oeste (Salão das Agulhas).
 
 ## Destinos sugeridos para o teleporte
 

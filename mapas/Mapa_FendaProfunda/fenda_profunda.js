@@ -1,7 +1,7 @@
 /* ---------- Fenda Profunda (mapa 'fp') — caverna (lugar de dentro) do Acampamento dos Nômades (nd) ----------
    Um abismo de rocha cinza-azulada, muito abaixo das Grutas Esquecidas, aonde ninguém chegou: a Descida (o pé da fenda), o
    Salão da Descida, CINCO salões largos para caçar (Floresta de Pedra, Salão de Cristal, Salão das Agulhas, Salão Azul e
-   Salão do Eco Fundo) e, no fundo, o Coração do Abismo, um anel de obeliscos em volta de um cristal gigante.
+   Salão do Eco Fundo) e, no fundo, o Coração do Abismo: a arena do chefão, com o cristal gigante e o portal apagado na parede do fundo.
    Entrada e saída: a porta do fundo da fenda secreta da Câmara Funda, nas Grutas Esquecidas (ge), no Acampamento leva para cá (chega em (60, 115)); a saída é a borda sul (colunas 56-63),
    que volta para a frente da porta. Lugar de dentro: tamanho livre (160 × 120).
    Chão: pintor por pixel de caverna (o mesmo nas duas cavernas do Acampamento), espelhado em fp_floor.gdshader.
@@ -23,8 +23,8 @@ function deepRift(){
  const zn=['Fenda Profunda','A Descida','Salão da Descida','Floresta de Pedra','Salão de Cristal','Salão das Agulhas','Salão Azul','Salão do Eco Fundo','Coração do Abismo'];
  /* ===== grade: rocha em tudo, os salões e os túneis são escavados ===== */
  const TY=new Uint8Array(W*H).fill(3),SL=new Uint8Array(W*H);
- const HALLS=[[60,110,9,6,1,0],[60,86,15,8,2,0],[22,72,17,14,3,0],[104,78,21,14,4,0],[30,32,19,14,5,0],[96,36,20,13,6,0],[140,62,15,20,7,0],[62,15,15,6,8,0]];   /* [x, y, rx, ry, zona, lajes] */
- const TUN=[[60,116,60,110,4],[60,110,60,86,4],[60,86,22,72,4],[60,86,104,78,4],[22,72,30,32,4],[104,78,96,36,4],[30,32,96,36,4],[104,78,140,62,4],[96,36,140,62,4],[62,36,62,15,3.4]];       /* túneis entre os salões: [x0, y0, x1, y1, largura] */
+ const HALLS=[[60,110,9,6,1,0],[60,86,15,8,2,0],[22,72,17,14,3,0],[104,78,21,14,4,0],[30,32,19,14,5,0],[96,36,20,13,6,0],[140,62,15,20,7,0],[63,15,21,10,8,0]];   /* [x, y, rx, ry, zona, lajes] */
+ const TUN=[[60,116,60,110,4],[60,110,60,86,4],[60,86,22,72,4],[60,86,104,78,4],[22,72,30,32,4],[104,78,96,36,4],[30,32,96,36,4],[104,78,140,62,4],[96,36,140,62,4],[62,36,63,15,4]];       /* túneis entre os salões: [x0, y0, x1, y1, largura] */
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=x*16,Y=y*16;
   for(const [hx,hy,rx,ry,zz,sl] of HALLS){const e=Math.hypot((x-hx)/rx,(y-hy)/ry)+(vn(X,Y,46,330)-.5)*.42;if(e<1){TY[y*W+x]=0;Z[y*W+x]=zz;if(sl&&e<.86)SL[y*W+x]=1}}}
  for(const [ax,ay,bx,by,w] of TUN){const n=Math.ceil(Math.hypot(bx-ax,by-ay)*2);for(let s2=0;s2<=n;s2++){const x=ax+(bx-ax)*s2/n,y=ay+(by-ay)*s2/n,r=w+(vn(x*16,y*16,60,330+1)-.5)*1.4;
@@ -171,22 +171,29 @@ function deepRift(){
  for(let k=0;k<3;k++)fx.mist.push([(143+k*3)*T,74*T,k*2]);
  /* A Descida: o rastro de quem desceu antes e não voltou — um lampião caído (apagado) e uma picareta largada */
  aNear('ci_lantern',57,113,{road:1,m:0,fit:0,bw:0});aNear('ci_pickaxe',63,108,{road:1,m:0,fit:0,bw:0});
- /* Coração do Abismo: um selo antigo desenhado no chão em volta do cristal gigante (círculos e marcas, azul apagado) e raios
-    de luz azul girando devagar a partir do cristal (fx.rays) */
- {const cx=62*T+8,cy=16*T+4;for(let Y=cy-60;Y<=cy+40;Y++)for(let X=cx-90;X<=cx+90;X++){const tx=Math.floor(X/T),ty=Math.floor(Y/T);if(!F[ty*W+tx])continue;
-   const u=(X-cx)/1.6,v=(Y-cy),r2=Math.hypot(u,v),an=Math.atan2(v,u);let a=0;
-   if(Math.abs(r2-52)<1.2||Math.abs(r2-44)<.8)a=.55;else if(r2>44&&r2<52&&Math.abs(((an/6.283*16)%1+1)%1-.5)<.06)a=.5;else if(Math.abs(r2-30)<.8&&Math.abs(((an/6.283*6)%1+1)%1-.5)<.3)a=.4;
+ /* Coração do Abismo (arena do chefão): um grande selo antigo desenhado no chão, no meio da arena (anda-se por cima) —
+    três anéis, marcas radiais e um hexagrama apagado, azul; é onde o chefão aparece */
+ {const cx=63*T+8,cy=17*T+8;for(let Y=cy-110;Y<=cy+110;Y++)for(let X=cx-200;X<=cx+200;X++){const tx=Math.floor(X/T),ty=Math.floor(Y/T);if(!F[ty*W+tx])continue;
+   const u=(X-cx)/1.7,v=(Y-cy),r2=Math.hypot(u,v),an=Math.atan2(v,u),fr=((an/6.283*24)%1+1)%1;let a=0;
+   if(Math.abs(r2-100)<1.4||Math.abs(r2-90)<.9)a=.5;else if(r2>90&&r2<100&&Math.abs(fr-.5)<.05)a=.45;
+   else if(Math.abs(r2-62)<1)a=.42;else if(r2<62){for(let k=0;k<6;k++){const t=k/6*6.283+.5236,px=Math.cos(t)*62,py=Math.sin(t)*62,qx=Math.cos(t+2.094)*62,qy=Math.sin(t+2.094)*62;
+     const dx=qx-px,dy=qy-py,L2=dx*dx+dy*dy,tt2=Math.max(0,Math.min(1,((u-px)*dx+(v-py)*dy)/L2)),dd=Math.hypot(u-px-tt2*dx,v-py-tt2*dy);if(dd<.9){a=.35;break}}}
+   if(Math.abs(r2-20)<1)a=.5;if(a&&vn(X,Y,24,361)>.72)a*=.35;   /* gasto em alguns trechos */
    if(a){og.fillStyle='rgba(90,170,220,'+a+')';og.fillRect(X,Y,1,1)}}
-  fx.rays.push([cx,cy-30])}
+  dark.push([cx,cy,120,.55])}
  /* Coração do Abismo: um anel de obeliscos em volta de um cristal gigante (dois cristais grandes juntos), com luz azul */
- /* o cristal gigante da folha no meio do selo, o portal apagado na parede do fundo, pedras com símbolos em anel e pedras
-    flutuantes subindo e descendo em volta do cristal (fx.float, desenhadas pelo fx com as imagens de fx/) */
- {const cx=62,cy=15;const gc=aPut('fp_giant',cx,cy+2,{bw:2,br:2,res:1}),E=last();fx.crystal.push([E.x+(gc.width>>1),E.y-gc.height*.5,0]);dark.push([cx*T+8,cy*T,150,.9]);
-  {let wy=-1;for(let y=2;y<cy;y++)if(F[y*W+cx]&&!F[(y-1)*W+cx]){wy=y;break}if(wy>0)aPut('fp_portal',cx,wy,{walk:true,res:1,bw:0,dy:-6})}
-  for(const [n,dx,dy] of[['fp_rune1',-9,0],['fp_rune3',9,0],['fp_rune2',-6,4],['fp_rune2',6,4]])aNear(n,cx+dx,cy+dy,{road:0,m:0,fit:0,bw:0});
-  fx.float=[];for(const [n,dx,dy,ph] of[['fp_float1',-4,-3,0],['fp_float2',4,-4,1.6],['fp_float3',-5,1,3.1],['fp_float4',5,0,4.4]])fx.float.push([(cx+dx)*T+8,(cy+dy)*T,{'$i':n},ph]);
+ /* a parede do fundo: o portal apagado no meio e o cristal gigante na frente dele, saindo do vão; pedras flutuantes em volta
+    do cristal e raios de luz; na beirada da arena, um anel de pedras com símbolos e pilares de cristal alternados, e tochas
+    nas paredes. O meio da arena fica livre para a luta. */
+ {const cx=63;let wy=-1;for(let y=2;y<15;y++)if(F[y*W+cx]&&!F[(y-1)*W+cx]){wy=y;break}
+  if(wy>0)aPut('fp_portal',cx,wy,{walk:true,res:1,bw:0,dy:-6});
+  const gy=wy+6,gc=aPut('fp_giant',cx,gy,{bw:2,br:2,res:1}),E=last(),gx=E.x+(gc.width>>1),gyp=E.y-gc.height*.5;fx.crystal.push([gx,gyp,0]);dark.push([gx,gyp,170,.95]);fx.rays.push([gx,gyp]);
+  fx.float=[];for(const [n,dx,dy,ph] of[['fp_float1',-5,-1,0],['fp_float2',5,-2,1.6],['fp_float3',-6,3,3.1],['fp_float4',6,2,4.4]])fx.float.push([(cx+dx)*T+8,(gy+dy)*T,{'$i':n},ph]);
   var FXIMG={};for(const n of['fp_float1','fp_float2','fp_float3','fp_float4']){const c=mk(ART[n].width,ART[n].height);c.getContext('2d').drawImage(ART[n],0,0);FXIMG[n]=c.toDataURL('image/png')}
-  wtorch(50,11,0);wtorch(74,11,1)}
+  const h=HALLS[7],ring=[['fp_rune1',-2.75],['fp_pillar',-2.35],['fp_rune3',-1.95],['fp_rune2',-1.2],['fp_pillar',-.8],['fp_rune1',-.4]];
+  for(const [n,a] of ring){const x=Math.round(h[0]+Math.cos(a)*h[2]*.9),y=Math.round(h[1]+Math.sin(a)*h[3]*.9);const i=y*W+x;if(!F[i]||S[i])continue;
+   if(n=='fp_pillar'){const c=aPut(n,x,y,{bw:0,res:0}),E2=last();fx.crystal.push([E2.x+(c.width>>1),E2.y-c.height*.55,hq(x,y)*6.28]);dark.push([E2.x+(c.width>>1),E2.y-c.height*.55,90,.85])}else aPut(n,x,y,{bw:0,res:0})}
+  for(const [x,f] of[[47,0],[55,0],[71,1],[79,1]])wtorch(x,wy+2,f)}
  /* poeira no ar e areia escorrendo do teto */
  for(let k=0;k<90;k++){const x=4+hq(k,61)*(W-8)|0,y=4+hq(k,62)*(H-8)|0;if(F[y*W+x])fx.dust.push([x*T+8,y*T+8,hq(k,63)*6.28])}
  for(let k=0;k<200&&fx.sand.length<16;k++){const x=4+hq(k,64)*(W-8)|0,y=4+hq(k,65)*(H-8)|0;if(F[y*W+x]&&!F[(y-1)*W+x])fx.sand.push([x*T+8,y*T-4,hq(k,66)*6.28])}
