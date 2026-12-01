@@ -197,23 +197,12 @@ function lakeCave(){
  OSS.mochila(48,64);OSS.soltos(47,68);
  oc.getContext('2d').drawImage(OSS.CR,73*T,54*T+4);
  OSS.esqueleto(14,34,false);OSS.cranio(22,26);
- /* passagem para as Grutas Esquecidas (ge): uma abertura estreita e escura na parede norte do Salão dos Cristais, por cima da
-    linha da parede (no ov, sobre a rocha); a porta são os tiles do pé da abertura; chega nas Grutas no fim da fenda secreta
-    da Câmara Funda (92, 6) */
- const doors=[];
- {const og=oc.getContext('2d');let row=-1;for(let y=10;y<40;y++)if(F[y*W+28]&&!F[(y-1)*W+28]){row=y;break}
-  const cx=28*T+8,ey=row*T,aw=18,ah=40;
-  for(let y=ey-ah-4;y<ey+2;y++)for(let x=cx-aw-4;x<=cx+aw+4;x++){const yy=ey-y,n=(vn(x,y,6,153)-.5)*5,w=(yy>ah-aw?aw*Math.sqrt(Math.max(0,1-((yy-(ah-aw))/aw)**2)):aw)+n,ad=Math.abs(x-cx);
-   if(ad<w){const e=Math.min(1,(w-ad)/10)*Math.min(1,(ey+2-y)/14),k=1-e;og.fillStyle='rgb('+((8+60*k*k)|0)+','+((5+40*k*k)|0)+','+((4+28*k*k)|0)+')';og.fillRect(x,y,1,1)}
-   else if(ad<w+2&&yy<ah+2){og.fillStyle='rgb(36,24,16)';og.fillRect(x,y,1,1)}}
-  dark.push([cx,ey-12,60,.5]);aRes(24,row-1,32,row+3);
-  const cells=[];for(let x=27;x<=29;x++)if(F[row*W+x])cells.push(x,row);doors.push({m:'ge',cells,x:92*16+8,y:6*16+8})}
  /* poeira no ar e areia escorrendo do teto */
  for(let k=0;k<90;k++){const x=4+hq(k,61)*(W-8)|0,y=4+hq(k,62)*(H-8)|0;if(F[y*W+x])fx.dust.push([x*T+8,y*T+8,hq(k,63)*6.28])}
  for(let k=0;k<200&&fx.sand.length<16;k++){const x=4+hq(k,64)*(W-8)|0,y=4+hq(k,65)*(H-8)|0;if(F[y*W+x]&&!F[(y-1)*W+x])fx.sand.push([x*T+8,y*T-4,hq(k,66)*6.28])}
  const genD=(()=>{const [dc]=cmCv(W,H),dx=dc.getContext('2d'),id=dx.createImageData(W,H);for(let i=0;i<W*H;i++){id.data[i*4]=F[i]?255:0;id.data[i*4+1]=Math.min(255,Math.round(RDD[i]*10));id.data[i*4+2]=TY[i]*40;id.data[i*4+3]=255}dx.putImageData(id,0,0);return dc.toDataURL('image/png')})();
  fcx.drawImage(oc,0,0);
  return {gen:{data:genD,ov:oc.toDataURL('image/png')},W,H,floor:fc.toDataURL('image/png'),S,ents:ents.map(e=>({x:e.x,y:e.y,z:e.z,sw:e.sw,sh:e.sh,lb:e.lb,url:e.img.toDataURL('image/png')})),fx,dark,
-  zones:{names:zn,z:Z},doors,
+  zones:{names:zn,z:Z},
   /* saída: a borda sul (colunas 56-63) volta para o Acampamento dos Nômades, na frente da porta (px) */
   portals:{trig:[{k:'edge',m:'ga',x:78*16+8,y:15*16}],cells:[56,57,58,59,60,61,62,63].flatMap(x=>[x,H-1,0])}}}

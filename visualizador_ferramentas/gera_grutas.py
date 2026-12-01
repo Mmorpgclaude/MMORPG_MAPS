@@ -126,10 +126,10 @@ GRUTAS = dict(
  {const p=onWall(64,106);if(p){const c=aPut('ge_lamppost',p[0],p[1],{walk:true,res:1,bw:0,dy:-6}),e=last(),lx=e.x+Math.round(c.width*.72),ly=e.y-c.height+44;fx.lamp.push([lx,ly]);dark.push([lx,ly,110,1])}
   aNear('ge_cart',67,111,{road:1,m:0,fit:1,bw:1})}
  /* a passagem secreta: uma fenda estreita sai do canto leste da Câmara Funda e sobe na rocha; o fundo dela, escuro, é a porta
-    para o Lago Subterrâneo (lg), chegando lá na frente da abertura da parede do Salão dos Cristais (28, 28) */
+    para a Fenda Profunda (fp), um lugar novo, chegando lá em (60, 115) */
  {let top=99;for(let y=2;y<14;y++)for(let x=86;x<=96;x++)if(F[y*W+x]&&y<top)top=y;const cells=[];for(let x=86;x<=96;x++)if(F[top*W+x])cells.push(x,top);
   for(let y=top*T;y<(top+4)*T;y+=2){const a=.95-.75*(y-top*T)/(4*T);for(let x=84;x<=97;x++){if(!F[Math.floor(y/T)*W+x])continue;og.fillStyle='rgba(6,4,3,'+a.toFixed(2)+')';og.fillRect(x*T,y,T,2)}}
-  aRes(84,top-1,97,top+5);DOORS.push({m:'lg',cells,x:28*16+8,y:28*16+8})}''')
+  aRes(84,top-1,97,top+5);DOORS.push({m:'fp',cells,x:60*16+8,y:115*16})}''')
 
 d = dict(GRUTAS); d['HELPER'] = HELPER
 pasta = 'Mapa_GrutasEsquecidas'

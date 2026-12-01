@@ -40,6 +40,10 @@
   "nome": "Templo Soterrado"
  },
  {
+  "id": "fp",
+  "nome": "Fenda Profunda"
+ },
+ {
   "id": "ge",
   "nome": "Grutas Esquecidas"
  }
