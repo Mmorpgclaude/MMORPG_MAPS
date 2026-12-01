@@ -16,8 +16,8 @@ FENDA = dict(
    Salão da Descida, CINCO salões largos para caçar (Floresta de Pedra, Salão de Cristal, Salão das Agulhas, Salão Azul e
    Salão do Eco Fundo) e, no fundo, o Coração do Abismo, um anel de obeliscos em volta de um cristal gigante.''',
  ZN="['Fenda Profunda','A Descida','Salão da Descida','Floresta de Pedra','Salão de Cristal','Salão das Agulhas','Salão Azul','Salão do Eco Fundo','Coração do Abismo']",
- HALLS="[[60,110,9,6,1,0],[60,86,15,8,2,0],[22,72,17,14,3,0],[104,78,21,14,4,0],[30,32,19,14,5,0],[96,36,20,13,6,0],[140,62,15,20,7,0],[62,10,15,6,8,0]]",
- TUN="[[60,116,60,110,4],[60,110,60,86,4],[60,86,22,72,4],[60,86,104,78,4],[22,72,30,32,4],[104,78,96,36,4],[30,32,96,36,4],[104,78,140,62,4],[96,36,140,62,4],[62,36,62,10,3.4]]",
+ HALLS="[[60,110,9,6,1,0],[60,86,15,8,2,0],[22,72,17,14,3,0],[104,78,21,14,4,0],[30,32,19,14,5,0],[96,36,20,13,6,0],[140,62,15,20,7,0],[62,15,15,6,8,0]]",
+ TUN="[[60,116,60,110,4],[60,110,60,86,4],[60,86,22,72,4],[60,86,104,78,4],[22,72,30,32,4],[104,78,96,36,4],[30,32,96,36,4],[104,78,140,62,4],[96,36,140,62,4],[62,36,62,15,3.4]]",
  SD=330, R0='[84,90,104]', R1='[102,108,122]', R2='[70,74,88]', R3='[120,126,140]',
  SLR='0', SLG='0', SLB='0', FR=74, FG=70, FB=72, VX='92*16+8', VY='6*16+8',
  OBJ=''' const og=oc.getContext('2d');fx.drop=[];fx.crystal=[];fx.glint=[];
@@ -46,6 +46,11 @@ FENDA = dict(
  const veins=(k,p)=>{const h=HALLS[k];for(let y=h[1]-h[3]-2;y<=h[1]+h[3]+2;y++)for(let x=h[0]-h[2]-2;x<=h[0]+h[2]+2;x++){const kk=y*W+x;if(!F[kk]||F[kk-W]||hq(x,y*7)>p)continue;const bx=x*T+8,by=y*T-2;
    for(let q=0;q<4;q++){const ang=-1.57+(hq(q,x+y)-.5)*1.3,L=9+hq(q*3,x)*14,w=2+(hq(q,y)*3|0),ox=(hq(q*5,x*3)-.5)*12;for(let s2=0;s2<L;s2++){const px=bx+ox+Math.cos(ang)*s2,py=by+Math.sin(ang)*s2,ww=w*(1-s2/L*.6);
     for(let d=-ww;d<=ww;d++){og.fillStyle=d<-ww+1?'rgb(30,60,90)':d<0?'rgb(110,200,230)':'rgb(60,130,180)';og.fillRect(px+d|0,py|0,1,1)}}}fx.crystal.push([bx,by-6,hq(x,y)*6.28]);dark.push([bx,by-6,60,.6])}};
+ /* Salão de Cristal e Salão Azul: pilares de cristal colados na parede */
+ for(const [k,a] of[[3,-2.0],[3,-.4],[5,-1.6],[5,-.2]]){const [x,y]=rp(k,a,.86);cry('fp_pillar',x,y)}
+ /* pedras com símbolos e a escada quebrada na beirada: Floresta de Pedra, Salão das Agulhas e perto do abismo */
+ aNear('fp_stairs',...rp(4,-.5,.8),{road:2.5,m:0,fit:1,bw:1});aNear('fp_rune1',...rp(2,.3,.86),{road:2.5,m:0,fit:0,bw:0});aNear('fp_rune3',...rp(4,2.5,.86),{road:2.5,m:0,fit:0,bw:0});
+ aNear('fp_rune2',47,86,{road:2.5,m:0,fit:0,bw:0});aNear('fp_rune1',73,86,{road:2.5,m:0,fit:0,bw:0});
  /* Salão Azul: veios por toda a parede e alguns cristais médios; Floresta de Pedra e Salão das Agulhas: alguns veios no alto */
  veins(5,.5);veins(2,.22);veins(4,.2);
  for(const a of[-2.2,-.9,.6,2.4]){const [x,y]=rp(5,a,.86);cry('ge_crystal_m',x,y)}
@@ -78,15 +83,20 @@ FENDA = dict(
  aNear('ci_lantern',57,113,{road:1,m:0,fit:0,bw:0});aNear('ci_pickaxe',63,108,{road:1,m:0,fit:0,bw:0});
  /* Coração do Abismo: um selo antigo desenhado no chão em volta do cristal gigante (círculos e marcas, azul apagado) e raios
     de luz azul girando devagar a partir do cristal (fx.rays) */
- {const cx=62*T+8,cy=11*T+4;for(let Y=cy-60;Y<=cy+40;Y++)for(let X=cx-90;X<=cx+90;X++){const tx=Math.floor(X/T),ty=Math.floor(Y/T);if(!F[ty*W+tx])continue;
+ {const cx=62*T+8,cy=16*T+4;for(let Y=cy-60;Y<=cy+40;Y++)for(let X=cx-90;X<=cx+90;X++){const tx=Math.floor(X/T),ty=Math.floor(Y/T);if(!F[ty*W+tx])continue;
    const u=(X-cx)/1.6,v=(Y-cy),r2=Math.hypot(u,v),an=Math.atan2(v,u);let a=0;
    if(Math.abs(r2-52)<1.2||Math.abs(r2-44)<.8)a=.55;else if(r2>44&&r2<52&&Math.abs(((an/6.283*16)%1+1)%1-.5)<.06)a=.5;else if(Math.abs(r2-30)<.8&&Math.abs(((an/6.283*6)%1+1)%1-.5)<.3)a=.4;
    if(a){og.fillStyle='rgba(90,170,220,'+a+')';og.fillRect(X,Y,1,1)}}
-  fx.rays.push([cx,cy-18])}
+  fx.rays.push([cx,cy-30])}
  /* Coração do Abismo: um anel de obeliscos em volta de um cristal gigante (dois cristais grandes juntos), com luz azul */
- {const cx=62,cy=10;cry('ge_crystal_l',cx-1,cy,{road:0,fit:0});cry('ge_crystal_l',cx+1,cy+1,{road:0,fit:0});dark.push([cx*T+8,cy*T,150,.9]);
-  for(const [n,dx,dy] of[['ge_obelisk1',-9,-1],['ge_obelisk2',9,-1],['ge_obelisk3',-6,3],['ge_obelisk1',6,3]])aNear(n,cx+dx,cy+dy,{road:0,m:0,fit:0,bw:0});
-  strips(7);wtorch(50,6,0);wtorch(74,6,1)}''')
+ /* o cristal gigante da folha no meio do selo, o portal apagado na parede do fundo, pedras com símbolos em anel e pedras
+    flutuantes subindo e descendo em volta do cristal (fx.float, desenhadas pelo fx com as imagens de fx/) */
+ {const cx=62,cy=15;const gc=aPut('fp_giant',cx,cy+2,{bw:2,br:2,res:1}),E=last();fx.crystal.push([E.x+(gc.width>>1),E.y-gc.height*.5,0]);dark.push([cx*T+8,cy*T,150,.9]);
+  {let wy=-1;for(let y=2;y<cy;y++)if(F[y*W+cx]&&!F[(y-1)*W+cx]){wy=y;break}if(wy>0)aPut('fp_portal',cx,wy,{walk:true,res:1,bw:0,dy:-6})}
+  for(const [n,dx,dy] of[['fp_rune1',-9,0],['fp_rune3',9,0],['fp_rune2',-6,4],['fp_rune2',6,4]])aNear(n,cx+dx,cy+dy,{road:0,m:0,fit:0,bw:0});
+  fx.float=[];for(const [n,dx,dy,ph] of[['fp_float1',-4,-3,0],['fp_float2',4,-4,1.6],['fp_float3',-5,1,3.1],['fp_float4',5,0,4.4]])fx.float.push([(cx+dx)*T+8,(cy+dy)*T,{'$i':n},ph]);
+  var FXIMG={};for(const n of['fp_float1','fp_float2','fp_float3','fp_float4']){const c=mk(ART[n].width,ART[n].height);c.getContext('2d').drawImage(ART[n],0,0);FXIMG[n]=c.toDataURL('image/png')}
+  wtorch(50,11,0);wtorch(74,11,1)}''')
 
 d = dict(FENDA); d['HELPER'] = HELPER
 pasta = 'Mapa_FendaProfunda'

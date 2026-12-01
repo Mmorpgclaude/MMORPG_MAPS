@@ -31,7 +31,7 @@
 | 5 | Salão das Agulhas (30, 32), **caça** | estalactites por toda a parede de cima, alguns veios de cristal, gotas pingando e poças no chão |
 | 6 | Salão Azul (96, 36), **caça** | veios de cristal azul na face das paredes (no `ov`) e cristais médios |
 | 7 | Salão do Eco Fundo (140, 62), **caça** | um poço de água escura num canto (bloqueia), com o reflexo das tochas, névoa e estalagmites em volta |
-| 8 | Coração do Abismo (62, 10) | um **cristal gigante** (dois grandes juntos) no meio de um **anel de obeliscos quebrados**, com luz azul, **raios de luz azul girando** (`fx.rays`) e um **selo antigo** desenhado no chão em volta (círculos e marcas, no `ov`) — pronto para um chefão |
+| 8 | Coração do Abismo (62, 15) | o **cristal gigante** da folha no meio de um anel de **pedras com símbolos**, o **portal antigo apagado** na parede do fundo e **pedras flutuantes** subindo e descendo em volta do cristal (`fx.float`, imagens em `fx/`), com luz azul, **raios de luz azul girando** (`fx.rays`) e um **selo antigo** desenhado no chão em volta (círculos e marcas, no `ov`) — pronto para um chefão |
 
 ## Destinos sugeridos para o teleporte
 
@@ -40,6 +40,17 @@
 
 ## Arte
 
-Só peças que já existem: da folha das Grutas Esquecidas (`ge_crystal_l/m/s`, `ge_obelisk1/2/3`) e da folha das Cisternas
-(`ci_torch1/2`, `ci_lantern`, `ci_pickaxe`); o piso das pontes das Cisternas retingido (`fp_bridge`); as estalagmites e estalactites da folha das Grutas **retingidas na cor cinza-azulada da rocha daqui**
-(`fp_stalag1/2/3`, `fp_stalac1/2`); `firepit` do kit (não usado no mapa, vem do molde).
+**Folha própria** `Assets_Fenda/folha_fenda.png` (gerada pelo Ricardo com `PROMPT_ASSETS_FENDA.md`), recortada em 1/4 (o
+cristal gigante e o portal em 1/3,6), 128 cores; registro em `pecas_folha_fenda.json`:
+
+| Peça | Onde | Colisão |
+|---|---|---|
+| `fp_giant` (cristal gigante) | no meio do selo do Coração do Abismo | 5 × 2 tiles no pé |
+| `fp_portal` (portal antigo apagado) | na parede do fundo do Coração do Abismo | não (na parede) |
+| `fp_rune1/2/3` (pedras com símbolos) | em anel no Coração do Abismo; na beirada da Floresta de Pedra, do Salão das Agulhas e dos dois lados do abismo | no pé |
+| `fp_stairs` (escada quebrada) | na beirada do Salão das Agulhas | no pé |
+| `fp_pillar` (pilar de cristal) | colados na parede do Salão de Cristal e do Salão Azul, com brilho | no pé |
+| `fp_float1-4` (pedras flutuantes) | **não são objetos**: o `fx` desenha (`fx.float [x, y, {"$i": nome}, fase]`), subindo e descendo; as imagens vão em `fx/` (o exportador grava a partir do campo extra `fxImg` do gerador) | não |
+
+Também: da folha das Grutas Esquecidas `ge_crystal_l/m/s` e as estalagmites/estalactites retingidas (`fp_stalag*`,
+`fp_stalac*`); da folha das Cisternas `ci_torch1/2`, `ci_lantern`, `ci_pickaxe` e o piso das pontes retingido (`fp_bridge`).

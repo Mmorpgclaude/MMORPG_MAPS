@@ -41,6 +41,9 @@ for e in r['ents']:
     if h not in imgs:
         imgs[h] = 1; open(OUT + '/ents/%s.png' % h, 'wb').write(raw)
     ents.append([e['x'], e['y'], e['z'], h])
+# imagens dos efeitos (fx/<nome>.png), usadas no fx como {"$i": "<nome>"} (o mesmo formato do jogo)
+for nome, url in (r.get('fxImg') or {}).items():
+    os.makedirs(OUT + '/fx', exist_ok=True); open(OUT + '/fx/%s.png' % nome, 'wb').write(dec(url))
 shutil.copy(SHADER, OUT + '/floor.gdshader')
 shutil.copy(FX, OUT + '/fx.gd')
 m = {'id': ID, 'nome': NOME, 'W': r['W'], 'H': r['H'], 'S': ''.join('1' if v else '0' for v in r['S']),

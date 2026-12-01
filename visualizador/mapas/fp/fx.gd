@@ -10,6 +10,14 @@ func under() -> void:
 	pass
 
 func front() -> void:
+	# pedras flutuantes em volta do cristal gigante, subindo e descendo devagar, com sombra no chão (D.float [x, y, textura, fase])
+	for P in D.get("float", []):
+		if not inview(P[0], P[1], 60): continue
+		var t: Texture2D = P[2]
+		if t == null: continue
+		var dy := sin(tt * 0.9 + P[3]) * 5.0 - 14.0
+		ell(P[0], P[1] + 4.0, t.get_width() * 0.35, 3.0, Color(0.1, 0.15, 0.25, 0.35), false, 12)
+		im(t, P[0] - t.get_width() * 0.5, P[1] - t.get_height() + dy)
 	# poeira flutuando devagar
 	for P in D.dust:
 		var x: float = P[0] + sin(tt * 0.3 + P[2]) * 14.0; var y: float = P[1] + cos(tt * 0.23 + P[2] * 1.3) * 10.0
