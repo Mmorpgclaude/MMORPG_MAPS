@@ -25,7 +25,7 @@
 |---|---|---|
 | 0 | Grutas Esquecidas | túneis |
 | 1 | Entrada das Grutas (60, 110) | o acampamento de quem abriu a passagem: fogueira, baú aberto, saco de dormir, picareta |
-| 2 | Corredor das Raízes (46, 86) | duas tochas |
+| 2 | Corredor Estreito (46, 86) | duas tochas; **pegadas na areia** (no `ov`) saindo da Entrada para dentro das grutas |
 | 3 | Salão do Eco (102, 84), **caça** | meio livre |
 | 4 | Salão Oeste (22, 52), **caça** | idem |
 | 5 | Grande Gruta (70, 50), **caça** | idem |
@@ -41,9 +41,9 @@ da rocha daqui; colisão no pé) e duas tochas de parede no alto de cada um.
 | Salão | Tema |
 |---|---|
 | Salão do Eco | um **lago subterrâneo** no canto sudeste (desenhado no `ov`; a água bloqueia), com gotas caindo do teto (`fx.drop`) |
-| Salão Oeste | **desabamento** no canto noroeste: monte de areia (chão tipo 1, no `PRE`), feixe de luz e areia caindo do buraco no teto |
+| Salão Oeste | **desabamento** no canto noroeste: monte de areia (chão tipo 1, no `PRE`), **marcas de picareta** na parede e **escoras de madeira** (uma inteira, uma quebrada caída; no `ov`, não bloqueiam), feixe de luz e areia caindo do buraco no teto |
 | Grande Gruta | **ruína antiga engolida pela rocha** na beirada norte: muro (`gr_ruin_wall`) e pilastras inteiras e quebradas (`gr_column`, `gr_column_broken`), retingidas na cor da rocha daqui |
-| Salão das Estalactites | gotas pingando do teto no chão |
+| Salão das Estalactites | **estalactites** penduradas na face da parede (no `ov`) e gotas pingando do teto, cada uma com uma **poça** embaixo |
 | Salão do Sudeste | **veios de cristal azulado** brotando da face das paredes (no `ov`), com brilho pulsando (`fx.crystal`) e luz à noite |
 | Câmara Funda | **estátua antiga quebrada** (a cabeça caída, `gr_statue_head`) debaixo do feixe de luz |
 
