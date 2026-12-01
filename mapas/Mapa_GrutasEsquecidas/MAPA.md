@@ -33,19 +33,18 @@
 | 7 | Salão do Sudeste (134, 98), **caça** | idem |
 | 8 | Câmara Funda (70, 14) | o fundo: luz entrando por uma fenda do teto (`fx.beam`), tochas |
 
-Nos salões de caça (menos o Oeste e o das Estalactites, que ficam **sem rochas e sem raízes**, pedido do Ricardo): formações de rocha só coladas na parede (`gr_rock_m`, `gr_rock_tall`: as pedras do kit retingidas na cor
-da rocha daqui; colisão no pé) e duas tochas de parede no alto de cada um.
+Nos salões de caça (menos o Oeste e o das Estalactites, que ficam **sem rochas e sem raízes**, pedido do Ricardo): estalagmites da folha só na beirada (colisão no pé) e duas tochas de parede no alto de cada um.
 
 ## Temas dos salões (o meio continua livre)
 
 | Salão | Tema |
 |---|---|
 | Salão do Eco | um **lago subterrâneo** no canto sudeste (desenhado no `ov`; a água bloqueia), com gotas caindo do teto (`fx.drop`) |
-| Salão Oeste | **desabamento** no canto noroeste: monte de areia (chão tipo 1, no `PRE`), **marcas de picareta** na parede e **escoras de madeira** (uma inteira, uma quebrada caída; no `ov`, não bloqueiam), feixe de luz e areia caindo do buraco no teto |
+| Salão Oeste | **desabamento** no canto noroeste: monte de areia (chão tipo 1, no `PRE`), **marcas de picareta** na parede, **escoras**, poste com lampião, carrinho de mina tombado, trilho quebrado e pilha de minério (peças da folha), feixe de luz e areia caindo do buraco no teto |
 | Grande Gruta | **ruína antiga engolida pela rocha** na beirada norte: muro (`gr_ruin_wall`) e pilastras inteiras e quebradas (`gr_column`, `gr_column_broken`), retingidas na cor da rocha daqui |
-| Salão das Estalactites | **estalactites** penduradas na face da parede (no `ov`) e gotas pingando do teto, cada uma com uma **poça** embaixo |
+| Salão das Estalactites | **tiras de estalactites** da folha penduradas na parede de cima (no `ov`) e gotas pingando do teto, cada uma com uma **poça** embaixo |
 | Salão do Sudeste | **veios de cristal azulado** brotando da face das paredes (no `ov`), com brilho pulsando (`fx.crystal`) e luz à noite |
-| Câmara Funda | **estátua antiga quebrada** (a cabeça caída, `gr_statue_head`) debaixo do feixe de luz |
+| Câmara Funda | **santuário antigo**: altar com a tigela de oferendas ladeado por obeliscos quebrados, e a **cabeça da estátua** caída ao lado, debaixo do feixe de luz |
 
 Em todo o mapa o chão tem **poças rasas** e **manchas de cascalho grosso** (no `ov`, anda-se por cima).
 
@@ -63,5 +62,19 @@ luz da fenda na Câmara Funda.
 
 ## Arte
 
-Só peças que já existem (retingidas na cor da rocha daqui quando preciso: `gr_column`, `gr_column_broken`, `gr_ruin_wall`, `gr_statue_head`): da folha das Cisternas (`ci_torch1`, `ci_torch2`, `ci_chest`, `ci_bedroll`,
-`ci_pickaxe`), do kit (`firepit`) e as pedras do kit retingidas (`gr_rock_m`, `gr_rock_tall`).
+**Folha própria** `Assets_Grutas/folha_grutas.png` (gerada pelo Ricardo com o prompt de `PROMPT_ASSETS_GRUTAS.md`); as peças
+foram recortadas dela em 1/4 e 128 cores (registro em `pecas_folha_grutas.json`):
+
+| Peça | Onde | Colisão |
+|---|---|---|
+| `ge_stalag1/2/3` (estalagmites) | na beirada dos salões de caça (menos o Oeste e o das Estalactites) | no pé |
+| `ge_stalac1/2` (tiras de estalactites) | no `ov`, penduradas na parede de cima do Salão das Estalactites | não |
+| `ge_crystal_l/m/s` (cristais) | colados na parede do Salão do Sudeste, com brilho (`fx.crystal`) e luz | no pé |
+| `ge_altar`, `ge_obelisk1/2` (santuário) | parede do fundo da Câmara Funda; a cabeça da estátua (`gr_statue_head`) caída ao lado | no pé |
+| `ge_prop`, `ge_prop_broken`, `ge_lamppost` (escoras e poste com lampião aceso) | encostados na parede do Salão Oeste; outro poste no Corredor Estreito | não |
+| `ge_cart`, `ge_ore` (carrinho tombado, pilha de minério) | na beirada do desabamento, no Salão Oeste | no pé |
+| `ge_rail` (trilho quebrado) | no Salão Oeste e no Corredor Estreito | não (anda-se por cima) |
+
+Não usados: `ge_obelisk3`, `ge_stalag` no Salão das Estalactites (o Ricardo tirou as rochas de lá).
+Também: da folha das Cisternas `ci_torch1`, `ci_torch2`, `ci_chest`, `ci_bedroll`, `ci_pickaxe`; do kit `firepit`; retingidas na
+cor da rocha daqui `gr_column`, `gr_column_broken`, `gr_ruin_wall`, `gr_statue_head`.
