@@ -33,7 +33,7 @@
 | 7 | Salão do Sudeste (134, 98), **caça** | idem |
 | 8 | Câmara Funda (70, 14) | o fundo: luz entrando por uma fenda do teto (`fx.beam`), raízes enormes, tochas |
 
-Nos salões de caça: formações de rocha só coladas na parede (`gr_rock_m`, `gr_rock_tall`: as pedras do kit retingidas na cor
+Nos salões de caça (menos o Oeste e o das Estalactites, que ficam **sem rochas e sem raízes**, pedido do Ricardo): formações de rocha só coladas na parede (`gr_rock_m`, `gr_rock_tall`: as pedras do kit retingidas na cor
 da rocha daqui; colisão no pé), uma raiz e duas tochas de parede no alto de cada um.
 
 ## Temas dos salões (o meio continua livre)
@@ -41,9 +41,9 @@ da rocha daqui; colisão no pé), uma raiz e duas tochas de parede no alto de ca
 | Salão | Tema |
 |---|---|
 | Salão do Eco | um **lago subterrâneo** no canto sudeste (desenhado no `ov`; a água bloqueia), com gotas caindo do teto (`fx.drop`) |
-| Salão Oeste | **desabamento** no canto noroeste: monte de areia (chão tipo 1, no `PRE`), rochas caídas, feixe de luz e areia caindo do buraco no teto |
+| Salão Oeste | **desabamento** no canto noroeste: monte de areia (chão tipo 1, no `PRE`), feixe de luz e areia caindo do buraco no teto |
 | Grande Gruta | **ruína antiga engolida pela rocha** na beirada norte: muro (`gr_ruin_wall`) e pilastras inteiras e quebradas (`gr_column`, `gr_column_broken`), retingidas na cor da rocha daqui |
-| Salão das Estalactites | **estalagmites** (rochas altas) coladas na parede e gotas pingando no chão |
+| Salão das Estalactites | gotas pingando do teto no chão |
 | Salão do Sudeste | **veios de cristal azulado** brotando da face das paredes (no `ov`), com brilho pulsando (`fx.crystal`) e luz à noite |
 | Câmara Funda | **estátua antiga quebrada** (a cabeça caída, `gr_statue_head`) debaixo do feixe de luz |
 

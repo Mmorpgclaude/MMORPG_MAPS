@@ -124,9 +124,9 @@ function forgottenGrottoes(){
  for(const [x,n] of[[36,'ci_roots'],[44,'ci_roots_s'],[52,'ci_roots'],[60,'ci_roots_s']])roots(x,79,n);wtorch(40,80,0);wtorch(56,80,1);
  /* 5 salões de caça (2 a 6): meio vazio; formações de rocha só coladas na parede, raízes e duas tochas no alto de cada um */
  for(let k=2;k<=6;k++){const h=HALLS[k];
-  if(k!=5)aScat(['gr_rock_m','gr_rock_tall'],3,600+k*10,(x,y)=>{const e=Math.hypot((x-h[0])/h[2],(y-h[1])/h[3]);return e>.74&&e<.98},{fit:0,br:1,road:0});
+  if(k!=3&&k!=5)aScat(['gr_rock_m','gr_rock_tall'],3,600+k*10,   /* Salão Oeste e Estalactites sem rochas (pedido do Ricardo) */(x,y)=>{const e=Math.hypot((x-h[0])/h[2],(y-h[1])/h[3]);return e>.74&&e<.98},{fit:0,br:1,road:0});
   wtorch(Math.round(h[0]-h[2]*.55),Math.round(h[1]-h[3]*.7),0);wtorch(Math.round(h[0]+h[2]*.55),Math.round(h[1]-h[3]*.7),1);
-  roots(Math.round(h[0]+(k%2?-.15:.15)*h[2]),Math.round(h[1]-h[3]*.95),k%2?'ci_roots':'ci_roots_s')}
+  if(k!=3&&k!=5)roots(Math.round(h[0]+(k%2?-.15:.15)*h[2]),Math.round(h[1]-h[3]*.95),k%2?'ci_roots':'ci_roots_s')}
  /* Câmara Funda: luz entrando por uma fenda do teto, raízes enormes e uma tocha de cada lado */
  fx.beam=[[70*T+8,15*T]];dark.push([70*T+8,13*T,130,.8]);roots(64,8,'ci_roots');roots(76,8,'ci_roots');wtorch(60,9,0);wtorch(80,9,1);
  const og=oc.getContext('2d');fx.drop=[];fx.crystal=[];
@@ -147,13 +147,12 @@ function forgottenGrottoes(){
   for(let k=0;k<6;k++)fx.drop.push([(cx+(hq(k,293)-.5)*8)*T,(cy+(hq(k,294)-.5)*4)*T,hq(k,295)*7]);aRes(cx-9,cy-6,cx+9,cy+6)}
  /* Salão Oeste: o desabamento — luz e areia caindo do buraco do teto, rochas caídas na beirada do monte */
  fx.beam.push([13*T,47*T]);dark.push([13*T,44*T,150,.8]);for(const [x,y] of[[10,42],[14,41],[17,44]])fx.sand.push([x*T+8,y*T-4,hq(x,y)*6.28]);
- for(const [x,y] of[[7,47],[19,40],[18,49]])aNear('gr_rock_m',x,y,{road:0,m:0});aRes(5,37,23,51);
+ aRes(5,37,23,51);
  /* Grande Gruta: uma ruína antiga engolida pela rocha, na beirada norte — muro, pilastras inteiras e quebradas */
  {const h=HALLS[4];for(const [n,a,e,o] of[['gr_ruin_wall',-2.2,.82,{fit:1}],['gr_column',-2.0,.84,{bw:0}],['gr_column_broken',-1.75,.88,{bw:0}],['gr_column_broken',-.95,.86,{bw:0,flip:true}],['gr_column',-.7,.84,{bw:0,flip:true}],['gr_ruin_wall',-1.2,.9,{fit:1,flip:true}]]){
    const x=Math.round(h[0]+Math.cos(a)*h[2]*e),y=Math.round(h[1]+Math.sin(a)*h[3]*e);aNear(n,x,y,Object.assign({road:3,res:0,m:0},o))}}
- /* Salão das Estalactites: estalagmites (rochas altas) em grupos colados na parede e gotas pingando do teto */
- {const h=HALLS[5];for(let a=0;a<6;a++){const t=-2.9+a*1.05,x=Math.round(h[0]+Math.cos(t)*h[2]*.86),y=Math.round(h[1]+Math.sin(t)*h[3]*.84);aNear('gr_rock_tall',x,y,{road:2.5,m:0,fit:0,res:0})}
-  for(let k=0;k<10;k++){const x=Math.round(h[0]+(hq(k,296)-.5)*h[2]*1.4),y=Math.round(h[1]+(hq(k,297)-.5)*h[3]*1.2);if(F[y*W+x])fx.drop.push([x*T+8,y*T+8,hq(k,298)*7])}}
+ /* Salão das Estalactites: gotas pingando do teto no chão (sem rochas, pedido do Ricardo) */
+ {const h=HALLS[5];for(let k=0;k<10;k++){const x=Math.round(h[0]+(hq(k,296)-.5)*h[2]*1.4),y=Math.round(h[1]+(hq(k,297)-.5)*h[3]*1.2);if(F[y*W+x])fx.drop.push([x*T+8,y*T+8,hq(k,298)*7])}}
  /* Salão do Sudeste: veios de cristal azulado brotando da face das paredes (no ov), com brilho pulsando (fx.crystal) */
  {const h=HALLS[6];for(let y=h[1]-h[3]-2;y<=h[1]+h[3]+2;y++)for(let x=h[0]-h[2]-2;x<=h[0]+h[2]+2;x++){const k=y*W+x;
    if(!F[k]||F[k-W]||hq(x,y*7)>.5)continue;const bx=x*T+8,by=y*T-2;
