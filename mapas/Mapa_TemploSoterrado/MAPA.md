@@ -57,6 +57,16 @@ A arte do interior vai ser trocada pela folha nova (`PROMPT_ASSETS_INTERIOR_CAVE
   mercadorias dos lados e moedas de ouro espalhadas no chão (no `ov`, sem colisão).
 - **Raio de luz** caindo do teto sobre o ídolo, com poeira brilhando (`fx.beam`, desenhado na camada de luz).
 
+## Temas dos salões de caça (só na beirada; o meio continua livre)
+
+| Salão | Tema |
+|---|---|
+| Salão Desmoronado Oeste | o teto caiu no canto nordeste: **monte de areia** (chão tipo 1, no `PRE`), feixe de luz e areia caindo, muro e colunas tombados |
+| Cripta Oeste | **dois obeliscos** guardando a parede do fundo e uma **fileira de jarros de oferenda** na parede oeste |
+| Salão Desmoronado Leste | a **colunata caiu**: colunas inteiras e quebradas alternadas na beirada sul, e um pedaço de muro |
+| Cripta Leste | a **cabeça de uma estátua** caída num canto, obelisco e jarros |
+| Salão das Areias | **duas dunas** (no `PRE`) e o **topo de colunas meio enterradas** (bloqueiam), com areia caindo do teto |
+
 ## Luzes (`dark`)
 
 A caverna é escura: 1 fogueira (raio 140) e as lanternas (raio 120) iluminam os salões e os túneis.
