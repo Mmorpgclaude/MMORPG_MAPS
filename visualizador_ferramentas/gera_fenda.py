@@ -42,17 +42,47 @@ FENDA = dict(
  /* Salão das Agulhas: estalactites penduradas por toda a parede de cima e gotas pingando no chão, com poças */
  strips(4);{const h=HALLS[4];for(let k=0;k<12;k++){const x=Math.round(h[0]+(hq(k,341)-.5)*h[2]*1.4),y=Math.round(h[1]+(hq(k,342)-.5)*h[3]*1.2);if(!F[y*W+x])continue;fx.drop.push([x*T+8,y*T+8,hq(k,343)*7]);
    const rx=12+hq(k,344)*8,ry=rx*.45,px=x*T+8,py=y*T+8;for(let j=-ry;j<=ry;j++)for(let i=-rx;i<=rx;i++){const e=(i*i)/(rx*rx)+(j*j)/(ry*ry);if(e>1)continue;og.fillStyle=e>.75?'rgba(40,40,46,.55)':'rgba(28,44,56,.85)';og.fillRect(px+i|0,py+j|0,1,1)}}}
- /* Salão Azul: veios de cristal azul brotando da face das paredes (no ov) e alguns cristais médios */
- {const h=HALLS[5];for(let y=h[1]-h[3]-2;y<=h[1]+h[3]+2;y++)for(let x=h[0]-h[2]-2;x<=h[0]+h[2]+2;x++){const k=y*W+x;if(!F[k]||F[k-W]||hq(x,y*7)>.5)continue;const bx=x*T+8,by=y*T-2;
+ /* veios de cristal azul brotando da face das paredes de um salão (no ov), com brilho */
+ const veins=(k,p)=>{const h=HALLS[k];for(let y=h[1]-h[3]-2;y<=h[1]+h[3]+2;y++)for(let x=h[0]-h[2]-2;x<=h[0]+h[2]+2;x++){const kk=y*W+x;if(!F[kk]||F[kk-W]||hq(x,y*7)>p)continue;const bx=x*T+8,by=y*T-2;
    for(let q=0;q<4;q++){const ang=-1.57+(hq(q,x+y)-.5)*1.3,L=9+hq(q*3,x)*14,w=2+(hq(q,y)*3|0),ox=(hq(q*5,x*3)-.5)*12;for(let s2=0;s2<L;s2++){const px=bx+ox+Math.cos(ang)*s2,py=by+Math.sin(ang)*s2,ww=w*(1-s2/L*.6);
-    for(let d=-ww;d<=ww;d++){og.fillStyle=d<-ww+1?'rgb(30,60,90)':d<0?'rgb(110,200,230)':'rgb(60,130,180)';og.fillRect(px+d|0,py|0,1,1)}}}fx.crystal.push([bx,by-6,hq(x,y)*6.28]);dark.push([bx,by-6,60,.6])}
-  for(const a of[-2.2,-.9,.6,2.4]){const [x,y]=rp(5,a,.86);cry('ge_crystal_m',x,y)}}
+    for(let d=-ww;d<=ww;d++){og.fillStyle=d<-ww+1?'rgb(30,60,90)':d<0?'rgb(110,200,230)':'rgb(60,130,180)';og.fillRect(px+d|0,py|0,1,1)}}}fx.crystal.push([bx,by-6,hq(x,y)*6.28]);dark.push([bx,by-6,60,.6])}};
+ /* Salão Azul: veios por toda a parede e alguns cristais médios; Floresta de Pedra e Salão das Agulhas: alguns veios no alto */
+ veins(5,.5);veins(2,.22);veins(4,.2);
+ for(const a of[-2.2,-.9,.6,2.4]){const [x,y]=rp(5,a,.86);cry('ge_crystal_m',x,y)}
  /* Salão do Eco Fundo: um poço de água escura num canto (bloqueia) com o reflexo das tochas, e estalagmites em volta */
  {const cx=146,cy=74,RX=5,RY=3;for(let y=cy-4;y<=cy+4;y++)for(let x=cx-7;x<=cx+7;x++)if(F[y*W+x]&&Math.hypot((x+.5-cx)/RX,(y+.5-cy)/RY)<1)S[y*W+x]=1;
   for(let Y=(cy-4)*T;Y<(cy+5)*T;Y++)for(let X=(cx-7)*T;X<(cx+8)*T;X++){const e=Math.hypot((X/T-cx)/(RX+.4),(Y/T-cy)/(RY+.4))+(vn(X,Y,20,351)-.5)*.12;if(e>1||!F[Math.floor(Y/T)*W+Math.floor(X/T)])continue;
    let c=e>.9?[80,82,90]:e>.82?[70,96,106]:[16+18*(1-e),34+24*(1-e),46+30*(1-e)];if(e<.82&&Math.sin(X*.2+Y*.6+vn(X,Y,30,352)*6)>.93)c=[90,130,146];og.fillStyle='rgb('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+')';og.fillRect(X,Y,1,1)}
   for(let k=0;k<6;k++)fx.drop.push([(cx+(hq(k,353)-.5)*7)*T,(cy+(hq(k,354)-.5)*3)*T,hq(k,355)*7]);for(let k=0;k<14;k++)fx.glint.push([(cx-3+hq(k,356)*6)*T,(cy-1.5+hq(k,357)*3)*T,hq(k,358)*6.28]);
   aRes(cx-8,cy-5,cx+8,cy+5);for(const [n,x,y] of[['fp_stalag2',139,72],['fp_stalag1',152,71],['fp_stalag3',141,79]]){const i=y*W+x;if(F[i]&&!S[i])aPut(n,x,y,{bw:0,res:0})}}
+ /* Salão da Descida: o abismo — uma fenda funda atravessa o salão de lado a lado (não se anda nela), com uma ponte de pedra
+    no meio (x 59-61); névoa azul subindo do fundo */
+ fx.mist=[];fx.rays=[];
+ {const R0=90,R1=91;let xl=60,xr=60;while(F[90*W+xl-1])xl--;while(F[90*W+xr+1])xr++;
+  /* a forma: linha do meio ondulada, largura maior no meio e afinando nas pontas, bordas irregulares */
+  const yc=X=>90.6*T+(vn(X,0,40,306)-.5)*10,hw=X=>{const t=Math.min(1,Math.min(X-xl*T,(xr+1)*T-X)/40);return Math.max(0,(22+vn(X,0,14,307)*10)*Math.sqrt(Math.max(0,t)))};
+  for(let X=xl*T-8;X<(xr+1)*T+8;X++){const c=yc(X),w=hw(X);for(let Y=Math.floor(c-w-6);Y<=c+w+3;Y++){const tx=Math.floor(X/T),ty=Math.floor(Y/T);if(!F[ty*W+tx])continue;const d=Y-c;
+    if(Math.abs(d)<w){const top=d+w,k=top<7?.9-top*.1:0;let col;if(top<7)col=[64*(1-top/9)+10|0,66*(1-top/9)+10|0,80*(1-top/9)+14|0];else col=[8+(hq(X,Y)*6|0),8,14];
+     if(w-d<2)col=[28,28,34];og.fillStyle='rgb('+col+')';og.fillRect(X,Y,1,1)}
+    else if(d<-w&&d>-w-3){og.fillStyle='rgba(20,20,26,.5)';og.fillRect(X,Y,1,1)}}}
+  for(let ty=86;ty<=95;ty++)for(let tx=xl;tx<=xr;tx++){const X=tx*T+8,Y=ty*T+8;if(F[ty*W+tx]&&Math.abs(Y-yc(X))<hw(X)-2&&(tx<59||tx>61))S[ty*W+tx]=1}
+  const BV=ART.fp_bridge,bx=60*T+8-(BV.width>>1),by0=Math.round(yc(60*T+8)-hw(60*T+8))-8,by1=Math.round(yc(60*T+8)+hw(60*T+8))+8;
+  og.drawImage(BV,0,0,BV.width,16,bx,by0,BV.width,16);for(let y=by0+16;y<by1-18;y+=40){const h=Math.min(40,by1-18-y);og.drawImage(BV,0,30,BV.width,h,bx,y,BV.width,h)}og.drawImage(BV,0,BV.height-18,BV.width,18,bx,by1-18,BV.width,18)
+  /* tiles soltos que o abismo isolou: bloqueados */
+  {const seen=new Uint8Array(W*H),q=[(H-2)*W+60];seen[q[0]]=1;while(q.length){const i=q.pop(),x=i%W,y=(i/W)|0;for(const [dx,dy] of[[1,0],[-1,0],[0,1],[0,-1]]){const n=(y+dy)*W+x+dx;if(!seen[n]&&F[n]&&!S[n]){seen[n]=1;q.push(n)}}}
+   for(let y=84;y<=97;y++)for(let x=xl;x<=xr;x++){const i=y*W+x;if(F[i]&&!S[i]&&!seen[i])S[i]=1}}
+  for(let k=0;k<10;k++){const x=(xl+2+hq(k,304)*(xr-xl-4))*T;fx.mist.push([x,yc(x),hq(k,305)*6.28])}aRes(xl,R0-3,xr,R1+3)}
+ /* e um pouco de névoa sobre o poço do Salão do Eco Fundo */
+ for(let k=0;k<3;k++)fx.mist.push([(143+k*3)*T,74*T,k*2]);
+ /* A Descida: o rastro de quem desceu antes e não voltou — um lampião caído (apagado) e uma picareta largada */
+ aNear('ci_lantern',57,113,{road:1,m:0,fit:0,bw:0});aNear('ci_pickaxe',63,108,{road:1,m:0,fit:0,bw:0});
+ /* Coração do Abismo: um selo antigo desenhado no chão em volta do cristal gigante (círculos e marcas, azul apagado) e raios
+    de luz azul girando devagar a partir do cristal (fx.rays) */
+ {const cx=62*T+8,cy=11*T+4;for(let Y=cy-60;Y<=cy+40;Y++)for(let X=cx-90;X<=cx+90;X++){const tx=Math.floor(X/T),ty=Math.floor(Y/T);if(!F[ty*W+tx])continue;
+   const u=(X-cx)/1.6,v=(Y-cy),r2=Math.hypot(u,v),an=Math.atan2(v,u);let a=0;
+   if(Math.abs(r2-52)<1.2||Math.abs(r2-44)<.8)a=.55;else if(r2>44&&r2<52&&Math.abs(((an/6.283*16)%1+1)%1-.5)<.06)a=.5;else if(Math.abs(r2-30)<.8&&Math.abs(((an/6.283*6)%1+1)%1-.5)<.3)a=.4;
+   if(a){og.fillStyle='rgba(90,170,220,'+a+')';og.fillRect(X,Y,1,1)}}
+  fx.rays.push([cx,cy-18])}
  /* Coração do Abismo: um anel de obeliscos em volta de um cristal gigante (dois cristais grandes juntos), com luz azul */
  {const cx=62,cy=10;cry('ge_crystal_l',cx-1,cy,{road:0,fit:0});cry('ge_crystal_l',cx+1,cy+1,{road:0,fit:0});dark.push([cx*T+8,cy*T,150,.9]);
   for(const [n,dx,dy] of[['ge_obelisk1',-9,-1],['ge_obelisk2',9,-1],['ge_obelisk3',-6,3],['ge_obelisk1',6,3]])aNear(n,cx+dx,cy+dy,{road:0,m:0,fit:0,bw:0});

@@ -1,7 +1,7 @@
 extends "res://scripts/fx_base.gd"
 ## Fenda Profunda (fp), o abismo de cristal no fundo da fenda secreta das Grutas Esquecidas: poeira flutuando no ar parado, areia escorrendo das frestas do teto,
 ## o fogo das fogueiras dos exploradores (D.fire, como no fx_dx.gd do kit) e o brilho das lanternas (D.lamp).
-## Listas do gerador: D.dust [x, y, fase], D.sand [x, y, fase], D.fire [x, y], D.lamp [x, y], D.beam [x, y] (feixe de luz do teto), D.drop [x, y, fase] (gotas), D.crystal [x, y, fase] (brilho dos cristais e do minério), D.glint [x, y, fase] (reflexo das tochas no lago).
+## Listas do gerador: D.dust [x, y, fase], D.sand [x, y, fase], D.fire [x, y], D.lamp [x, y], D.beam [x, y] (feixe de luz do teto), D.drop [x, y, fase] (gotas), D.crystal [x, y, fase] (brilho dos cristais e do minério), D.glint [x, y, fase] (reflexo das tochas no poço), D.mist [x, y, fase] (névoa azul), D.rays [x, y] (raios do cristal gigante).
 
 func _flick(i: float) -> float:
 	return 0.82 + 0.18 * sin(tt * 9.0 + i * 1.7) * sin(tt * 3.3 + i * 2.9)
@@ -78,3 +78,19 @@ func glow(_a: float) -> void:
 		if not inview(P[0], P[1], 30): continue
 		var a := 0.5 + 0.5 * sin(tt * 2.1 + P[2] * 3.0)
 		fr(Color(1.0, 0.72, 0.38, 0.75 * a), roundi(P[0] + sin(tt * 0.7 + P[2]) * 3.0), roundi(P[1]), 5 + int(a * 6.0), 1)
+	# névoa azul subindo do abismo e do poço (D.mist [x, y, fase])
+	for M in D.get("mist", []):
+		if not inview(M[0], M[1], 80): continue
+		var u := fmod(tt * 0.05 + M[2] * 0.159, 1.0)
+		ell(M[0] + sin(tt * 0.2 + M[2]) * 10.0, M[1] - u * 30.0, 34.0, 9.0, Color(0.6, 0.78, 1.0, 0.16 * sin(u * PI)), false, 18)
+	# raios de luz azul girando devagar a partir do cristal gigante (D.rays [x, y])
+	for R in D.get("rays", []):
+		if not inview(R[0], R[1], 160): continue
+		for i in 6:
+			var an := tt * 0.15 + i * TAU / 6.0
+			var p := 0.6 + 0.4 * sin(tt * 0.8 + i)
+			for s in 14:
+				var d := 10.0 + s * 9.0
+				var w := 2.0 + s * 0.8
+				ell(R[0] + cos(an) * d * 1.4, R[1] + sin(an) * d * 0.7, w, w * 0.6, Color(0.5, 0.8, 1.0, 0.05 * p * (1.0 - s / 14.0)), false, 10)
+		ell(R[0], R[1], 26.0, 18.0, Color(0.5, 0.85, 1.0, 0.12 + 0.06 * sin(tt * 1.3)), false, 20)
