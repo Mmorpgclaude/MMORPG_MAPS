@@ -1,7 +1,7 @@
 extends "res://scripts/fx_base.gd"
 ## Grutas Esquecidas (ge), grutas naturais atrás da parede desabada das Cisternas da Cidade: poeira flutuando no ar parado, areia escorrendo das frestas do teto,
 ## o fogo das fogueiras dos exploradores (D.fire, como no fx_dx.gd do kit) e o brilho das lanternas (D.lamp).
-## Listas do gerador: D.dust [x, y, fase], D.sand [x, y, fase], D.fire [x, y], D.lamp [x, y], D.beam [x, y] (feixe de luz do teto).
+## Listas do gerador: D.dust [x, y, fase], D.sand [x, y, fase], D.fire [x, y], D.lamp [x, y], D.beam [x, y] (feixe de luz do teto), D.drop [x, y, fase] (gotas), D.crystal [x, y, fase] (brilho dos cristais).
 
 func _flick(i: float) -> float:
 	return 0.82 + 0.18 * sin(tt * 9.0 + i * 1.7) * sin(tt * 3.3 + i * 2.9)
@@ -57,3 +57,19 @@ func glow(_a: float) -> void:
 		for j in 6:
 			var u := fmod(tt * 0.12 + j / 6.0, 1.0)
 			fr(Color(1, 0.95, 0.75, 0.6 * sin(u * PI)), roundi(B[0] + sin(j * 2.1 + tt * 0.3) * 8.0 + u * 20.0), roundi(B[1] - 110 + u * 110), 1, 1)
+	# gotas pingando do teto e abrindo círculos (no lago do Salão do Eco e no chão do Salão das Estalactites) (D.drop [x, y, fase])
+	for P in D.get("drop", []):
+		if not inview(P[0], P[1], 40): continue
+		var u := fmod(tt * 0.35 + P[2] * 0.137, 1.0)
+		if u < 0.15:
+			fr(Color(0.75, 0.9, 1.0, 0.8), roundi(P[0]), roundi(P[1] - 40.0 * (1.0 - u / 0.15)), 1, 2)
+		else:
+			var v := (u - 0.15) / 0.85
+			ell(P[0], P[1], 2.0 + v * 12.0, 1.0 + v * 5.0, Color(0.75, 0.92, 1.0, 0.6 * (1.0 - v)), true, 18)
+	# brilho azulado dos veios de cristal, pulsando devagar (D.crystal [x, y, fase])
+	for C in D.get("crystal", []):
+		if not inview(C[0], C[1], 40): continue
+		var p := 0.6 + 0.4 * sin(tt * 1.2 + C[2])
+		ell(C[0], C[1], 16.0, 10.0, Color(0.4, 0.8, 1.0, 0.10 * p), false, 18)
+		ell(C[0], C[1], 7.0, 5.0, Color(0.6, 0.9, 1.0, 0.16 * p), false, 14)
+		if p > 0.95: fr(Color(1, 1, 1, 0.8), roundi(C[0] + sin(C[2] * 5.0) * 4.0), roundi(C[1] - 3), 1, 1)

@@ -9,7 +9,7 @@
   partir do molde das cavernas (`gera_cavernas.py`: o mesmo pintor e o mesmo shader do Templo Soterrado, da Gruta do Arco
   Vermelho e da Tumba; mudam as cores — rocha de terra escura —, a planta e os objetos).
 - **Chão:** `ge_floor.gdshader`. Conferido no Godot 4.7.2: **99,9999 %** dos pixels com diferença ≤ 2, PSNR **75,9 dB**.
-- **Efeitos:** `fx_ge.gd` (o `fx_ga.gd` com o feixe de luz do teto, `D.beam`).
+- **Efeitos:** `fx_ge.gd` (o `fx_ga.gd` com o feixe de luz do teto `D.beam`, as gotas `D.drop` e o brilho dos cristais `D.crystal`).
 - **Sem animais.** Salões de caça com o meio livre; enfeites só colados na parede.
 
 ## Entrada e saída
@@ -36,6 +36,19 @@
 Nos salões de caça: formações de rocha só coladas na parede (`gr_rock_m`, `gr_rock_tall`: as pedras do kit retingidas na cor
 da rocha daqui; colisão no pé), uma raiz e duas tochas de parede no alto de cada um.
 
+## Temas dos salões (o meio continua livre)
+
+| Salão | Tema |
+|---|---|
+| Salão do Eco | um **lago subterrâneo** no canto sudeste (desenhado no `ov`; a água bloqueia), com gotas caindo do teto (`fx.drop`) |
+| Salão Oeste | **desabamento** no canto noroeste: monte de areia (chão tipo 1, no `PRE`), rochas caídas, feixe de luz e areia caindo do buraco no teto |
+| Grande Gruta | **ruína antiga engolida pela rocha** na beirada norte: muro (`gr_ruin_wall`) e pilastras inteiras e quebradas (`gr_column`, `gr_column_broken`), retingidas na cor da rocha daqui |
+| Salão das Estalactites | **estalagmites** (rochas altas) coladas na parede e gotas pingando no chão |
+| Salão do Sudeste | **veios de cristal azulado** brotando da face das paredes (no `ov`), com brilho pulsando (`fx.crystal`) e luz à noite |
+| Câmara Funda | **estátua antiga quebrada** (a cabeça caída, `gr_statue_head`) debaixo do feixe de luz |
+
+Em todo o mapa o chão tem **poças rasas** e **manchas de cascalho grosso** (no `ov`, anda-se por cima).
+
 ## Luzes
 
 Escura (no visualizador: `escuro` 0,7): tochas de parede (`ci_torch1/2`, da folha das Cisternas), a fogueira da Entrada e a
@@ -48,5 +61,5 @@ luz da fenda na Câmara Funda.
 
 ## Arte
 
-Só peças que já existem: da folha das Cisternas (`ci_torch1`, `ci_torch2`, `ci_roots`, `ci_roots_s`, `ci_chest`, `ci_bedroll`,
+Só peças que já existem (retingidas na cor da rocha daqui quando preciso: `gr_column`, `gr_column_broken`, `gr_ruin_wall`, `gr_statue_head`): da folha das Cisternas (`ci_torch1`, `ci_torch2`, `ci_roots`, `ci_roots_s`, `ci_chest`, `ci_bedroll`,
 `ci_pickaxe`), do kit (`firepit`) e as pedras do kit retingidas (`gr_rock_m`, `gr_rock_tall`).

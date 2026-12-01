@@ -38,7 +38,8 @@ function forgottenGrottoes(){
  /* tira bolsões sem ligação com a saída */
  {const seen=new Uint8Array(W*H),q=[(H-2)*W+60];seen[q[0]]=1;while(q.length){const i=q.pop(),x=i%W,y=(i/W)|0;for(const [dx,dy] of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const n=ny*W+nx;if(!seen[n]&&TY[n]!=3){seen[n]=1;q.push(n)}}}
   for(let i=0;i<W*H;i++)if(TY[i]!=3&&!seen[i])TY[i]=3}
-
+ /* Salão Oeste: o teto desabou no canto noroeste — um monte de areia (tipo 1) em volta de (13, 44) */
+ for(let y=36;y<=52;y++)for(let x=4;x<=24;x++){const i=y*W+x;if(TY[i]!=3&&Math.hypot((x-13)/7,(y-44)/5)+(vn(x*16,y*16,30,271)-.5)*.5<1)TY[i]=1}
  const F=new Uint8Array(W*H);for(let i=0;i<W*H;i++)F[i]=TY[i]!=3?1:0;
  for(let i=0;i<W*H;i++){S[i]=F[i]?0:1;if(!F[i])Z[i]=0}
  /* caminho principal (a distância RDD afasta os enfeites do meio dos túneis) */
@@ -123,11 +124,46 @@ function forgottenGrottoes(){
  for(const [x,n] of[[36,'ci_roots'],[44,'ci_roots_s'],[52,'ci_roots'],[60,'ci_roots_s']])roots(x,79,n);wtorch(40,80,0);wtorch(56,80,1);
  /* 5 salões de caça (2 a 6): meio vazio; formações de rocha só coladas na parede, raízes e duas tochas no alto de cada um */
  for(let k=2;k<=6;k++){const h=HALLS[k];
-  aScat(['gr_rock_m','gr_rock_tall'],3,600+k*10,(x,y)=>{const e=Math.hypot((x-h[0])/h[2],(y-h[1])/h[3]);return e>.74&&e<.98},{fit:0,br:1,road:0});
+  if(k!=5)aScat(['gr_rock_m','gr_rock_tall'],3,600+k*10,(x,y)=>{const e=Math.hypot((x-h[0])/h[2],(y-h[1])/h[3]);return e>.74&&e<.98},{fit:0,br:1,road:0});
   wtorch(Math.round(h[0]-h[2]*.55),Math.round(h[1]-h[3]*.7),0);wtorch(Math.round(h[0]+h[2]*.55),Math.round(h[1]-h[3]*.7),1);
   roots(Math.round(h[0]+(k%2?-.15:.15)*h[2]),Math.round(h[1]-h[3]*.95),k%2?'ci_roots':'ci_roots_s')}
  /* Câmara Funda: luz entrando por uma fenda do teto, raízes enormes e uma tocha de cada lado */
  fx.beam=[[70*T+8,15*T]];dark.push([70*T+8,13*T,130,.8]);roots(64,8,'ci_roots');roots(76,8,'ci_roots');wtorch(60,9,0);wtorch(80,9,1);
+ const og=oc.getContext('2d');fx.drop=[];fx.crystal=[];
+ const ok=(x,y)=>F[y*W+x]&&!S[y*W+x];
+ /* chão com mais variedade (no ov, anda-se por cima): poças rasas e manchas de cascalho grosso */
+ for(let k=0,n=0;k<600&&n<34;k++){const x=4+hq(k,281)*(W-8)|0,y=4+hq(k,282)*(H-8)|0;if(!F[y*W+x]||!F[y*W+x+1]||!F[(y+1)*W+x])continue;n++;
+  const px=x*T+8,py=y*T+8,rx=6+hq(k,283)*10,ry=rx*.45;
+  for(let j=-ry;j<=ry;j++)for(let i=-rx;i<=rx;i++){const e=(i*i)/(rx*rx)+(j*j)/(ry*ry);if(e>1)continue;og.fillStyle=e>.7?'rgba(40,30,22,.55)':'rgba(30,44,46,.8)';og.fillRect(px+i|0,py+j|0,1,1)}
+  og.fillStyle='rgba(170,200,200,.5)';og.fillRect(px-rx*.4|0,py-ry*.3|0,Math.max(2,rx*.5|0),1)}
+ for(let k=0,n=0;k<600&&n<30;k++){const x=4+hq(k,284)*(W-8)|0,y=4+hq(k,285)*(H-8)|0;if(!F[y*W+x])continue;n++;
+  for(let q=0;q<26;q++){const px=x*T+(hq(k*31+q,286)*28|0)-6,py=y*T+(hq(k*31+q,287)*18|0)-2,w=2+(hq(q,k)*3|0);og.fillStyle='rgb(44,32,24)';og.fillRect(px-1,py-1,w+2,w+1);og.fillStyle=hq(q,k+1)<.5?'rgb(132,104,80)':'rgb(110,86,66)';og.fillRect(px,py,w,w-1)}}
+ /* Salão do Eco: um lago subterrâneo no canto sudeste (água escura, borda clara, gotas caindo do teto); a água bloqueia */
+ {const cx=114,cy=91,RX=6,RY=3.4;
+  for(let y=cy-5;y<=cy+5;y++)for(let x=cx-8;x<=cx+8;x++)if(F[y*W+x]&&Math.hypot((x+.5-cx)/RX,(y+.5-cy)/RY)<1)S[y*W+x]=1;
+  for(let Y=(cy-5)*T;Y<(cy+6)*T;Y++)for(let X=(cx-8)*T;X<(cx+9)*T;X++){const e=Math.hypot((X/T-cx)/(RX+.4),(Y/T-cy)/(RY+.4))+(vn(X,Y,20,291)-.5)*.12;if(e>1||!F[Math.floor(Y/T)*W+Math.floor(X/T)])continue;
+   let c=e>.9?[96,78,60]:e>.82?[70,96,96]:[18+20*(1-e),40+26*(1-e),48+30*(1-e)];if(e<.82&&Math.sin(X*.2+Y*.6+vn(X,Y,30,292)*6)>.93)c=[90,130,136];
+   og.fillStyle='rgb('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+')';og.fillRect(X,Y,1,1)}
+  for(let k=0;k<6;k++)fx.drop.push([(cx+(hq(k,293)-.5)*8)*T,(cy+(hq(k,294)-.5)*4)*T,hq(k,295)*7]);aRes(cx-9,cy-6,cx+9,cy+6)}
+ /* Salão Oeste: o desabamento — luz e areia caindo do buraco do teto, rochas caídas na beirada do monte */
+ fx.beam.push([13*T,47*T]);dark.push([13*T,44*T,150,.8]);for(const [x,y] of[[10,42],[14,41],[17,44]])fx.sand.push([x*T+8,y*T-4,hq(x,y)*6.28]);
+ for(const [x,y] of[[7,47],[19,40],[18,49]])aNear('gr_rock_m',x,y,{road:0,m:0});aRes(5,37,23,51);
+ /* Grande Gruta: uma ruína antiga engolida pela rocha, na beirada norte — muro, pilastras inteiras e quebradas */
+ {const h=HALLS[4];for(const [n,a,e,o] of[['gr_ruin_wall',-2.2,.82,{fit:1}],['gr_column',-2.0,.84,{bw:0}],['gr_column_broken',-1.75,.88,{bw:0}],['gr_column_broken',-.95,.86,{bw:0,flip:true}],['gr_column',-.7,.84,{bw:0,flip:true}],['gr_ruin_wall',-1.2,.9,{fit:1,flip:true}]]){
+   const x=Math.round(h[0]+Math.cos(a)*h[2]*e),y=Math.round(h[1]+Math.sin(a)*h[3]*e);aNear(n,x,y,Object.assign({road:3,res:0,m:0},o))}}
+ /* Salão das Estalactites: estalagmites (rochas altas) em grupos colados na parede e gotas pingando do teto */
+ {const h=HALLS[5];for(let a=0;a<6;a++){const t=-2.9+a*1.05,x=Math.round(h[0]+Math.cos(t)*h[2]*.86),y=Math.round(h[1]+Math.sin(t)*h[3]*.84);aNear('gr_rock_tall',x,y,{road:2.5,m:0,fit:0,res:0})}
+  for(let k=0;k<10;k++){const x=Math.round(h[0]+(hq(k,296)-.5)*h[2]*1.4),y=Math.round(h[1]+(hq(k,297)-.5)*h[3]*1.2);if(F[y*W+x])fx.drop.push([x*T+8,y*T+8,hq(k,298)*7])}}
+ /* Salão do Sudeste: veios de cristal azulado brotando da face das paredes (no ov), com brilho pulsando (fx.crystal) */
+ {const h=HALLS[6];for(let y=h[1]-h[3]-2;y<=h[1]+h[3]+2;y++)for(let x=h[0]-h[2]-2;x<=h[0]+h[2]+2;x++){const k=y*W+x;
+   if(!F[k]||F[k-W]||hq(x,y*7)>.5)continue;const bx=x*T+8,by=y*T-2;
+   for(let q=0;q<4;q++){const ang=-1.57+(hq(q,x+y)-.5)*1.3,L=9+hq(q*3,x)*14,w=2+(hq(q,y)*3|0),ox=(hq(q*5,x*3)-.5)*12;
+    for(let s2=0;s2<L;s2++){const px=bx+ox+Math.cos(ang)*s2,py=by+Math.sin(ang)*s2,ww=w*(1-s2/L*.6);for(let d=-ww;d<=ww;d++){
+     og.fillStyle=d<-ww+1?'rgb(30,60,90)':d<0?'rgb(110,200,230)':'rgb(60,130,180)';og.fillRect(px+d|0,py|0,1,1)}}
+    og.fillStyle='rgb(220,250,255)';og.fillRect(bx+ox+Math.cos(ang)*(L-1)|0,by+Math.sin(ang)*(L-1)|0,1,1)}
+   fx.crystal.push([bx,by-6,hq(x,y)*6.28]);dark.push([bx,by-6,60,.6])}}
+ /* Câmara Funda: uma estátua antiga quebrada (a cabeça caída) debaixo do feixe de luz */
+ aNear('gr_statue_head',70,11,{fit:2,br:2,road:0,m:0});
  /* poeira no ar e areia escorrendo do teto */
  for(let k=0;k<90;k++){const x=4+hq(k,61)*(W-8)|0,y=4+hq(k,62)*(H-8)|0;if(F[y*W+x])fx.dust.push([x*T+8,y*T+8,hq(k,63)*6.28])}
  for(let k=0;k<200&&fx.sand.length<16;k++){const x=4+hq(k,64)*(W-8)|0,y=4+hq(k,65)*(H-8)|0;if(F[y*W+x]&&!F[(y-1)*W+x])fx.sand.push([x*T+8,y*T-4,hq(k,66)*6.28])}
