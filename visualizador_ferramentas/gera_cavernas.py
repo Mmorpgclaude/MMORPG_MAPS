@@ -102,10 +102,7 @@ function %(FN)s(){
 
 TEMPLO = dict(
  ID='ts', MS='nd', PRE=""" /* a parede norte da Galeria Norte avança dos dois lados da boca da passagem, para a peça encaixar na parede */
- {let ty=15;while(ty>2&&TY[(ty-1)*W+106]!=3)ty--;for(let y=ty;y<=ty+1;y++)for(let x=97;x<=115;x++){if(x>=103&&x<=109)continue;if(Math.abs(x-106)<=8||y==ty)TY[y*W+x]=3}}
- /* montes de areia (tipo 1): o desabamento do Salão Desmoronado Oeste (canto nordeste) e as duas dunas do Salão das Areias */
- for(const [cx,cy,rx,ry] of[[31,80,7,5],[143,57,9,5],[143,88,9,5]])for(let y=cy-ry-1;y<=cy+ry+1;y++)for(let x=cx-rx-1;x<=cx+rx+1;x++){const i=y*W+x;
-  if(TY[i]!=3&&Math.hypot((x-cx)/rx,(y-cy)/ry)+(vn(x*16,y*16,30,95)-.5)*.5<1)TY[i]=1}""", W=160, H=120, CH=115, FN='buriedTemple', NOME='Templo Soterrado', PORTA='da entrada de caverna com o portal esculpido (cave_temple), no morro de areia da Planície Escaldante,',
+ {let ty=15;while(ty>2&&TY[(ty-1)*W+106]!=3)ty--;for(let y=ty;y<=ty+1;y++)for(let x=97;x<=115;x++){if(x>=103&&x<=109)continue;if(Math.abs(x-106)<=8||y==ty)TY[y*W+x]=3}}""", W=160, H=120, CH=115, FN='buriedTemple', NOME='Templo Soterrado', PORTA='da entrada de caverna com o portal esculpido (cave_temple), no morro de areia da Planície Escaldante,',
  DESC='''   Um templo antigo engolido pelas dunas. O eixo do templo (lajes): Salão da Entrada, Galeria das Colunas, Salão do Ídolo e a
    Câmara Selada (o tesouro). Dos dois lados, SEIS salões desmoronados e criptas cheias de areia, largos para caçar, ligados em anel.''',
  ZN="['Templo Soterrado','Salão da Entrada','Galeria das Colunas','Salão do Ídolo','Câmara Selada','Salão Desmoronado Oeste','Cripta Oeste','Salão Desmoronado Leste','Cripta Leste','Salão das Areias','Galeria Norte']",
@@ -152,23 +149,7 @@ TEMPLO = dict(
   fire(Math.round(h[0]-h[2]*.55),Math.round(h[1]-h[3]*.6));fire(Math.round(h[0]+h[2]*.55),Math.round(h[1]-h[3]*.6));
   for(let q=0;q<3;q++){const sx=Math.round(h[0]+(q-1)*h[2]*.45);let y=Math.round(h[1]);while(y>0&&F[(y-1)*W+sx])y--;
    if(y<=0||(k==9&&Math.abs(sx-106)<12))continue;fx.sand.push([sx*T+8,y*T-4,hq(k,q)*6.28]);
-   const px=sx*T+8,py=y*T+34;for(let j=-3;j<=3;j++)for(let i=-9;i<=9;i++){if((i*i)/81+(j*j)/9>1)continue;og.fillStyle=j<0?'#dcbc84':'#c8a46a';og.fillRect(px+i,py+j,1,1)}}}
- /* um tema para cada salão de caça, só na beirada (o meio continua livre) */
- const rimPut=(k,list)=>{const h=HALLS[k];for(const [n,a,e,o] of list){const x=Math.round(h[0]+Math.cos(a)*h[2]*e),y=Math.round(h[1]+Math.sin(a)*h[3]*e);
-   aNear(n,x,y,Object.assign({road:2.5,res:0,m:0},o))}};
- /* Salão Desmoronado Oeste: o teto caiu no canto nordeste — monte de areia, feixe de luz e areia caindo, muro e colunas tombados */
- fx.beam.push([31*T,82*T]);dark.push([31*T,79*T,140,.8]);for(const [x,y] of[[28,77],[33,76]])fx.sand.push([x*T+8,y*T-4,hq(x,y)*6.28]);
- rimPut(4,[['ruin_wall',-.95,.86,{fit:1}],['column_broken',-.35,.9,{bw:0}],['column_broken',-1.5,.88,{bw:0,flip:true}]]);
- /* Cripta Oeste: dois obeliscos guardando a parede do fundo e uma fileira de jarros de oferenda na parede oeste */
- rimPut(5,[['obelisk',-1.95,.84,{bw:1}],['obelisk',-1.2,.84,{bw:1}],['jar',3.0,.86,{bw:0,fit:0}],['jar',2.7,.86,{bw:0,fit:0}],['jar_broken',2.4,.86,{bw:0,fit:0}],['jar',-2.7,.86,{bw:0,fit:0}]]);
- /* Salão Desmoronado Leste: a colunata do salão caiu — colunas inteiras e quebradas alternadas na beirada sul */
- rimPut(6,[['column',.5,.86,{bw:0}],['column_broken',.95,.88,{bw:0}],['column',1.4,.9,{bw:0}],['column_broken',1.85,.88,{bw:0,flip:true}],['column',2.3,.86,{bw:0}],['ruin_wall',2.75,.86,{fit:1,flip:true}]]);
- /* Cripta Leste: a cabeça de uma estátua caída num canto, obeliscos e jarros de oferenda */
- rimPut(7,[['statue_head',-.7,.8,{fit:2,br:2}],['obelisk',-2.0,.84,{bw:1}],['jar',2.6,.86,{bw:0,fit:0}],['jar_broken',2.9,.86,{bw:0,fit:0}],['jar',.5,.88,{bw:0,fit:0}]]);
- /* Salão das Areias: duas dunas (no PRE) e o topo de colunas meio enterradas na areia, com areia caindo do teto */
- {const h=HALLS[8];for(const [x,y,f] of[[138,57,0],[149,58,1],[139,88,1],[148,87,0]]){const c0=mkA('column_broken',!!f),hh=Math.round(c0.height*.5),[c,,q]=cmCv(c0.width,hh);q.drawImage(c0,0,0);
-   const i=y*W+x;if(!F[i]||S[i])continue;put(c,x*T+8-(c.width>>1),(y+1)*T-2);S[i]=1}
-  for(const [x,y] of[[140,55],[146,86]])fx.sand.push([x*T+8,y*T-4,hq(x,y)*6.28])}''')
+   const px=sx*T+8,py=y*T+34;for(let j=-3;j<=3;j++)for(let i=-9;i<=9;i++){if((i*i)/81+(j*j)/9>1)continue;og.fillStyle=j<0?'#dcbc84':'#c8a46a';og.fillRect(px+i,py+j,1,1)}}}''')
 TEMPLO['SLR'] = 'id<.33?178:id<.66?166:190'
 TEMPLO['SLG'] = 'id<.33?150:id<.66?138:162'
 TEMPLO['SLB'] = 'id<.33?112:id<.66?100:122'
