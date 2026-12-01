@@ -12,10 +12,6 @@
   "nome": "Exemplo: Vale das Caravanas (Deserto)"
  },
  {
-  "id": "lg",
-  "nome": "Lago Subterrâneo"
- },
- {
   "id": "ga",
   "nome": "Gruta do Arco Vermelho"
  },
@@ -42,5 +38,9 @@
  {
   "id": "ge",
   "nome": "Grutas Esquecidas"
+ },
+ {
+  "id": "lg",
+  "nome": "Lago Subterrâneo"
  }
 ]

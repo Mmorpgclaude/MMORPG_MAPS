@@ -19,6 +19,10 @@
 - **Sai:** pela **borda sul, colunas 56-63**: `{k:'edge', m:'ci', x:2088, y:504}` — volta para as Cisternas, no tile
   (130, 31), na frente da parede quebrada.
 
+- **Passagem secreta para o Lago Subterrâneo (`lg`):** uma fenda estreita sai do canto leste da Câmara Funda e sobe na rocha
+  (túnel `[78,12,92,5]`); o fundo dela escurece (no `ov`) e é a porta (tiles 91-93, 3, campo `doors`), chegando no Lago em
+  (28, 28), na frente da abertura da parede do Salão dos Cristais. A volta chega aqui em (92, 6).
+
 ## Áreas (zonas)
 
 | # | Zona | O que tem |

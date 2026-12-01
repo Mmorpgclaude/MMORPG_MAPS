@@ -18,6 +18,9 @@
   gerador da Gruta. Chega aqui na **Chegada (60, 126)** (px: 968, 2016).
 - **Sai:** pelo pé da escada, a **borda sul, colunas 56-63**: `{k:'edge', m:'ga', x, y}` — volta para a Câmara do Fundo
   da Gruta, no tile (78, 15).
+- **Segunda entrada, das Grutas Esquecidas (`ge`):** uma abertura estreita e escura na parede norte do **Salão dos
+  Cristais** (no `ov`, sobre a rocha); a porta são os tiles do pé dela (27-29, 25), campo `doors` (novo neste gerador),
+  levando ao fim da fenda secreta da Câmara Funda das Grutas, tile (92, 6). Quem vem das Grutas chega aqui em (28, 28).
 - A abertura é uma **porta**: o jogo é plano; no Lago, a chegada tem a escada de corda (provisória: o rolo de corda).
 
 ## Áreas (zonas)

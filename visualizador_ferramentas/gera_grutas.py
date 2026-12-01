@@ -19,7 +19,7 @@ GRUTAS = dict(
    Sudeste) e, no fundo, a Câmara Funda, com luz entrando por uma fenda do teto.''',
  ZN="['Grutas Esquecidas','Entrada das Grutas','Corredor Estreito','Salão do Eco','Salão Oeste','Grande Gruta','Salão das Estalactites','Salão do Sudeste','Câmara Funda']",
  HALLS="[[60,110,10,6,1,0],[46,86,16,8,2,0],[102,84,20,13,3,0],[22,52,17,15,4,0],[70,50,22,14,5,0],[130,42,20,15,6,0],[134,98,18,12,7,0],[70,14,14,7,8,0]]",
- TUN="[[60,116,60,110,4],[60,110,46,86,4],[46,86,102,84,4],[46,86,22,52,4],[22,52,70,50,4],[102,84,70,50,4],[70,50,130,42,4],[102,84,134,98,4],[130,42,134,98,4],[70,50,70,14,3.4]]",
+ TUN="[[60,116,60,110,4],[60,110,46,86,4],[46,86,102,84,4],[46,86,22,52,4],[22,52,70,50,4],[102,84,70,50,4],[70,50,130,42,4],[102,84,134,98,4],[130,42,134,98,4],[70,50,70,14,3.4],[78,12,92,5,2.0]]",
  SD=260, R0='[110,82,62]', R1='[128,96,70]', R2='[92,68,52]', R3='[146,112,82]',
  SLR='0', SLG='0', SLB='0', FR=82, FG=62, FB=48, VX='130*16+8', VY='31*16+8',
  OBJ=''' /* tocha presa na face da parede de cima: no tile de chão mais perto com rocha logo acima (não bloqueiam) */
@@ -102,7 +102,12 @@ GRUTAS = dict(
  /* e o santuário antigo da folha: o altar com a tigela de oferendas na parede do fundo, ladeado por obeliscos quebrados;
     a cabeça da estátua caída de lado */
  aNear('ge_altar',70,9,{fit:1,br:1,bw:2,road:0,m:0});aNear('ge_obelisk1',64,9,{bw:0,road:0,m:0,fit:0});aNear('ge_obelisk2',76,9,{bw:0,road:0,m:0,fit:0});
- aNear('gr_statue_head',79,14,{fit:2,br:2,road:0,m:0});''')
+ aNear('gr_statue_head',79,14,{fit:2,br:2,road:0,m:0});
+ /* a passagem secreta: uma fenda estreita sai do canto leste da Câmara Funda e sobe na rocha; o fundo dela, escuro, é a porta
+    para o Lago Subterrâneo (lg), chegando lá na frente da abertura da parede do Salão dos Cristais (28, 28) */
+ {let top=99;for(let y=2;y<14;y++)for(let x=86;x<=96;x++)if(F[y*W+x]&&y<top)top=y;const cells=[];for(let x=86;x<=96;x++)if(F[top*W+x])cells.push(x,top);
+  for(let y=top*T;y<(top+4)*T;y+=2){const a=.95-.75*(y-top*T)/(4*T);for(let x=84;x<=97;x++){if(!F[Math.floor(y/T)*W+x])continue;og.fillStyle='rgba(6,4,3,'+a.toFixed(2)+')';og.fillRect(x*T,y,T,2)}}
+  aRes(84,top-1,97,top+5);DOORS.push({m:'lg',cells,x:28*16+8,y:28*16+8})}''')
 
 d = dict(GRUTAS); d['HELPER'] = HELPER
 pasta = 'Mapa_GrutasEsquecidas'
