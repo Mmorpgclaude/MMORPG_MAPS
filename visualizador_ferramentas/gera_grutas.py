@@ -22,23 +22,21 @@ GRUTAS = dict(
  TUN="[[60,116,60,110,4],[60,110,46,86,4],[46,86,102,84,4],[46,86,22,52,4],[22,52,70,50,4],[102,84,70,50,4],[70,50,130,42,4],[102,84,134,98,4],[130,42,134,98,4],[70,50,70,14,3.4]]",
  SD=260, R0='[110,82,62]', R1='[128,96,70]', R2='[92,68,52]', R3='[146,112,82]',
  SLR='0', SLG='0', SLB='0', FR=82, FG=62, FB=48, VX='130*16+8', VY='31*16+8',
- OBJ=''' /* tocha e raízes presas na face da parede de cima: no tile de chão mais perto com rocha logo acima (não bloqueiam) */
+ OBJ=''' /* tocha presa na face da parede de cima: no tile de chão mais perto com rocha logo acima (não bloqueiam) */
  const onWall=(tx,ty)=>{for(let d=0;d<=8;d++)for(let j=-d;j<=d;j++)for(let i=-d;i<=d;i++){if(Math.max(Math.abs(i),Math.abs(j))!=d)continue;
    const x=tx+i,y=ty+j,k=y*W+x;if(x>2&&y>2&&x<W-3&&y<H-3&&F[k]&&!F[k-W]&&!F[k-W-1]&&!F[k-W+1]&&!S[k]&&!AUSE[k])return [x,y]}return null};
  const wtorch=(tx,ty,f)=>{const p=onWall(tx,ty);if(!p)return;const c=aPut(f?'ci_torch2':'ci_torch1',p[0],p[1],{walk:true,res:1,bw:0,dy:-12}),e=last(),x=e.x+(c.width>>1),y=e.y-c.height+9;
   fx.lamp.push([x,y]);dark.push([x,y,120,1])};
- const roots=(tx,ty,n)=>{const p=onWall(tx,ty);if(p)aPut(n,p[0],p[1],{walk:true,res:1,bw:0,dy:-10})};
  /* Entrada: o acampamento de quem abriu a passagem (fogueira, baú, saco de dormir, picareta) */
  fire(55,110);aNear('ci_chest',52,108,{road:1,bw:0,m:0});aNear('ci_bedroll',58,113,{road:1,bw:0,fit:0});aNear('ci_pickaxe',66,107,{road:1,bw:0,fit:0});
- /* Corredor das Raízes: raízes grossas descendo das paredes dos dois lados */
- for(const [x,n] of[[36,'ci_roots'],[44,'ci_roots_s'],[52,'ci_roots'],[60,'ci_roots_s']])roots(x,79,n);wtorch(40,80,0);wtorch(56,80,1);
- /* 5 salões de caça (2 a 6): meio vazio; formações de rocha só coladas na parede, raízes e duas tochas no alto de cada um */
+ /* Corredor das Raízes: duas tochas (sem raízes no mapa, pedido do Ricardo) */
+ wtorch(40,80,0);wtorch(56,80,1);
+ /* 5 salões de caça (2 a 6): meio vazio; formações de rocha só coladas na parede e duas tochas no alto de cada um */
  for(let k=2;k<=6;k++){const h=HALLS[k];
   if(k!=3&&k!=5)aScat(['gr_rock_m','gr_rock_tall'],3,600+k*10,   /* Salão Oeste e Estalactites sem rochas (pedido do Ricardo) */(x,y)=>{const e=Math.hypot((x-h[0])/h[2],(y-h[1])/h[3]);return e>.74&&e<.98},{fit:0,br:1,road:0});
-  wtorch(Math.round(h[0]-h[2]*.55),Math.round(h[1]-h[3]*.7),0);wtorch(Math.round(h[0]+h[2]*.55),Math.round(h[1]-h[3]*.7),1);
-  if(k!=3&&k!=5)roots(Math.round(h[0]+(k%2?-.15:.15)*h[2]),Math.round(h[1]-h[3]*.95),k%2?'ci_roots':'ci_roots_s')}
- /* Câmara Funda: luz entrando por uma fenda do teto, raízes enormes e uma tocha de cada lado */
- fx.beam=[[70*T+8,15*T]];dark.push([70*T+8,13*T,130,.8]);roots(64,8,'ci_roots');roots(76,8,'ci_roots');wtorch(60,9,0);wtorch(80,9,1);
+  wtorch(Math.round(h[0]-h[2]*.55),Math.round(h[1]-h[3]*.7),0);wtorch(Math.round(h[0]+h[2]*.55),Math.round(h[1]-h[3]*.7),1)}
+ /* Câmara Funda: luz entrando por uma fenda do teto e uma tocha de cada lado */
+ fx.beam=[[70*T+8,15*T]];dark.push([70*T+8,13*T,130,.8]);wtorch(60,9,0);wtorch(80,9,1);
  const og=oc.getContext('2d');fx.drop=[];fx.crystal=[];
  const ok=(x,y)=>F[y*W+x]&&!S[y*W+x];
  /* chão com mais variedade (no ov, anda-se por cima): poças rasas e manchas de cascalho grosso */
