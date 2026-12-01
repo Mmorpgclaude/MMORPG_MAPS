@@ -32,15 +32,15 @@
   "nome": "Cisternas da Cidade"
  },
  {
-  "id": "ge",
-  "nome": "Grutas Esquecidas"
- },
- {
   "id": "lg",
   "nome": "Lago Subterrâneo"
  },
  {
   "id": "ts",
   "nome": "Templo Soterrado"
+ },
+ {
+  "id": "ge",
+  "nome": "Grutas Esquecidas"
  }
 ]

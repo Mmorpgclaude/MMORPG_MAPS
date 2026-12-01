@@ -1,7 +1,7 @@
 extends "res://scripts/fx_base.gd"
 ## Grutas Esquecidas (ge), grutas naturais atrás da parede desabada das Cisternas da Cidade: poeira flutuando no ar parado, areia escorrendo das frestas do teto,
 ## o fogo das fogueiras dos exploradores (D.fire, como no fx_dx.gd do kit) e o brilho das lanternas (D.lamp).
-## Listas do gerador: D.dust [x, y, fase], D.sand [x, y, fase], D.fire [x, y], D.lamp [x, y], D.beam [x, y] (feixe de luz do teto), D.drop [x, y, fase] (gotas), D.crystal [x, y, fase] (brilho dos cristais).
+## Listas do gerador: D.dust [x, y, fase], D.sand [x, y, fase], D.fire [x, y], D.lamp [x, y], D.beam [x, y] (feixe de luz do teto), D.drop [x, y, fase] (gotas), D.crystal [x, y, fase] (brilho dos cristais e do minério), D.glint [x, y, fase] (reflexo das tochas no lago).
 
 func _flick(i: float) -> float:
 	return 0.82 + 0.18 * sin(tt * 9.0 + i * 1.7) * sin(tt * 3.3 + i * 2.9)
@@ -73,3 +73,8 @@ func glow(_a: float) -> void:
 		ell(C[0], C[1], 16.0, 10.0, Color(0.4, 0.8, 1.0, 0.10 * p), false, 18)
 		ell(C[0], C[1], 7.0, 5.0, Color(0.6, 0.9, 1.0, 0.16 * p), false, 14)
 		if p > 0.95: fr(Color(1, 1, 1, 0.8), roundi(C[0] + sin(C[2] * 5.0) * 4.0), roundi(C[1] - 3), 1, 1)
+	# reflexo das tochas tremendo na água do lago (D.glint [x, y, fase])
+	for P in D.get("glint", []):
+		if not inview(P[0], P[1], 30): continue
+		var a := 0.5 + 0.5 * sin(tt * 2.1 + P[2] * 3.0)
+		fr(Color(1.0, 0.72, 0.38, 0.75 * a), roundi(P[0] + sin(tt * 0.7 + P[2]) * 3.0), roundi(P[1]), 5 + int(a * 6.0), 1)

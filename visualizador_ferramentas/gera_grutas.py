@@ -103,6 +103,28 @@ GRUTAS = dict(
     a cabeça da estátua caída de lado */
  aNear('ge_altar',70,9,{fit:1,br:1,bw:2,road:0,m:0});aNear('ge_obelisk1',64,9,{bw:0,road:0,m:0,fit:0});aNear('ge_obelisk2',76,9,{bw:0,road:0,m:0,fit:0});
  aNear('gr_statue_head',79,14,{fit:2,br:2,road:0,m:0});
+ /* Grande Gruta: o obelisco que sobrou da folha, perto da ruína (liga a ruína ao santuário do fundo) */
+ aPut('ge_obelisk3',83,42,{bw:0,res:0});
+ /* Salão Oeste: veios de minério azul na face da parede (no ov), brilhando fraco */
+ for(let y=34;y<=56;y++)for(let x=3;x<=27;x++){const k=y*W+x;if(!F[k]||F[k-W]||hq(x*5,y*11)>.4)continue;const bx=x*T+2+(hq(x,y)*10|0),by=y*T-13+(hq(y,x)*6|0);
+  for(let q=0;q<7;q++){const px=bx+(hq(q,x+y)*12|0),py=by+(hq(q*3,x)*6|0);og.fillStyle='rgb(24,44,70)';og.fillRect(px-1,py-1,3,3);og.fillStyle=q%3?'rgb(70,140,200)':'rgb(150,215,240)';og.fillRect(px,py,1+(q%2),1)}
+  if(hq(x,y*3)<.5)fx.crystal.push([bx+6,by+3,hq(x,y)*6.28])}
+ /* trilho velho desenhado no chão (no ov, anda-se por cima): sai do Salão Oeste e desce pelo túnel até o Corredor Estreito,
+    com trechos faltando */
+ {const P=[[12,49],[20,54],[28,64],[36,76],[42,84],[50,90]];let d=0;
+  for(let k=0;k<P.length-1;k++){const [ax,ay]=P[k],[bx,by]=P[k+1],L=Math.hypot(bx-ax,by-ay)*T,ux=(bx-ax)*T/L,uy=(by-ay)*T/L,nx=-uy,ny=ux;
+   for(let s2=0;s2<L;s2+=1,d++){if(vn(d,0,30,301)<.32)continue;const x=ax*T+8+ux*s2,y=ay*T+8+uy*s2;if(!F[Math.floor(y/T)*W+Math.floor(x/T)])continue;
+    if(d%9<3)for(let o=-7;o<=7;o++){og.fillStyle=o==-7||o==7?'rgb(40,26,16)':'rgb(98,66,40)';og.fillRect(x+nx*o|0,y+ny*o|0,1,1)}
+    for(const o of[-4,4]){og.fillStyle='rgb(40,34,30)';og.fillRect(x+nx*o|0,y+ny*o|0,1,1);og.fillStyle='rgb(110,96,84)';og.fillRect(x+nx*(o-1)|0,y+ny*(o-1)|0,1,1)}}}}
+ /* Salão do Eco: estalagmites em volta do lago e o reflexo das tochas na água (fx.glint) */
+ for(const [n,x,y] of[['ge_stalag2',107,88],['ge_stalag1',121,90],['ge_stalag3',110,95],['ge_stalag1',119,95]]){const i=y*W+x;if(F[i]&&!S[i])aPut(n,x,y,{bw:0,res:0})}
+ for(let k=0;k<20;k++)fx.glint.push([(110+hq(k,311)*8)*T,(89.5+hq(k,312)*3)*T,hq(k,313)*6.28]);
+ /* Salão do Sudeste: mais cristais, maiores, com brilho */
+ {const h=HALLS[6];for(const [n,a,e] of[['ge_crystal_l',-1.7,.86],['ge_crystal_l',1.2,.86],['ge_crystal_m',2.1,.86],['ge_crystal_s',-2.8,.84],['ge_crystal_m',-.1,.88]]){
+   const x=Math.round(h[0]+Math.cos(a)*h[2]*e),y=Math.round(h[1]+Math.sin(a)*h[3]*e),c=aNear(n,x,y,{road:2.5,m:0,fit:0,bw:0});if(c){const E=last(),cx=E.x+(c.width>>1),cy=E.y-c.height*.55;fx.crystal.push([cx,cy,hq(x,y)*6.28]);dark.push([cx,cy,90,.85])}}}
+ /* Entrada das Grutas: um poste com lampião na parede e o carrinho perto do acampamento (ligam a entrada à mineração) */
+ {const p=onWall(64,106);if(p){const c=aPut('ge_lamppost',p[0],p[1],{walk:true,res:1,bw:0,dy:-6}),e=last(),lx=e.x+Math.round(c.width*.72),ly=e.y-c.height+44;fx.lamp.push([lx,ly]);dark.push([lx,ly,110,1])}
+  aNear('ge_cart',67,111,{road:1,m:0,fit:1,bw:1})}
  /* a passagem secreta: uma fenda estreita sai do canto leste da Câmara Funda e sobe na rocha; o fundo dela, escuro, é a porta
     para o Lago Subterrâneo (lg), chegando lá na frente da abertura da parede do Salão dos Cristais (28, 28) */
  {let top=99;for(let y=2;y<14;y++)for(let x=86;x<=96;x++)if(F[y*W+x]&&y<top)top=y;const cells=[];for(let x=86;x<=96;x++)if(F[top*W+x])cells.push(x,top);

@@ -50,6 +50,12 @@ Nos salões de caça (menos o Oeste e o das Estalactites, que ficam **sem rochas
 | Salão do Sudeste | **veios de cristal azulado** brotando da face das paredes (no `ov`), com brilho pulsando (`fx.crystal`) e luz à noite |
 | Câmara Funda | **santuário antigo**: altar com a tigela de oferendas ladeado por obeliscos quebrados, e a **cabeça da estátua** caída ao lado, debaixo do feixe de luz |
 
+Mais detalhes: na **Grande Gruta**, o terceiro obelisco da folha (`ge_obelisk3`) perto da ruína; no **Salão Oeste**, **veios de
+minério azul** na face da parede (no `ov`, brilho em `fx.crystal`); um **trilho velho** desenhado no chão (no `ov`, com trechos
+faltando) do Salão Oeste até o Corredor Estreito; no **Salão do Eco**, estalagmites em volta do lago e o **reflexo das tochas**
+tremendo na água (`fx.glint`); no **Salão do Sudeste**, mais cristais (grandes); na **Entrada**, um poste com lampião e o
+carrinho de mina perto do acampamento.
+
 Em todo o mapa o chão tem **poças rasas** e **manchas de cascalho grosso** (no `ov`, anda-se por cima).
 
 **Sem raízes** em todo o mapa (pedido do Ricardo).
@@ -79,6 +85,6 @@ foram recortadas dela em 1/4 e 128 cores (registro em `pecas_folha_grutas.json`)
 | `ge_cart`, `ge_ore` (carrinho tombado, pilha de minério) | na beirada do desabamento, no Salão Oeste | no pé |
 | `ge_rail` (trilho quebrado) | no Salão Oeste e no Corredor Estreito | não (anda-se por cima) |
 
-Não usados: `ge_obelisk3`, `ge_stalag` no Salão das Estalactites (o Ricardo tirou as rochas de lá).
+Não usados: `ge_stalag` no Salão das Estalactites (o Ricardo tirou as rochas de lá).
 Também: da folha das Cisternas `ci_torch1`, `ci_torch2`, `ci_chest`, `ci_bedroll`, `ci_pickaxe`; do kit `firepit`; retingidas na
 cor da rocha daqui `gr_column`, `gr_column_broken`, `gr_ruin_wall`, `gr_statue_head`.
