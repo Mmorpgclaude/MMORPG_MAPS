@@ -232,6 +232,23 @@ function priestTomb(){
   const nx=x*T+4,ny=y*T-14;for(let py=ny;py<ny+11;py++)for(let px=nx;px<nx+8;px++){const top=py-ny<3&&Math.abs(px-nx-3.5)>3-(py-ny);if(top)continue;P(py==ny+10?[206,164,66]:[40,26,16],px,py)}
   if(hq(x,y)<.5){P([120,60,40],nx+2,ny+6);P([120,60,40],nx+3,ny+6);P([150,80,50],nx+2,ny+7);P([150,80,50],nx+3,ny+7);P([150,80,50],nx+4,ny+7);P([120,60,40],nx+3,ny+8)}
   P([200,200,190],nx+5,ny+8);P([200,200,190],nx+5,ny+9);P([255,210,110],nx+5,ny+7);fx.crystal.push([nx+5,ny+7,hq(x,y)*6.28])}
+ /* ===== peças da folha do sarcófago (Assets_Tumba/folha_tumba.png) ===== */
+ const sarcF=(n,x,y,bw,br,o={})=>{if(!free(x,y))return null;const c=aPut(n,x,y,Object.assign({bw,br,res:1},o));return c};
+ /* Câmara Funerária: o sarcófago do sacerdote (tampa dourada) no fim do tapete, na frente do altar, com os vasos canópicos e
+    os incensários acesos dos lados; sarcófagos de pé encostados na parede de cima */
+ {let wy=-1;for(let y=3;y<20;y++)if(F[y*W+85]&&!F[(y-1)*W+85]){wy=y;break}const sy=wy+11;
+  sarcF('tb_sarc',85,sy,2,3);for(const [n,dx] of[['tb_canopic1',-5],['tb_canopic2',5],['tb_canopic2',-7],['tb_canopic1',7]])if(free(85+dx,sy))aPut(n,85+dx,sy,{bw:0,res:0,flip:dx>0});
+  for(const dx of[-4,4]){const x=85+dx,y=sy-4;if(free(x,y)){aPut('tb_incense',x,y,{bw:0,res:0});const e=last(),px=e.x+(e.sw>>1),py=e.y-e.sh+6;fx.fire.push([px,py]);dark.push([px,py,90,1])}}
+  for(const x of[63,70,100,107]){const y=wy+1;if(free(x,y))aPut('tb_sarc_up',x,y,{bw:0,res:0,flip:x>85})}}
+ /* Sala das Oferendas: mesas de oferendas e incensários dos lados do tapete */
+ for(const [x,y] of[[73,98],[97,98]])sarcF('tb_table',x,y,2,1);
+ for(const [x,y] of[[73,114],[97,114]])if(free(x,y)){aPut('tb_incense',x,y,{bw:0,res:0});const e=last(),px=e.x+(e.sw>>1),py=e.y-e.sh+6;fx.fire.push([px,py]);dark.push([px,py,90,1])}
+ /* Salão dos Sarcófagos (leste, 4ª): sarcófagos abertos na beirada e sarcófagos de pé na parede de cima */
+ {const [x0,y0,x1,y1]=ROOMS[7];for(const [x,y] of[[x0+7,y1-3],[x1-8,y1-3]])sarcF('tb_sarc_open',x,y,2,2,{flip:x>(x0+x1)/2});
+  for(let x=x0+6;x<=x1-6;x+=6)if(free(x,y0+2))aPut('tb_sarc_up',x,y0+2,{bw:0,res:0,flip:x>(x0+x1)/2});
+  for(const [x,y] of[[x0+3,y0+12],[x1-3,y0+12]])if(free(x,y))aPut('tb_canopic1',x,y,{bw:0,res:0})}
+ /* Câmara dos Vasos: alguns vasos canópicos entre os jarros */
+ {const [x0,y0,x1,y1]=ROOMS[1];for(const x of[x0+10,x1-10])if(free(x,y0+6))aPut('tb_canopic2',x,y0+6,{bw:0,res:0})}
  /* ===== muro desabado para dentro em duas áreas de caça (Câmara dos Vasos, a oeste, e Salão das Colunas, a leste): um rombo
     no muro de fora (no ov), blocos caídos e entulho no chão (os blocos bloqueiam) ===== */
  for(const k of[1,6]){const [x0,y0,x1,y1]=ROOMS[k],L=k<4,cy=(y0+y1)>>1,wx=L?x0*T:(x1+1)*T,dir=L?1:-1,ya=(cy+1)*T+8,yb=(cy+11)*T;

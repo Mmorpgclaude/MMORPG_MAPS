@@ -56,6 +56,13 @@ do teto e poeira dourada.
   muro de fora (no `ov`), entulho espalhado e blocos caídos (bloqueiam); areia escorrendo do rombo; sem colunas nesse trecho.
 - **Teias** nos quatro cantos de todas as salas e **poeira grossa** acumulada nos cantos (no `ov`).
 
+- **Peças da folha do sarcófago** (`Assets_Tumba/folha_tumba.png`, gerada pelo Ricardo com `PROMPT_ASSETS_TUMBA.md`;
+  registro em `pecas_folha_tumba.json`): na Câmara Funerária, o **sarcófago do sacerdote** com a tampa dourada (`tb_sarc`) no
+  fim do tapete, na frente do altar, com **vasos canópicos** (`tb_canopic1/2`) e **incensários acesos** (`tb_incense`) dos
+  lados e **sarcófagos de pé** (`tb_sarc_up`) encostados na parede de cima; na Sala das Oferendas, **mesas de oferendas**
+  (`tb_table`) e incensários; no Salão dos Sarcófagos, **sarcófagos abertos** (`tb_sarc_open`) na beirada e sarcófagos de pé
+  na parede; vasos canópicos também na Câmara dos Vasos. Colisão no pé.
+
 ## Chefão (para quem integrar)
 
 - **Onde nasce:** no meio da Câmara Funerária, tile **(85, 34)**.

@@ -5,6 +5,6 @@ AVISO tamanho 170×140 (só lugar de dentro pode ter outro tamanho)
 OK    chão com 2720×2240 px (16 px por tile)
 OK    gen_data com 1 texel por tile
 OK    passagem {"k": "edge", "m": "tp", "x": 712, "y": 936}: 8 células na borda, livres
-OK    13221 de 13221 tiles livres alcançáveis a partir da passagem
+OK    13160 de 13160 tiles livres alcançáveis a partir da passagem
 OK    arte recortada com no máximo 128 cores (maior peça: 128)
-objetos: 297 · zonas: Tumba do Sacerdote, Escadaria, Sala das Oferendas, Câmara Funerária, Galeria dos Escribas, Câmara dos Vasos, Câmara dos Ritos, Salão dos Guardiões, Câmara das Joias, Câmara dos Tesouros, Salão das Colunas, Salão dos Sarcófagos
+objetos: 320 · zonas: Tumba do Sacerdote, Escadaria, Sala das Oferendas, Câmara Funerária, Galeria dos Escribas, Câmara dos Vasos, Câmara dos Ritos, Salão dos Guardiões, Câmara das Joias, Câmara dos Tesouros, Salão das Colunas, Salão dos Sarcófagos
