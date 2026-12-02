@@ -48,11 +48,11 @@
   "nome": "Santuário do Guardião"
  },
  {
-  "id": "tp",
-  "nome": "Planalto das Três Pirâmides"
- },
- {
   "id": "cm",
   "nome": "Cidade dos Mercadores"
+ },
+ {
+  "id": "tp",
+  "nome": "Planalto das Três Pirâmides"
  }
 ]

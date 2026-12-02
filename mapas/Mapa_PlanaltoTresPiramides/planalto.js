@@ -166,10 +166,31 @@ function pyramidPlateau(){
  const big=(n,tx,ty,x0,x1,br,o={})=>{const c=aPut(n,tx,ty,Object.assign({walk:true,res:0},o));for(let j=0;j<br;j++)for(let i=x0;i<=x1;i++){const xx=tx+i,yy=ty-j;if(xx>=0&&yy>=0&&xx<W&&yy<H)S[yy*W+xx]=1}
   aRes(tx+x0-1,ty-br,tx+x1+1,ty+1);return c};
  /* ===== A Grande Pirâmide, no fim da avenida (a entrada escura no meio da escadaria: futura masmorra, ainda sem porta) ===== */
- big('tp_pyramid_big',GP[0],GP[1]+9,-6,6,8);dark.push([GP[0]*T+8,(GP[1]+3)*T,70,.7]);
+ fx.glint=[];fx.sandfall=[];const tip=(e,dy)=>[e.x+(e.sw>>1),e.y-e.sh+dy];
+ big('tp_pyramid_big',GP[0],GP[1]+9,-6,6,8);{const e=last();fx.glint.push([...tip(e,10),0]);
+  for(const [u,v] of[[.5,.48],[.5,.62],[.5,.76],[.3,.62],[.7,.62],[.22,.78],[.78,.78]])fx.sandfall.push([e.x+e.sw*u,e.y-e.sh+e.sh*v,u])}dark.push([GP[0]*T+8,(GP[1]+3)*T,70,.7]);
  /* Pirâmide Menor (inteira) e Pirâmide Desabada (com blocos caídos), nos cantos do norte */
- big('tp_pyramid',PM[0],PM[1]+5,-3,3,5);big('tp_pyramid_ruin',PD[0],PD[1]+5,-4,4,5);
-  /* ===== Avenida dos Reis: dos dois lados, estátuas de reis, obeliscos e braseiros alternados ===== */
+ big('tp_pyramid',PM[0],PM[1]+5,-3,3,5);{const e=last();fx.glint.push([...tip(e,8),1.7]);for(const u of[.35,.65])fx.sandfall.push([e.x+e.sw*u,e.y-e.sh+e.sh*.55,u])}
+ big('tp_pyramid_ruin',PD[0],PD[1]+5,-4,4,5);{const e=last();fx.glint.push([...tip(e,14),3.1]);fx.sandfall.push([e.x+e.sw*.4,e.y-e.sh+e.sh*.5,.4])}
+ /* blocos caídos da Pirâmide Desabada espalhados em volta dela (bloqueiam) */
+ for(const [n,dx,dy] of[['tp_block1',-8,1],['tp_block2',7,2],['tp_block3',-5,4],['tp_block1',4,5],['tp_block3',9,-2],['tp_block2',-9,-3]]){const x=PD[0]+dx,y=PD[1]+5+dy,i=y*W+x;if(F[i]&&!S[i])aPut(n,x,y,{bw:0,res:0,flip:hq(x,y)<.5})}
+  /* ===== a Avenida dos Reis inteira (lajes, no ov, por cima do chão) e a praça na frente da Grande Pirâmide com um mosaico
+    de pastilhas turquesa e ouro ===== */
+ {const og=oc.getContext('2d'),id=og.getImageData(0,0,FW,FH),Dd=id.data;
+  const slab=(x,y,sw,shh,plaza)=>{const row=Math.floor(y/shh),off=(row&1)*(sw>>1),u=(x+off)%sw,v=y%shh,idd=hq(Math.floor((x+off)/sw),row),grain=.93+.14*hq(x,y)*hq(x+1,y>>1);
+   let cc=[[200,166,114],[214,180,126],[188,154,102]][(idd*3)|0],k=grain*(.95+.1*hq(idd*99|0,3));if(u==0||v==0)cc=[136,104,68];else if(u==1||v==1)k*=1.1;else if(u==sw-1||v==shh-1)k*=.85;
+   return ds5b(cc[0]*k,cc[1]*k,cc[2]*k,x,y,1)};
+  const set=(x,y,c)=>{const o=(y*FW+x)*4;Dd[o]=c[0];Dd[o+1]=c[1];Dd[o+2]=c[2];Dd[o+3]=255};
+  for(let y=34*T;y<FH;y++)for(let x=72*T-4;x<79*T+4;x++){if(!F[Math.floor(y/T)*W+Math.floor(x/T)])continue;const e=(x<72*T||x>=79*T)?hq(x>>1,y>>1)<.5:true;if(e)set(x,y,slab(x,y,16,16,false))}
+  const PX0=63*T,PX1=88*T,PY0=33*T,PY1=41*T,mx=75*T+8,my=37*T;
+  for(let y=PY0;y<PY1;y++)for(let x=PX0;x<PX1;x++){if(!F[Math.floor(y/T)*W+Math.floor(x/T)])continue;const edge=x<PX0+3||x>=PX1-3||y<PY0+3||y>=PY1-3;if(edge&&hq(x>>1,y>>1)<.4)continue;
+   let c=slab(x,y,28,22,true);const u=(x-mx)/1.9,v=y-my,rr=Math.hypot(u,v),an=Math.atan2(v,u);
+   if(rr<56){const ci=Math.floor(x/4),cj=Math.floor(y/4);let m=null;const fr2=((an/6.283*12)%1+1)%1;
+    if(rr<12)m=[232,190,70];else if(rr<16)m=[42,150,140];else if(rr<44&&Math.abs(fr2-.5)<.18*(1-rr/60))m=rr<30?[232,190,70]:[42,150,140];else if(rr>50&&rr<55)m=[42,150,140];
+    if(m&&hq(ci,cj*3)>.1){const kk=.86+.18*hq(ci,cj*7)*(x%4==0||y%4==0?.7:1);c=[m[0]*kk,m[1]*kk,m[2]*kk];if(x%4==0||y%4==0)c=c.map(t=>t*.7)}}
+   set(x,y,c.map(t=>Math.max(0,Math.min(255,t))|0))}
+  og.putImageData(id,0,0)}
+ /* ===== Avenida dos Reis: dos dois lados, estátuas de reis, obeliscos e braseiros alternados ===== */
  {const seq=['tp_king','tp_brazier','tp_obelisk','tp_brazier'];let k=0;
   for(let y=42;y<=102;y+=6){const nm=seq[k++%seq.length];for(const [x,f] of[[69,false],[81,true]]){const i=y*W+x;if(!F[i]||S[i])continue;
     aPut(nm=='tp_king'&&y==66&&x==81?'tp_king_broken':nm,x,y,{bw:0,res:0,flip:f});
@@ -193,9 +214,9 @@ function pyramidPlateau(){
    const x=Math.round(h[0]+Math.cos(a)*h[2]*.85),y=Math.round(h[1]+Math.sin(a)*h[3]*.85);aNear(n,x,y,{road:0,m:0,fit:n=='tp_obelisk'?0:1,bw:n=='tp_obelisk'?0:2})}}
  /* ===== Oásis Seco (caça): a lagoa que secou (lama rachada, no ov), palmeiras mortas e o barco encalhado ===== */
  {const h=ZA[10],og=oc.getContext('2d'),cx2=h[0]*T+8,cy2=h[1]*T+8;
-  for(let Y=cy2-70;Y<cy2+70;Y++)for(let X=cx2-60;X<cx2+60;X++){const e=Math.hypot((X-cx2)/60,(Y-cy2)/58)+(vn(X,Y,24,61)-.5)*.25;if(e>1)continue;const t=TYp(X,Y);if(!t)continue;
-   const v2=vor(X,Y,14,62);let c=[186,146,98];if(v2[1]<.8)c=[110,80,52];else if(v2[1]<1.6)c=[166,128,86];if(e>.86)c=[206,170,118];og.fillStyle='rgb('+c+')';og.fillRect(X,Y,1,1)}
-  aNear('tp_boat',h[0]+1,h[1]+1,{road:0,m:0,fit:1,bw:2});for(const [dx,dy] of[[-6,-6],[6,-7],[-7,6],[6,7]])aNear('tp_palm',h[0]+dx,h[1]+dy,{road:0,m:0,fit:0,bw:0})}
+  for(let Y=cy2-170;Y<cy2+170;Y++)for(let X=cx2-150;X<cx2+150;X++){const e=Math.hypot((X-cx2)/118,(Y-cy2)/140)+(vn(X,Y,24,61)-.5)*.25;if(e>1)continue;const t=TYp(X,Y);if(!t)continue;
+   const v2=vor(X,Y,14,62);let c=[186,146,98];if(v2[1]<.8)c=[110,80,52];else if(v2[1]<1.6)c=[166,128,86];if(e>.9)c=[210,176,124];else if(e>.84)c=[150,116,80];if(v2[1]>=.8)c=ds5b(c[0],c[1],c[2],X,Y,1);else c=[92,62,38];og.fillStyle='rgb('+c+')';og.fillRect(X,Y,1,1)}
+  aNear('tp_boat',h[0]+1,h[1]+1,{road:0,m:0,fit:1,bw:2});for(const [dx,dy] of[[-7,-8],[7,-9],[-8,7],[7,8]])aNear('tp_palm',h[0]+dx,h[1]+dy,{road:0,m:0,fit:0,bw:0})}
  /* ===== Mar de Dunas (caça): mato seco rolando e redemoinhos; o meio livre ===== */
  /* ===== áreas de caça: pedras pequenas (bloqueiam) e mato seco (não bloqueia) só na beirada ===== */
  for(let k=0;k<HC.length;k++){const h=HC[k],B=(x,y)=>{const e=Math.hypot((x-h[0])/h[2],(y-h[1])/h[3]);return e>.78&&e<1.02};

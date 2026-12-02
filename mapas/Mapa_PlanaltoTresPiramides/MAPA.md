@@ -10,7 +10,7 @@
 - **Chão:** `tp_floor.gdshader` = `cm_floor.gdshader`. Conferido no Godot 4.7.2: **99,998 %** dos pixels com diferença ≤ 2,
   PSNR **64,8 dB**.
 - **Efeitos:** `fx_tp.gd` = `fx_cm.gd` (`extends "res://scripts/fx_sand.gd"`): vento com areia, ar quente, redemoinhos
-  (`fx.devil`) e o fogo dos braseiros e das fogueiras (`fx.fire`). Sem abutres.
+  (`fx.devil`) e o fogo dos braseiros e das fogueiras (`fx.fire`), **areia escorrendo pelos degraus das pirâmides** (`fx.sandfall`) e o **sol brilhando no topo de ouro** delas (`fx.glint`, só de dia). A **tempestade de areia** periódica vem do `fx_sand.gd`. Sem abutres.
 - **Sem animais.** Áreas de caça com o meio livre; pedras pequenas bloqueiam; paredes de areia altas fechando o vale.
 
 ## Passagens
@@ -27,10 +27,10 @@ estrada que já subia para o norte, com uma placa "Planalto das Três Pirâmides
 | # | Zona | Onde | O que tem |
 |---|---|---|---|
 | 0 | Planalto das Três Pirâmides | o resto | areia aberta entre as zonas, dunas altas soltas |
-| 1 | Avenida dos Reis | x 71-79, da entrada até a Grande Pirâmide | estrada de lajes; dos dois lados, **estátuas de reis**, **obeliscos** e **braseiros acesos** alternados (uma estátua quebrada) |
+| 1 | Avenida dos Reis | x 71-79, da entrada até a Grande Pirâmide | estrada de lajes **inteira** (desenhada no `ov`) e uma **praça de lajes com um mosaico de sol** turquesa e ouro na frente da Grande Pirâmide; dos dois lados, **estátuas de reis**, **obeliscos** e **braseiros acesos** alternados (uma estátua quebrada) |
 | 2 | A Grande Pirâmide | (75, 24) | a pirâmide grande no fim da avenida, com a **escadaria e a entrada escura** (luz fraca na entrada); **futura masmorra: ainda não há porta** |
 | 3 | Pirâmide Menor | (28, 26) | a pirâmide inteira |
-| 4 | Pirâmide Desabada | (122, 26) | a pirâmide com o topo e um lado caídos |
+| 4 | Pirâmide Desabada | (122, 26) | a pirâmide com o topo e um lado caídos e **blocos caídos** espalhados em volta (`tp_block1/2/3`, recortados da própria peça; bloqueiam) |
 | 5 | Esfinge Enterrada | (92, 56) | a esfinge meio enterrada, ao lado da avenida, olhando para ela |
 | 6 | Templo do Sol | (124, 64) | o **altar com o disco de ouro** e colunas (inteiras e quebradas) em semicírculo atrás dele |
 | 7 | Acampamento dos Arqueólogos | (50, 92) | tenda com mesa de mapas, **guindaste** levantando um bloco, fogueira e jarros |
@@ -38,7 +38,7 @@ estrada que já subia para o norte, com uma placa "Planalto das Três Pirâmides
 | 9 | Pátio das Tumbas | (32, 62), **caça** | **entradas de tumbas** escavadas nas paredes de areia em volta (sem porta: futuras masmorras); o meio livre |
 | 10 | Campo dos Obeliscos | (22, 96), **caça** | obeliscos tombados e de pé na beirada |
 | 11 | Mar de Dunas | (106, 100), **caça** | aberto, mato seco rolando, árvores mortas e redemoinhos na beirada |
-| 12 | Oásis Seco | (136, 88), **caça** | a lagoa que secou (lama rachada, no `ov`), o **barco encalhado** e **palmeiras mortas** |
+| 12 | Oásis Seco | (136, 88), **caça** | a lagoa que secou, **ocupando o oásis inteiro** (lama rachada com a borda mais clara, no `ov`; anda-se por cima), o **barco encalhado** e **palmeiras mortas** |
 
 ## Colisão
 

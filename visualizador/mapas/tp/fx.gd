@@ -1,7 +1,8 @@
 extends "res://scripts/fx_sand.gd"
 ## Planalto das Três Pirâmides (tp): vento com areia, ar quente, redemoinhos de poeira, fogo dos braseiros e das fogueiras.
 ## fogo das fogueiras (D.fire) e ar quente tremendo. Sem abutres: o gerador deixa D.bird vazio (o Ricardo pediu nada de
-## animais no mapa).
+## animais no mapa). Também: areia escorrendo pelos degraus das pirâmides (D.sandfall) e o sol brilhando no topo de ouro
+## delas (D.glint). A tempestade de areia periódica vem do fx_sand.gd.
 
 func _flick(i: float) -> float:
 	return 0.82 + 0.18 * sin(tt * 9.0 + i * 1.7) * sin(tt * 3.3 + i * 2.9)
@@ -65,6 +66,15 @@ func front() -> void:
 		fr(Color(0, 0, 0, 0.13), roundi(x + 30) - 6, roundi(y + 70), 12, 2)
 		var fl := sin(tt * 3.0 + n) * 1.5
 		fr(Color("#2a2220"), roundi(x) - 7, roundi(y + fl), 6, 1); fr(Color("#2a2220"), roundi(x) + 2, roundi(y + fl), 6, 1); fr(Color("#2a2220"), roundi(x) - 1, roundi(y), 3, 2); fr(Color("#c8b0a0"), roundi(x), roundi(y) - 1, 1, 1)
+	# areia escorrendo pelos degraus das pirâmides (D.sandfall [x, y, u]): grãos descendo a face em diagonal
+	for P in D.get("sandfall", []):
+		if not inview(P[0], P[1], 50): continue
+		var side: float = -1.0 if P[2] < 0.45 else (1.0 if P[2] > 0.55 else 0.0)
+		for k in 7:
+			var u := fmod(tt * 0.45 + k / 7.0 + P[0] * 0.013, 1.0)
+			fr(Color(0.94, 0.8, 0.52, 0.8 * sin(u * PI)), roundi(P[0] + side * u * 10.0 + sin(k * 2.1) * 2.0), roundi(P[1] + u * 26.0), 1, 2)
+		var p := fmod(tt * 0.3 + P[0] * 0.01, 1.0)
+		ell(P[0] + side * 10.0, P[1] + 28.0, 2.0 + p * 4.0, 1.0 + p * 1.5, Color(0.94, 0.8, 0.52, 0.3 * (1.0 - p)), false, 10)
 	# ar quente tremendo (só de dia)
 	var da: float = main.dark_a
 	if da < 0.2:
@@ -82,3 +92,12 @@ func glow(_a: float) -> void:
 	var Gt = D.get("gate")
 	if Gt != null and inview(Gt[0], Gt[1] - 80, 120):
 		gl(G, Gt[0], Gt[1] - 82, 26, 0.25 + 0.1 * sin(tt * 1.5), 1.0, false)
+	# o sol batendo no topo de ouro das pirâmides (D.glint [x, y, fase]): um brilho em cruz que pisca de leve (só de dia)
+	var dk: float = main.dark_a
+	for P in D.get("glint", []):
+		if not inview(P[0], P[1], 40): continue
+		var p := pow(maxf(0.0, sin(tt * 0.9 + P[2])), 6.0) * (1.0 - clampf(dk * 1.5, 0.0, 1.0))
+		if p < 0.02: continue
+		gl(G, P[0], P[1], 12, 0.5 * p, 1.0, false)
+		fr(Color(1, 0.97, 0.8, 0.9 * p), roundi(P[0]) - 7, roundi(P[1]), 15, 1); fr(Color(1, 0.97, 0.8, 0.9 * p), roundi(P[0]), roundi(P[1]) - 7, 1, 15)
+
