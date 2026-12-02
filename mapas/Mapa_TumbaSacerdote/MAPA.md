@@ -48,7 +48,7 @@ do teto e poeira dourada.
 
 - **Tapetes de ondas** (ouro e azul) no lugar dos losangos.
 - **Água ritual**: um **canal** atravessando a Câmara Funerária (y 44-46) com uma **ponte de arenito** no meio (x 82-88), e
-  **piscinas sagradas** nos cantos de quatro áreas de caça; a água bloqueia; reflexos tremendo (`fx.glint`).
+  **piscinas sagradas** na parede de fora de quatro áreas de caça; **água parada e natural** (mais clara na beira, escura no meio, sem ondas), com brilhos discretos (`fx.glint`); a água bloqueia.
 - **Névoa clara** saindo do chão em volta do altar e nos corredores (`fx.mist`).
 - **Nichos** escavados na face dos muros, com um jarro e uma **vela acesa** dentro (`fx.crystal`).
 
