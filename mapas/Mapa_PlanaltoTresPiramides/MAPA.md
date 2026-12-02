@@ -29,16 +29,21 @@ estrada que já subia para o norte, com uma placa "Planalto das Três Pirâmides
 | 0 | Planalto das Três Pirâmides | o resto | areia aberta entre as zonas, dunas altas soltas |
 | 1 | Avenida dos Reis | x 71-79, da entrada até a Grande Pirâmide | estrada de lajes **inteira** (desenhada no `ov`) e uma **praça de lajes** na frente da Grande Pirâmide; dos dois lados, **estátuas de reis**, **obeliscos** e **braseiros acesos** alternados (uma estátua quebrada) |
 | 2 | A Grande Pirâmide | (75, 24) | a pirâmide grande no fim da avenida, com a **escadaria e a entrada escura** (luz fraca na entrada); **futura masmorra: ainda não há porta** |
-| 3 | Pirâmide Menor | (28, 26) | a pirâmide inteira |
+| 3 | Pirâmide Menor | (28, 26) | a pirâmide inteira, com **dois braseiros acesos** dos lados |
 | 4 | Pirâmide Desabada | (122, 26) | a pirâmide com o topo e um lado caídos e **blocos caídos** espalhados em volta (`tp_block1/2/3`, recortados da própria peça; bloqueiam) |
 | 5 | Esfinge Enterrada | (92, 56) | a esfinge meio enterrada, ao lado da avenida, olhando para ela |
-| 6 | Templo do Sol | (124, 64) | o **altar com o disco de ouro** e colunas (inteiras e quebradas) em semicírculo atrás dele |
-| 7 | Acampamento dos Arqueólogos | (50, 92) | tenda com mesa de mapas, **guindaste** levantando um bloco, fogueira e jarros |
+| 6 | Templo do Sol | (124, 64) | o **altar com o disco de ouro**, uma **escadinha de lajes** subindo até ele e colunas (inteiras e quebradas) em semicírculo atrás |
+| 7 | Acampamento dos Arqueólogos | (50, 92) | tenda com mesa de mapas, **dois guindastes** levantando blocos, **pilhas de blocos** esperando, fogueira e jarros; dele sai o **rastro de um trenó** (dois sulcos na areia, no `ov`) que vai, pelo chão livre, até a Pirâmide Desabada |
 | 8 | Posto dos Guardas | (75, 108) | na entrada: tenda, fogueira, estandartes e a placa "Cidade dos Mercadores" |
 | 9 | Pátio das Tumbas | (32, 62), **caça** | **entradas de tumbas** escavadas nas paredes de areia em volta (sem porta: futuras masmorras); o meio livre |
 | 10 | Campo dos Obeliscos | (22, 96), **caça** | obeliscos tombados e de pé na beirada |
 | 11 | Mar de Dunas | (106, 100), **caça** | aberto, mato seco rolando, árvores mortas e redemoinhos na beirada |
 | 12 | Oásis Seco | (136, 88), **caça** | a lagoa que secou, **ocupando o oásis inteiro** (lama rachada com a borda mais clara, no `ov`; anda-se por cima), o **barco encalhado** e **palmeiras mortas** |
+
+## Caminhos
+
+Além da Avenida, dois **caminhos de lajes quebradas** (no `ov`, meio cobertos de areia; anda-se por cima) saem dela: um
+para o Templo do Sol (linha ~66) e outro para o Pátio das Tumbas (linha ~62).
 
 ## Colisão
 

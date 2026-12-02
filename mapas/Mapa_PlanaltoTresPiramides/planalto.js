@@ -214,6 +214,39 @@ function pyramidPlateau(){
    const v2=vor(X,Y,14,62);let c=[186,146,98];if(v2[1]<.8)c=[110,80,52];else if(v2[1]<1.6)c=[166,128,86];if(e>.9)c=[210,176,124];else if(e>.84)c=[150,116,80];if(v2[1]>=.8)c=ds5b(c[0],c[1],c[2],X,Y,1);else c=[92,62,38];og.fillStyle='rgb('+c+')';og.fillRect(X,Y,1,1)}
   aNear('tp_boat',h[0]+1,h[1]+1,{road:0,m:0,fit:1,bw:2});for(const [dx,dy] of[[-7,-8],[7,-9],[-8,7],[7,8]])aNear('tp_palm',h[0]+dx,h[1]+dy,{road:0,m:0,fit:0,bw:0})}
  /* ===== Mar de Dunas (caça): mato seco rolando e redemoinhos; o meio livre ===== */
+ /* ===== caminhos de lajes quebradas (no ov) saindo da Avenida para o Templo do Sol e para o Pátio das Tumbas, a escadinha de
+    lajes até o altar do sol, e o rastro de trenó do acampamento até a Pirâmide Desabada ===== */
+ {const og=oc.getContext('2d'),id=og.getImageData(0,0,FW,FH),Dd=id.data,WK=(x,y)=>F[Math.floor(y/T)*W+Math.floor(x/T)];
+  const slab=(x,y)=>{const row=Math.floor(y/16),off=(row&1)*8,u=(x+off)%16,v=y%16,idd=hq(Math.floor((x+off)/16),row),grain=.93+.14*hq(x,y)*hq(x+1,y>>1);
+   let cc=[[200,166,114],[214,180,126],[188,154,102]][(idd*3)|0],k=grain*(.95+.1*hq(idd*99|0,3));if(u==0||v==0)cc=[136,104,68];else if(u==1||v==1)k*=1.1;else if(u==15||v==15)k*=.85;
+   return ds5b(cc[0]*k,cc[1]*k,cc[2]*k,x,y,1)};
+  const set=(x,y,c)=>{const o=(y*FW+x)*4;Dd[o]=c[0];Dd[o+1]=c[1];Dd[o+2]=c[2];Dd[o+3]=255};
+  const lane=(pts,hw,keep)=>{for(let k=0;k<pts.length-1;k++){const [ax,ay]=pts[k],[bx,by]=pts[k+1],L=Math.hypot(bx-ax,by-ay)*T;
+   for(let s2=0;s2<=L;s2++){const x0=(ax+(bx-ax)*s2/L*T/T)*T+8,y0=(ay+(by-ay)*s2/L)*T+8,X0=ax*T+8+(bx-ax)*T*s2/L,Y0=ay*T+8+(by-ay)*T*s2/L;
+    for(let j=-hw;j<=hw;j++)for(let i=-hw;i<=hw;i++){const x=Math.round(X0+i),y=Math.round(Y0+j);if(x<0||y<0||x>=FW||y>=FH||!WK(x,y))continue;if(x>=71*T&&x<80*T)continue;
+     if(Math.hypot(i,j)>hw-2*hq(x>>2,y>>2))continue;if(vn(x,y,22,201)>keep)continue;set(x,y,slab(x,y))}}}};
+  lane([[75,68],[100,66],[118,64]],26,.68);lane([[75,62],[50,62],[44,62]],26,.68);
+  /* escadinha de lajes até o altar */
+  for(let y=61*T;y<69*T;y++)for(let x=122*T;x<127*T;x++)if(WK(x,y)&&!(x<122*T+3&&hq(x>>1,y>>1)<.5))set(x,y,slab(x,y));
+  og.putImageData(id,0,0);
+  /* rastro de trenó: dois sulcos paralelos e marcas de arrasto, saindo do acampamento até a Pirâmide Desabada (não cruza a avenida) */
+  /* o caminho do trenó: o mais curto pelo chão livre (longe das paredes de areia), do acampamento até a Pirâmide Desabada, suavizado */
+  const route=(()=>{const D2=new Float32Array(W*H).fill(99);{const q=[];for(let i=0;i<W*H;i++)if(!F[i]){D2[i]=0;q.push(i)}let h=0;while(h<q.length){const i=q[h++],x=i%W,y=(i/W)|0;for(const [dx,dy] of[[1,0],[-1,0],[0,1],[0,-1]]){const n=(y+dy)*W+x+dx;if(x+dx<0||x+dx>=W||y+dy<0||y+dy>=H)continue;if(D2[n]>D2[i]+1){D2[n]=D2[i]+1;q.push(n)}}}}
+   const st=88*W+58,en=36*W+116,cost=new Float32Array(W*H).fill(1e9),prev=new Int32Array(W*H).fill(-1);cost[st]=0;const open=[st];
+   while(open.length){let bi=0;for(let k=1;k<open.length;k++)if(cost[open[k]]<cost[open[bi]])bi=k;const i=open.splice(bi,1)[0];if(i==en)break;const x=i%W,y=(i/W)|0;
+    for(const [dx,dy] of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const n=ny*W+nx;if(!F[n])continue;
+     const c=cost[i]+Math.hypot(dx,dy)*(1+3/Math.max(1,D2[n]-1));if(c<cost[n]){if(cost[n]==1e9)open.push(n);cost[n]=c;prev[n]=i}}}
+   let pts=[],i=en;while(i>=0){pts.push([i%W,(i/W)|0]);i=prev[i]}pts.reverse();pts=pts.filter((p,k)=>k%3==0||k==pts.length-1);
+   for(let it=0;it<3;it++){const q=[pts[0]];for(let k=0;k<pts.length-1;k++){const [ax,ay]=pts[k],[bx,by]=pts[k+1];q.push([ax*.75+bx*.25,ay*.75+by*.25],[ax*.25+bx*.75,ay*.25+by*.75])}q.push(pts[pts.length-1]);pts=q}return pts})();
+  for(const pts of[route])for(let k=0;k<pts.length-1;k++){const [ax,ay]=pts[k],[bx,by]=pts[k+1],L=Math.hypot(bx-ax,by-ay)*T,ux=(bx-ax)*T/L,uy=(by-ay)*T/L,nx=-uy,ny=ux;
+   for(let s2=0;s2<L;s2++){const X=ax*T+8+ux*s2,Y=ay*T+8+uy*s2;if(!WK(X,Y)||(X>=69*T&&X<81*T))continue;const fl=(x,y)=>{x|=0;y|=0;for(let j=-14;j<=3;j++)if(SOL[(y+j)*FW+x])return false;return true};
+    for(const o of[-6,6]){const gx=X+nx*o,gy=Y+ny*o;if(!fl(gx,gy))continue;og.fillStyle='rgba(112,76,42,.6)';og.fillRect(gx|0,gy|0,2,2);og.fillStyle='rgba(250,226,180,.4)';og.fillRect(gx+nx*2|0,gy+ny*2|0,1,1)}
+    if(((s2|0)%9)==0&&fl(X,Y)){og.fillStyle='rgba(140,100,60,.35)';og.fillRect(X+nx*-3|0,Y+ny*-3|0,6,2)}}}}
+ /* braseiros acesos dos lados da Pirâmide Menor */
+ for(const dx of[-5,5]){const x=PM[0]+dx,y=PM[1]+6,i=y*W+x;if(F[i]&&!S[i]){aPut('tp_brazier',x,y,{bw:0,res:0});const e=last(),px=e.x+(e.sw>>1),py=e.y-e.sh+6;fx.fire.push([px,py]);dark.push([px,py,100,1])}}
+ /* acampamento mais completo: um segundo guindaste e pilhas de blocos esperando para ser levados */
+ aNear('tp_crane',39,88,{road:1,fit:1,br:2,flip:true});
+ for(const [n,x,y] of[['tp_block2',53,86],['tp_block1',54,87],['tp_block3',42,86],['tp_block1',58,92],['tp_block2',59,91]]){const i=y*W+x;if(F[i]&&!S[i])aPut(n,x,y,{bw:0,res:0,flip:hq(x,y)<.5})}
  /* ===== áreas de caça: pedras pequenas (bloqueiam) e mato seco (não bloqueia) só na beirada ===== */
  for(let k=0;k<HC.length;k++){const h=HC[k],B=(x,y)=>{const e=Math.hypot((x-h[0])/h[2],(y-h[1])/h[3]);return e>.78&&e<1.02};
   aScat(['rock_s','rock_red2','pebbles1','pebbles2'],3,410+k,B,{fit:1});aScat(['dry_bush','tumble'],4,420+k,B,{bw:0,walk:true,fit:0})}
