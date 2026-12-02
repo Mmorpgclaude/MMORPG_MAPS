@@ -27,14 +27,19 @@
 | 2 | Corredor dos Lóculos | x 58-62, y 20-103, e os corredores laterais (3 tiles) | as paredes cheias de **lóculos** (gavetas funerárias escavadas na rocha, em fileiras, no `ov`), com **velas** acesas em algumas; tochas; névoa |
 | 3 | Cripta das Velas, **caça** | x 5-39, y 78-99 | uma fileira de **incensários acesos** na parede de baixo |
 | 4 | Cripta dos Vasos, **caça** | x 5-39, y 50-71 | **vasos canópicos** e jarros em fila |
-| 5 | Cripta Desabada, **caça** | x 5-39, y 22-43 | **blocos caídos** e areia escorrendo do teto |
+| 5 | Cripta Desabada, **caça** | x 5-39, y 22-43 | o **teto caiu** na beirada de cima: um monte de entulho grande (no `ov`) com blocos, um **raio de luz** pelo buraco e **areia caindo** sem parar; blocos caídos nos cantos |
 | 6 | Cripta das Oferendas, **caça** | x 81-115, y 78-99 | **mesas de oferendas** e vasos canópicos |
 | 7 | Cripta dos Selos, **caça** | x 81-115, y 50-71 | quatro obeliscos e um **selo em losango** dourado no chão (no `ov`; sem círculo) |
-| 8 | Cripta Alagada, **caça** | x 81-115, y 22-43 | duas **piscinas** de água parada nos cantos (bloqueiam) |
+| 8 | Cripta Alagada, **caça** | x 81-115, y 22-43 | a **água ocupa os dois lados** da sala (quatro tanques de água parada, bloqueiam), **chão encharcado** em volta e névoa; uma passarela seca atravessa pelo meio e o centro fica seco para caçar |
 | 9 | Cripta do Sacerdote Eterno | x 42-78, y 3-19 | o **sarcófago do sacerdote** no estrado, **sarcófagos abertos** dos lados, vasos canópicos, incensários, raio de luz e névoa; o meio livre, **pronta para um chefão** |
 
 Em todas as criptas de caça: **sarcófagos de pé** em fila na parede de cima, dois braseiros, um raio de luz, **teias** nos
 cantos; o meio fica livre. As criptas de cada lado se ligam entre si e ao corredor.
+
+| 10 | **Câmara Secreta** | x 12-32, y 104-114 | escondida atrás da **Cripta das Velas**, por uma **fenda estreita** na parede de baixo (x 22-23): **baús de tesouro**, vasos canópicos, **moedas** no chão e um raio de luz — bom lugar para um baú de recompensa |
+
+Também: **velas** acesas no chão dos corredores, encostadas nas paredes, com **poças de cera**, e **jarros quebrados**; as
+Catacumbas são mais escuras (`escuro` 0,85 no visualizador), iluminadas pelas velas, incensários e braseiros.
 
 ## Chefão (para quem integrar)
 
