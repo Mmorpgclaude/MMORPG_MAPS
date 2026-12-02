@@ -52,6 +52,10 @@ do teto e poeira dourada.
 - **Névoa clara** saindo do chão em volta do altar e nos corredores (`fx.mist`).
 - **Nichos** escavados na face dos muros, com um jarro e uma **vela acesa** dentro (`fx.crystal`).
 
+- **Muro desabado** em duas áreas de caça (Câmara dos Vasos, a oeste, e Salão das Colunas, a leste): um rombo escuro no
+  muro de fora (no `ov`), entulho espalhado e blocos caídos (bloqueiam); areia escorrendo do rombo; sem colunas nesse trecho.
+- **Teias** nos quatro cantos de todas as salas e **poeira grossa** acumulada nos cantos (no `ov`).
+
 ## Chefão (para quem integrar)
 
 - **Onde nasce:** no meio da Câmara Funerária, tile **(85, 34)**.

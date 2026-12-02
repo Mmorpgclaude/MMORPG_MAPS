@@ -172,8 +172,9 @@ function priestTomb(){
  const ROOMS=[[6,8,46,32],[6,40,46,64],[6,72,46,96],[6,104,46,128],[124,8,164,32],[124,40,164,64],[124,72,164,96],[124,104,164,128]];
  const SALAS=[[62,92,108,123],[58,8,112,56],...ROOMS];
  /* em todas as salas: colunas encostadas nas paredes (nunca na boca dos corredores) e tochas */
+ const RUIN=new Set(['6,40','124,72']);   /* paredes laterais com o muro caído: sem colunas no trecho do rombo */
  SALAS.forEach(([x0,y0,x1,y1],k)=>{for(let x=x0+5;x<=x1-5;x+=7){if(wallN(x,y0+1))col(x,y0+1);if(wallS(x,y1))col(x,y1,hq(x,k)<.25?'tp_column_broken':'tp_column')}
-  for(let y=y0+6;y<=y1-4;y+=7){if(wallW(x0,y))col(x0,y);if(wallE(x1,y))col(x1,y)}
+  const ru=RUIN.has(x0+','+y0),cy=(y0+y1)>>1;for(let y=y0+6;y<=y1-4;y+=7){if(ru&&y>=cy&&y<=cy+12)continue;if(wallW(x0,y))col(x0,y);if(wallE(x1,y))col(x1,y)}
   const cx=(x0+x1)>>1;wtorch(cx-8,y0+1,0);wtorch(cx+8,y0+1,1)});
  /* ===== Sala das Oferendas ===== */
  rug(78,100,92,116);for(const [x,f] of[[70,false],[100,true]])aNear('tp_king',x,96,{m:0,bw:0,road:0,fit:0,flip:f});
@@ -231,6 +232,21 @@ function priestTomb(){
   const nx=x*T+4,ny=y*T-14;for(let py=ny;py<ny+11;py++)for(let px=nx;px<nx+8;px++){const top=py-ny<3&&Math.abs(px-nx-3.5)>3-(py-ny);if(top)continue;P(py==ny+10?[206,164,66]:[40,26,16],px,py)}
   if(hq(x,y)<.5){P([120,60,40],nx+2,ny+6);P([120,60,40],nx+3,ny+6);P([150,80,50],nx+2,ny+7);P([150,80,50],nx+3,ny+7);P([150,80,50],nx+4,ny+7);P([120,60,40],nx+3,ny+8)}
   P([200,200,190],nx+5,ny+8);P([200,200,190],nx+5,ny+9);P([255,210,110],nx+5,ny+7);fx.crystal.push([nx+5,ny+7,hq(x,y)*6.28])}
+ /* ===== muro desabado para dentro em duas áreas de caça (Câmara dos Vasos, a oeste, e Salão das Colunas, a leste): um rombo
+    no muro de fora (no ov), blocos caídos e entulho no chão (os blocos bloqueiam) ===== */
+ for(const k of[1,6]){const [x0,y0,x1,y1]=ROOMS[k],L=k<4,cy=(y0+y1)>>1,wx=L?x0*T:(x1+1)*T,dir=L?1:-1,ya=(cy+1)*T+8,yb=(cy+11)*T;
+  for(let py=ya;py<yb;py++){const d=Math.min(py-ya,yb-1-py),w=8+Math.min(10,d>>1)+(hq(py>>1,k)*4|0);for(let i=0;i<w;i++){const px=wx-dir*(14-i);P(i<2?[30,20,12]:[16,11,8],px,py)}}
+  for(let q=0;q<90;q++){const t=hq(q,k*3),px=wx+dir*(1+t*t*80),py=ya-4+hq(k,q*5)*(yb-ya+8),w=3+(hq(q,k)*7|0),h=2+(hq(k,q)*5|0);
+   P([70,48,30],px-1,py-1);for(let j=0;j<h;j++)for(let i=0;i<w;i++)P([200,152,96].map(t=>t*(.8+.25*hq(px+i,py+j))),px+i,py+j)}
+  for(const [n,dx,dy] of[['tp_block2',1,3],['tp_block3',2,5],['tp_block1',1,7],['tp_block2',3,8],['tp_block3',1,10],['tp_block1',4,4],['tp_block1',5,9]]){const x=L?x0+dx:x1-dx,y=cy+dy;if(free(x,y))aPut(n,x,y,{bw:0,res:0,flip:!L})}
+  fx.sand.push([wx+dir*8,ya,hq(k,9)*6.28])}
+ /* ===== teias nos cantos de todas as salas e poeira grossa acumulada nos cantos (no ov) ===== */
+ for(const [x0,y0,x1,y1] of SALAS){for(const [cxp,cyp,sx,sy] of[[x0*T,y0*T,1,1],[(x1+1)*T,y0*T,-1,1],[x0*T,(y1+1)*T,1,-1],[(x1+1)*T,(y1+1)*T,-1,-1]]){
+   const R=26+hq(cxp,cyp)*12;
+   for(let a=0;a<=5;a++){const an=a/5*Math.PI/2;for(let r=0;r<R;r++){const px=cxp+sx*Math.cos(an)*r,py=cyp+sy*Math.sin(an)*r;og.fillStyle='rgba(240,236,228,.55)';og.fillRect(px|0,py|0,1,1)}}
+   for(const rr of[R*.35,R*.6,R*.85])for(let a=0;a<30;a++){const an=a/29*Math.PI/2,sag=1-.12*Math.sin(an*4);const px=cxp+sx*Math.cos(an)*rr*sag,py=cyp+sy*Math.sin(an)*rr*sag;og.fillStyle='rgba(240,236,228,.5)';og.fillRect(px|0,py|0,1,1)}
+   for(let j=0;j<40;j++)for(let i=0;i<40;i++){const px=cxp+sx*i,py=cyp+sy*j,e=Math.hypot(i,j)/40;if(e>1||!F[Math.floor(py/T)*W+Math.floor(px/T)])continue;const n=vn(px,py,9,491);if(n+(1-e)*.5<.75)continue;
+    og.fillStyle='rgba(222,190,140,'+Math.min(.7,(n-.5)*1.6).toFixed(2)+')';og.fillRect(px,py,1,1)}}}
  /* hieróglifos na face de todos os muros (na faixa de blocos, embaixo do friso) */
  for(let y=1;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(!F[k]||F[k-W]||hq(x,y*5)>.75)continue;
   for(let q=0;q<3;q++){const px=x*T+2+q*5,py=y*T-9+(hq(q,x)*2|0),t=hq(x*3+q,y);og.fillStyle='rgba(80,50,26,.7)';
