@@ -34,7 +34,7 @@ function merchantCity(){
  const CX0=34,CX1=116,CY0=22,CY1=92;
  const MK=[75,50],WELL=[100,74];                                  /* Grande Mercado e Praça do Poço */
  const HC=[[100,33,10,8],[50,77,11,9],[75,10,30,7],[75,107,30,7],[16,57,12,18],[132,90,12,12]];  /* áreas de caça [x,y,rx,ry] */
- const ROADS=[[[149,50],[134,50],[116,50],[36,50]],[[75,24],[75,90]],[[75,80],[61,84]],[[61,85],[61,88]],[[116,50],[100,60],[100,74]],[[75,90],[75,104]],[[75,22],[75,12]],[[34,50],[22,55]]];
+ const ROADS=[[[149,50],[134,50],[116,50],[36,50]],[[75,24],[75,90]],[[75,80],[61,84]],[[61,85],[61,88]],[[116,50],[100,60],[100,74]],[[75,90],[75,104]],[[75,22],[75,0]],[[34,50],[22,55]]];
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const ins=x>=CX0-2&&x<=CX1+2&&y>=CY0-2&&y<=CY1+2;if(ins)continue;
   if(HC.some(h=>Math.hypot((x-h[0])/h[2],(y-h[1])/h[3])<1.15))continue;if(Math.abs(y-50)<5&&x>110)continue;solid(x,y,2)}
  for(const L of ROADS)carve(L,3,3);
@@ -62,7 +62,9 @@ function merchantCity(){
  {let n=0;for(let t=0;t<900&&n<22;t++){const w=5+(hq(t,41)*5|0),h=4+(hq(41,t)*3|0),x=CX0+3+(hq(t,42)*(CX1-CX0-6-w)|0),y=CY0+3+(hq(42,t)*(CY1-CY0-6-h)|0);
   if(!livre(x,y,w,h))continue;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(!(hq(x+i,y+j)<.12&&(j==0||i==0||i==w-1)))solid(x+i,y+j,3);n++}}
  /* bordas fechadas, menos a passagem leste (linhas 46-54) para o Acampamento dos Nômades */
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){const pas=y>=46&&y<=54;if(x<3||(x>=W-3&&!pas)||y<3||y>=H-3)solid(x,y,2)}
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const pas=y>=46&&y<=54,pasN=x>=71&&x<=79;if((x<3)||(x>=W-3&&!pas)||(y<3&&!pasN)||y>=H-3)solid(x,y,2)}
+ /* passagem norte (colunas 71-79) para o Planalto das Três Pirâmides (tp) */
+ for(let y=0;y<8;y++)for(let x=71;x<=79;x++)F[y*W+x]=1;
  for(let y=46;y<=54;y++)for(let x=0;x<6;x++){F[y*W+W-1-x]=1}
  /* tira bolsões de chão sem ligação com a passagem leste */
  {const seen=new Uint8Array(W*H),q=[50*W+W-2];seen[q[0]]=1;while(q.length){const i=q.pop(),x=i%W,y=(i/W)|0;for(const [dx,dy] of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const n=ny*W+nx;if(!seen[n]&&F[n]){seen[n]=1;q.push(n)}}}
@@ -177,7 +179,8 @@ function merchantCity(){
   ARCH={bw:6,br:2,cols:[-6,-5,-4,-3,-2,-1,2,3,4,5,6]},   /* v10.22b: o arco de pedra deixa passar pelo vão (colunas 0 e 1) */
   BONEZ=['skull_horns','skull_horns2','bones_small','skull_small','vertebrae'],CACTI=['cactus_s','cactus_m','cactus_big','cactus_barrel','cactus_flower'];
 
- aRes(W-10,43,W-1,57);   /* passagem livre */
+ aRes(W-10,43,W-1,57);aRes(68,0,82,8);   /* passagens livres */
+ aNear('signpost',81,6,{m:0,lb:'Planalto das Três Pirâmides',bw:1,road:0});
  /* Templo da Água — entrada das Cisternas (ci): o portal antigo esculpido na fachada, com o vão escuro (pintado no ov) e a
     porta no vão; colunas e obeliscos dos lados, dois braseiros acesos e a praça de lajes na frente. Chega nas Cisternas em (60, 115). */
  const last=()=>ents[ents.length-1];
@@ -224,6 +227,7 @@ function merchantCity(){
   zones:{names:zn,z:Z},
   /* passagem: leste (linhas 46-54) para Al-Sahrah, pelo portão oeste da muralha; sem deslocamento */
   /* passagem: leste (linhas 46-54) para o Acampamento dos Nômades (nd), sem deslocamento */
-  portals:{trig:[{k:'edge',m:'nd',x:24,dy:0}],cells:[46,47,48,49,50,51,52,53,54].flatMap(y=>[W-1,y,0])},
+  /* e a norte (colunas 71-79) para o Planalto das Três Pirâmides (tp), chegando na borda sul dele, mesma coluna */
+  portals:{trig:[{k:'edge',m:'nd',x:24,dy:0},{k:'edge',m:'tp',y:117*16,dx:0}],cells:[...[46,47,48,49,50,51,52,53,54].flatMap(y=>[W-1,y,0]),...[71,72,73,74,75,76,77,78,79].flatMap(x=>[x,0,1])]},
   /* porta da masmorra (lugar de dentro): tiles, destino e onde chega lá dentro (px) */
   doors}}

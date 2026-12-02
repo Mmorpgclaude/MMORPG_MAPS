@@ -71,3 +71,10 @@ campo `doors`, e leva às **Cisternas da Cidade** (`ci`), chegando lá em (60, 1
 
 Só peças prontas do kit (`exemplo_deserto/arte/`), em `arte/`. Registro: `pecas_folha_ruinas.json` e
 `pecas_folha_caravanas.json` (copiados do kit). Nenhuma folha nova.
+
+## Passagem norte (Planalto das Três Pirâmides)
+
+A estrada que sobe para o norte agora sai pela **borda norte, colunas 71-79**: `{k:'edge', m:'tp', y:1872, dx:0}` — leva ao
+**Planalto das Três Pirâmides** (`tp`), chegando na borda sul dele, na mesma coluna. Uma placa "Planalto das Três Pirâmides"
+fica ao lado da estrada.
+

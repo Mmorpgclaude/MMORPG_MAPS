@@ -24,10 +24,6 @@
   "nome": "Acampamento dos Nômades"
  },
  {
-  "id": "cm",
-  "nome": "Cidade dos Mercadores"
- },
- {
   "id": "ci",
   "nome": "Cisternas da Cidade"
  },
@@ -50,5 +46,13 @@
  {
   "id": "sg",
   "nome": "Santuário do Guardião"
+ },
+ {
+  "id": "tp",
+  "nome": "Planalto das Três Pirâmides"
+ },
+ {
+  "id": "cm",
+  "nome": "Cidade dos Mercadores"
  }
 ]
