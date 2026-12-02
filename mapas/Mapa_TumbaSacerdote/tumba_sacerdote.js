@@ -258,15 +258,12 @@ function priestTomb(){
   for(const [n,dx,dy] of(k==6?[['tp_block2',1,2],['tp_block3',2,1],['tp_block1',1,11],['tp_block2',3,11]]:[['tp_block2',1,3],['tp_block3',2,5],['tp_block1',1,7],['tp_block2',3,8],['tp_block3',1,10],['tp_block1',4,4],['tp_block1',5,9]])){const x=L?x0+dx:x1-dx,y=cy+dy;if(free(x,y))aPut(n,x,y,{bw:0,res:0,flip:!L})}
   fx.sand.push([wx+dir*8,ya,hq(k,9)*6.28]);
 }
- /* ===== Salão das Colunas: o muro de cima desabou (x 130-137) e abriu a passagem para as Catacumbas do Sacerdote (cb): um rombo
-    escuro na parede com o friso (no ov), entulho e blocos caídos dos lados; a porta são os tiles do pé da parede no rombo ===== */
- {const [x0,y0,x1,y1]=ROOMS[6],xa=130*T,xb=138*T,top=y0*T-30;
-  for(let px=xa;px<xb;px++){const d=Math.min(px-xa,xb-1-px),hh=14+Math.min(16,d>>1)+(hq(px>>1,7)*4|0);for(let py=y0*T-hh;py<y0*T;py++)P(py>y0*T-3?[30,20,12]:[16,11,8],px,py)}
-  for(let q=0;q<80;q++){const t=hq(q,61),px=xa-30+hq(q,62)*(xb-xa+60),py=y0*T+t*t*90,w=3+(hq(q,63)*7|0),h=2+(hq(q,64)*5|0);if(px>xa+20&&px<xb-20&&py<y0*T+40)continue;
-   P([70,48,30],px-1,py-1);for(let j=0;j<h;j++)for(let i=0;i<w;i++)P([200,152,96].map(t2=>t2*(.8+.25*hq(px+i,py+j))),px+i,py+j)}
-  for(const [n,x,y] of[['tp_block2',129,y0+1],['tp_block3',128,y0+2],['tp_block1',138,y0+1],['tp_block2',139,y0+2]])if(F[y*W+x])aPut(n,x,y,{bw:0,res:0,flip:x>133});
-  fx.sand.push([134*T,y0*T-20,1.1]);dark.push([134*T,y0*T,60,.6]);
-  const cells=[];for(let x=131;x<=136;x++){S[y0*W+x]=0;cells.push(x,y0)}DOORS.push({m:'cb',cells,x:60*16+8,y:115*16})}
+ /* ===== Salão das Colunas: no muro de cima, o portal das Catacumbas (tb_portal, recortado da imagem do Ricardo,
+    Assets_Tumba/referencia_entrada_catacumbas.jpg): a cabeça do faraó sobre o vão escuro, entre duas colunas, com um braseiro
+    aceso de cada lado; a porta são os tiles do vão, no pé da parede ===== */
+ {const [x0,y0,x1,y1]=ROOMS[6],c=ART.tb_portal;put(mkA('tb_portal'),134*T-(c.width>>1),y0*T+2);
+  for(const x of[130,138]){aPut('tp_brazier',x,y0+1,{bw:0,res:0});const e=last(),px=e.x+(e.sw>>1),py=e.y-e.sh+6;fx.fire.push([px,py]);dark.push([px,py,110,1])}
+  dark.push([134*T,y0*T-20,60,.6]);const cells=[];for(let x=133;x<=134;x++){S[y0*W+x]=0;cells.push(x,y0)}DOORS.push({m:'cb',cells,x:60*16+8,y:115*16})}
  /* ===== teias nos cantos de todas as salas e poeira grossa acumulada nos cantos (no ov) ===== */
  for(const [x0,y0,x1,y1] of SALAS){for(const [cxp,cyp,sx,sy] of[[x0*T,y0*T,1,1],[(x1+1)*T,y0*T,-1,1],[x0*T,(y1+1)*T,1,-1],[(x1+1)*T,(y1+1)*T,-1,-1]]){
    const R=26+hq(cxp,cyp)*12;

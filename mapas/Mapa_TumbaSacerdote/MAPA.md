@@ -55,9 +55,10 @@ do teto e poeira dourada.
 - **Muro desabado** em duas áreas de caça (Câmara dos Vasos, a oeste, e Salão das Colunas, a leste): um rombo escuro no
   muro de fora (no `ov`), entulho espalhado e blocos caídos (bloqueiam); areia escorrendo do rombo; sem colunas nesse trecho.
   No Salão das Colunas, o muro de fora tem só o rombo, sem passagem.
-- **Passagem para as Catacumbas do Sacerdote** (`cb`): no **muro de cima do Salão das Colunas** (pedido do Ricardo, para
-  combinar com a chegada lá, que é por baixo) o muro desabou em x 130-137, com o rombo escuro na parede, entulho e blocos dos
-  lados; a porta são os tiles do pé da parede (131-136, 72), campo `doors`, chegando lá em (60, 115). Nada é posto na frente.
+- **Passagem para as Catacumbas do Sacerdote** (`cb`): no **muro de cima do Salão das Colunas**, um **portal** com a cabeça
+  do faraó sobre o vão escuro, entre duas colunas (`tb_portal`, recortado da imagem do Ricardo,
+  `Assets_Tumba/referencia_entrada_catacumbas.jpg`, em 0,6 e 128 cores), com um **braseiro aceso** de cada lado. A porta são
+  os tiles do vão, no pé da parede (133-134, 72), campo `doors`, chegando lá em (60, 115). Nada é posto na frente.
 - **Teias** nos quatro cantos de todas as salas e **poeira grossa** acumulada nos cantos (no `ov`).
 
 - **Peças da folha do sarcófago** (`Assets_Tumba/folha_tumba.png`, gerada pelo Ricardo com `PROMPT_ASSETS_TUMBA.md`;
