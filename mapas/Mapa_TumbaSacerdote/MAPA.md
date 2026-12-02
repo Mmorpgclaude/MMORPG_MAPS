@@ -21,19 +21,28 @@
 
 ## Áreas (zonas)
 
+Planta simétrica (pedido do Ricardo: **8 áreas de caça com corredores médios**). No eixo (x 85): a Escadaria, a Sala das
+Oferendas e a Câmara Funerária; dos dois lados, quatro áreas de caça de 41 × 25 tiles cada (faixas y 8-32, 40-64, 72-96,
+104-128). Todos os corredores têm **5 tiles** de largura: cada área liga ao eixo (as de cima à Câmara Funerária, as da 3ª
+faixa ao corredor central, as de baixo à Sala das Oferendas) e às áreas de cima e de baixo.
+
 | # | Zona | Onde (tiles) | O que tem |
 |---|---|---|---|
 | 1 | Escadaria | x 78-92, y 124-139 | os degraus (no `ov`) e dois braseiros |
-| 2 | Sala das Oferendas | x 62-108, y 92-123 | tapete de mosaico, dois reis de guarda, quatro braseiros, jarros, mercadorias e um baú |
-| 3 | Câmara dos Vasos, **caça** | x 6-54, y 80-122 | **fileiras de jarros** nas paredes de cima e de baixo, tapete no meio |
-| 4 | Câmara dos Ritos, **caça** | x 116-164, y 80-122 | obeliscos nos cantos, braseiros, blocos caídos, tapete no meio |
-| 5 | Câmara Funerária | x 52-118, y 8-58 | o **altar do sacerdote** (1,6 vez maior) na parede do fundo com o raio de luz, reis dos lados, um **tapete comprido** até ele, braseiros, **oferendas de ouro** no chão; o meio livre, **pronta para um chefão** |
-| 6 | Galeria dos Escribas, **caça** | x 6-46, y 8-34 | obeliscos com hieróglifos, **pergaminhos e tábuas** no chão (no `ov`), tapete |
-| 7 | Galeria dos Sacerdotes, **caça** | x 124-164, y 8-34 | **estátuas de reis em fila** na parede de cima, jarros e baús, tapete |
+| 2 | Sala das Oferendas | x 62-108, y 92-123 | tapete, dois reis de guarda, estandartes, braseiros, jarros, mercadorias e um baú |
+| 3 | Câmara Funerária | x 58-112, y 8-56 | o **altar do sacerdote** (1,6 vez maior) com o raio de luz, reis dos lados, **tapete comprido** até ele, braseiros, **ouro** no chão; o meio livre, **pronta para um chefão** |
+| 4 | Galeria dos Escribas, **caça** | x 6-46, y 8-32 | obeliscos nos cantos, **pergaminhos e tábuas** no chão |
+| 5 | Câmara dos Vasos, **caça** | x 6-46, y 40-64 | **fileiras de jarros** nas paredes |
+| 6 | Câmara dos Ritos, **caça** | x 6-46, y 72-96 | obeliscos e blocos caídos |
+| 7 | Salão dos Guardiões, **caça** | x 6-46, y 104-128 | **estátuas de reis em fila** na parede de cima |
+| 8 | Câmara das Joias, **caça** | x 124-164, y 8-32 | moedas e **joias** junto das paredes, baús |
+| 9 | Câmara dos Tesouros, **caça** | x 124-164, y 40-64 | **moedas de ouro** junto das paredes, baús |
+| 10 | Salão das Colunas, **caça** | x 124-164, y 72-96 | **mais colunas** (algumas quebradas) e blocos caídos |
+| 11 | Salão dos Sarcófagos, **caça** | x 124-164, y 104-128 | blocos caídos e **poeira grossa** nos cantos |
 
-Corredores largos ligam tudo (Oferendas ↔ Vasos e Ritos; Oferendas ↔ Funerária; Vasos ↔ Escribas e Ritos ↔ Sacerdotes;
-Escribas e Sacerdotes ↔ Funerária): dá para dar a volta sem voltar à entrada. Em todas as salas, **colunas encostadas** nas
-paredes (nunca na boca dos corredores) e tochas; areia escorrendo do teto e poeira dourada.
+Em cada área de caça: tapete de mosaico no meio, dois braseiros, um raio de luz do teto; o meio fica livre. Em todas as
+salas, **colunas encostadas** nas paredes (nunca na boca dos corredores) e tochas; tochas nos corredores, areia escorrendo
+do teto e poeira dourada.
 
 ## Chefão (para quem integrar)
 

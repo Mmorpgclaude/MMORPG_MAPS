@@ -1,8 +1,7 @@
 /* ---------- Tumba do Sacerdote (mapa 'tb') — caverna (lugar de dentro) do Acampamento dos Nômades (nd) ----------
    A cripta de um sumo-sacerdote, escavada atrás da tumba do leste do Pátio das Tumbas. Mesmo padrão do Interior da Grande
-   Pirâmide, e grande (pedido do Ricardo): a Escadaria desce para a Sala das Oferendas; dos lados, a Câmara dos Vasos e a
-   Câmara dos Ritos; acima delas, a Galeria dos Escribas e a Galeria dos Sacerdotes (todas para caçar); e ao norte, no meio,
-   a Câmara Funerária, com o altar do sacerdote. Eixo no x 85.
+   Pirâmide, e grande: no eixo (x 85), a Escadaria, a Sala das Oferendas e, no fundo, a Câmara Funerária com o altar do
+   sacerdote; dos dois lados, OITO áreas de caça (quatro de cada lado), ligadas por corredores médios (5 tiles).
    Entrada e saída: a porta da tumba do leste do Pátio das Tumbas, no Planalto das Três Pirâmides (tp), no Acampamento leva para cá (chega em (60, 134)); a saída é a borda sul (colunas 81-88),
    que volta para a frente da porta. Lugar de dentro: tamanho livre (170 × 140).
    Chão: pintor por pixel de caverna (o mesmo nas duas cavernas do Acampamento), espelhado em tb_floor.gdshader.
@@ -21,11 +20,11 @@ function priestTomb(){
  const fx={dust:[],sand:[],fire:[],lamp:[],glint:[]};
  const DOORS=[];   /* portas para outros lugares de dentro (escadas) */
  const put=(cv,x,ybase,lb)=>{const e={img:cv,x:Math.round(x),y:ybase,z:ybase-cv.height+2,sw:cv.width,sh:cv.height};if(lb)e.lb=lb;ents.push(e)};
- const zn=['Tumba do Sacerdote','Escadaria','Sala das Oferendas','Câmara dos Vasos','Câmara dos Ritos','Câmara Funerária','Galeria dos Escribas','Galeria dos Sacerdotes'];
+ const zn=['Tumba do Sacerdote','Escadaria','Sala das Oferendas','Câmara Funerária','Galeria dos Escribas','Câmara dos Vasos','Câmara dos Ritos','Salão dos Guardiões','Câmara das Joias','Câmara dos Tesouros','Salão das Colunas','Salão dos Sarcófagos'];
  /* ===== grade: rocha em tudo, os salões e os túneis são escavados ===== */
  const TY=new Uint8Array(W*H).fill(3),SL=new Uint8Array(W*H);
- const HALLS=[[85,131,7,8,1,1],[85,107,23,16,2,1],[30,101,24,21,3,1],[140,101,24,21,4,1],[85,33,33,25,5,1],[26,21,20,13,6,1],[144,21,20,13,7,1]];   /* [x, y, rx, ry, zona, lajes] */
- const TUN=[[85,139,85,58],[54,107,116,107],[30,80,30,34],[140,80,140,34],[46,22,124,22]];       /* túneis entre os salões: [x0, y0, x1, y1, largura] */
+ const HALLS=[[85,131,7,8,1,1],[85,107,23,16,2,1],[85,32,27,24,3,1],[26,20,20,12,4,1],[26,52,20,12,5,1],[26,84,20,12,6,1],[26,116,20,12,7,1],[144,20,20,12,8,1],[144,52,20,12,9,1],[144,84,20,12,10,1],[144,116,20,12,11,1]];   /* [x, y, rx, ry, zona, lajes] */
+ const TUN=[[85,139,85,56],[46,20,124,20],[46,52,124,52],[46,84,124,84],[46,116,124,116]];       /* túneis entre os salões: [x0, y0, x1, y1, largura] */
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=x*16,Y=y*16;
   for(const [hx,hy,rx,ry,zz,sl] of HALLS){const e=Math.hypot((x-hx)/rx,(y-hy)/ry)+(vn(X,Y,46,440)-.5)*.42;if(e<1){TY[y*W+x]=0;Z[y*W+x]=zz;if(sl&&e<.86)SL[y*W+x]=1}}}
  for(const [ax,ay,bx,by,w] of TUN){const n=Math.ceil(Math.hypot(bx-ax,by-ay)*2);for(let s2=0;s2<=n;s2++){const x=ax+(bx-ax)*s2/n,y=ay+(by-ay)*s2/n,r=w+(vn(x*16,y*16,60,440+1)-.5)*1.4;
@@ -38,13 +37,16 @@ function priestTomb(){
  /* tira bolsões sem ligação com a saída */
  {const seen=new Uint8Array(W*H),q=[(H-2)*W+85];seen[q[0]]=1;while(q.length){const i=q.pop(),x=i%W,y=(i/W)|0;for(const [dx,dy] of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const n=ny*W+nx;if(!seen[n]&&TY[n]!=3){seen[n]=1;q.push(n)}}}
   for(let i=0;i<W*H;i++)if(TY[i]!=3&&!seen[i])TY[i]=3}
- /* a planta em retângulos, simétrica, grande */
+ /* a planta em retângulos, simétrica: o eixo no meio, oito áreas de caça dos lados, corredores médios (5 tiles) */
  for(let i=0;i<W*H;i++){TY[i]=3;Z[i]=0}
  const RM=(x0,y0,x1,y1,z,t)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){TY[y*W+x]=t;if(z>=0)Z[y*W+x]=z}};
- RM(78,124,92,H-1,1,2);RM(62,92,108,123,2,2);RM(6,80,54,122,3,2);RM(116,80,164,122,4,2);RM(52,8,118,58,5,2);RM(6,8,46,34,6,2);RM(124,8,164,34,7,2);
- RM(54,103,62,111,-1,2);RM(108,103,116,111,-1,2);RM(80,58,90,92,-1,2);RM(26,34,34,80,-1,2);RM(136,34,144,80,-1,2);RM(46,18,52,26,-1,2);RM(118,18,124,26,-1,2);
+ RM(78,124,92,H-1,1,2);RM(62,92,108,123,2,2);RM(58,8,112,56,3,2);RM(83,56,87,92,-1,2);
+ const BAND=[[8,32],[40,64],[72,96],[104,128]];
+ BAND.forEach(([a,b],k)=>{RM(6,a,46,b,4+k,2);RM(124,a,164,b,8+k,2);const c=(a+b)>>1;
+  if(k<2){RM(46,c-2,58,c+2,-1,2);RM(112,c-2,124,c+2,-1,2)}else if(k==2){RM(46,c-2,83,c+2,-1,2);RM(87,c-2,124,c+2,-1,2)}else{RM(46,c-2,62,c+2,-1,2);RM(108,c-2,124,c+2,-1,2)}});
+ for(const [a,b] of[[32,40],[64,72],[96,104]]){RM(24,a,28,b,-1,2);RM(142,a,146,b,-1,2)}
  for(let x=0;x<W;x++)if(x<81||x>88)TY[(H-1)*W+x]=3;
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(TY[i]!=2||Z[i]<3)continue;let dw=9;for(let d=1;d<9;d++){if(TY[i-d]==3||TY[i+d]==3||TY[i-d*W]==3||TY[i+d*W]==3){dw=d;break}}
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(TY[i]!=2||Z[i]<4)continue;let dw=9;for(let d=1;d<9;d++){if(TY[i-d]==3||TY[i+d]==3||TY[i-d*W]==3||TY[i+d*W]==3){dw=d;break}}
   if(vn(x*16,y*16,40,446)+(dw<3?.3:0)>.8)TY[i]=1}
  const F=new Uint8Array(W*H);for(let i=0;i<W*H;i++)F[i]=TY[i]!=3?1:0;
  for(let i=0;i<W*H;i++){S[i]=F[i]?0:1;if(!F[i])Z[i]=0}
@@ -162,47 +164,53 @@ function priestTomb(){
    const bx=Math.min(px-x0*T,(x1+1)*T-1-px),by=Math.min(py-y0*T,(y1+1)*T-1-py),b=Math.min(bx,by);let c;
    if(b<2)c=[110,76,40];else if(b<4)c=[206,164,66];else if(b<5)c=[70,52,40];else{const u=((px-x0*T)%16)-8,v=((py-y0*T)%16)-8,d=Math.abs(u)+Math.abs(v);
     c=d<3?[206,164,66]:d<6?[96,110,140]:d<7?[206,164,66]:[64,72,100];if(hq(px>>1,py>>1)<.06)c=c.map(t=>t*.8)}P(c.map(t=>t*(.94+.08*hq(px,py))),px,py)}};
- /* ===== a Escadaria: os degraus (no ov), braseiros e estandartes ===== */
+ /* ===== a Escadaria: os degraus (no ov) e braseiros ===== */
  {for(let py=126*T;py<137*T;py++)for(let px=80*T;px<91*T;px++){const f=(py-126*T)%12;P((f<2?[226,186,124]:f<9?[190,146,92]:[120,84,52]).map(t=>t*(.94+.08*hq(px,py))),px,py)}
   braz(76,122);braz(94,122)}
- /* paredes de todas as salas: colunas encostadas (nunca na boca dos corredores) */
  const wallN=(x,y)=>!F[(y-2)*W+x]&&!F[(y-2)*W+x-1]&&!F[(y-2)*W+x+1],wallS=(x,y)=>!F[(y+1)*W+x]&&!F[(y+1)*W+x-1]&&!F[(y+1)*W+x+1];
  const wallW=(x,y)=>!F[y*W+x-1]&&!F[(y-1)*W+x-1]&&!F[(y+1)*W+x-1],wallE=(x,y)=>!F[y*W+x+1]&&!F[(y-1)*W+x+1]&&!F[(y+1)*W+x+1];
- const SALAS=[[62,92,108,123],[6,80,54,122],[116,80,164,122],[52,8,118,58],[6,8,46,34],[124,8,164,34]];
+ const ROOMS=[[6,8,46,32],[6,40,46,64],[6,72,46,96],[6,104,46,128],[124,8,164,32],[124,40,164,64],[124,72,164,96],[124,104,164,128]];
+ const SALAS=[[62,92,108,123],[58,8,112,56],...ROOMS];
+ /* em todas as salas: colunas encostadas nas paredes (nunca na boca dos corredores) e tochas */
  SALAS.forEach(([x0,y0,x1,y1],k)=>{for(let x=x0+5;x<=x1-5;x+=7){if(wallN(x,y0+1))col(x,y0+1);if(wallS(x,y1))col(x,y1,hq(x,k)<.25?'tp_column_broken':'tp_column')}
   for(let y=y0+6;y<=y1-4;y+=7){if(wallW(x0,y))col(x0,y);if(wallE(x1,y))col(x1,y)}
   const cx=(x0+x1)>>1;wtorch(cx-8,y0+1,0);wtorch(cx+8,y0+1,1)});
- /* ===== Sala das Oferendas: o tapete no meio, dois reis de guarda, mesas de oferendas (jarros, mercadorias, baús) ===== */
+ /* ===== Sala das Oferendas ===== */
  rug(78,100,92,116);for(const [x,f] of[[70,false],[100,true]])aNear('tp_king',x,96,{m:0,bw:0,road:0,fit:0,flip:f});
  for(const [x,y] of[[68,102],[102,102],[68,116],[102,116]])braz(x,y);
  for(const [n,x,y] of[['jar',65,98],['goods',65,108],['jar_broken',65,113],['ci_chest',105,98],['jar',105,108],['goods',105,113]])if(free(x,y))aPut(n,x,y,{bw:0,res:0,flip:x>85});
- /* ===== Câmara dos Vasos (oeste, caça): fileiras de jarros nas paredes, tapete no meio ===== */
- {const [x0,y0,x1,y1]=[6,80,54,122];rug(23,96,37,106);for(let x=x0+3;x<=x1-3;x+=2)for(const y of[y0+3,y1-2])if(free(x,y)&&hq(x,y)>.2)aPut(hq(x,y*3)<.2?'jar_broken':'jar',x,y,{bw:0,res:0,flip:hq(y,x)<.5});
-  braz(x0+5,101);braz(x1-5,92);braz(x1-5,114)}
- /* ===== Câmara dos Ritos (leste, caça): obeliscos nos cantos, braseiros, blocos caídos, tapete no meio ===== */
- {const [x0,y0,x1,y1]=[116,80,164,122];rug(133,96,147,106);for(const [x,y] of[[121,85],[159,85],[121,117],[159,117],[140,85]])if(free(x,y))aPut('tp_obelisk',x,y,{bw:0,res:0});
-  for(const [x,y] of[[128,92],[152,92],[128,112],[152,112]])braz(x,y);for(const [n,x,y] of[['tp_block2',120,100],['tp_block1',160,104],['tp_block3',145,119],['tp_block2',125,119]])if(free(x,y))aPut(n,x,y,{bw:0,res:0})}
- /* ===== Galeria dos Escribas (noroeste, caça): obeliscos com hieróglifos, pergaminhos e tábuas no chão (no ov) ===== */
- {const [x0,y0,x1,y1]=[6,8,46,34];rug(20,17,32,24);for(const [x,y] of[[11,12],[41,12],[11,30],[41,30]])if(free(x,y))aPut('tp_obelisk',x,y,{bw:0,res:0});braz(26,11);
-  for(let q=0;q<30;q++){const x=(x0+2+hq(q,461)*(x1-x0-4))*T,y=(y0+2+hq(462,q)*(y1-y0-4))*T;if(Math.abs(x/T-26)<9&&Math.abs(y/T-21)<6)continue;if(!F[Math.floor(y/T)*W+Math.floor(x/T)])continue;
-   og.fillStyle='rgb(70,46,26)';og.fillRect(x-1,y-1,9,5);og.fillStyle='rgb(226,206,160)';og.fillRect(x,y,7,3);og.fillStyle='rgb(150,120,80)';og.fillRect(x,y,1,3);og.fillRect(x+6,y,1,3)}}
- /* ===== Galeria dos Sacerdotes (nordeste, caça): estátuas de reis em fila na parede de cima, jarros e baús ===== */
- {const [x0,y0,x1,y1]=[124,8,164,34];rug(138,17,150,24);for(let x=x0+4;x<=x1-4;x+=5){const y=y0+2;if(free(x,y))aPut(hq(x,7)<.25?'tp_king_broken':'tp_king',x,y,{bw:0,res:0,flip:x>144})}
-  for(const [n,x,y] of[['ci_chest',127,28],['jar',161,28],['jar',127,22],['goods',161,22]])if(free(x,y))aPut(n,x,y,{bw:0,res:0});braz(144,31)}
- /* ===== Câmara Funerária: o altar do sacerdote na parede do fundo com o raio de luz, reis dos lados, um tapete comprido até
-    ele, braseiros, oferendas de ouro no chão; o meio livre (pronta para um chefão) ===== */
+ for(const [x,f] of[[80,false],[90,true]])aNear('banner',x,95,{m:0,bw:0,road:0,fit:0,flip:f});
+ /* ===== Câmara Funerária: o altar do sacerdote (1,6 vez maior) com o raio de luz, reis, tapete comprido, braseiros, ouro ===== */
  {let wy=-1;for(let y=3;y<20;y++)if(F[y*W+85]&&!F[(y-1)*W+85]){wy=y;break}
   const a0=ART.tp_altar,K=1.6,ca=mk(a0.width*K|0,a0.height*K|0),qa=ca.getContext('2d');qa.imageSmoothingEnabled=false;qa.drawImage(a0,0,0,ca.width,ca.height);
   put(ca,85*T+8-(ca.width>>1),(wy+4)*T);for(let y=wy+1;y<=wy+3;y++)for(let x=81;x<=89;x++)S[y*W+x]=1;aRes(78,wy,92,wy+5);
   fx.beam.push([85*T+8,(wy+2)*T]);dark.push([85*T+8,(wy+1)*T,160,.95]);
   for(const [x,f] of[[76,false],[94,true]])aNear('tp_king',x,wy+3,{bw:0,road:0,m:0,fit:0,flip:f});
-  rug(82,wy+7,88,56);for(const [x,y] of[[72,wy+7],[98,wy+7],[66,30],[104,30],[66,48],[104,48]])braz(x,y);
-  for(let k=0;k<120;k++){const x=(62+hq(k,441)*46)*T,y=(wy+6+hq(k,442)*12)*T;if(!F[Math.floor(y/T)*W+Math.floor(x/T)])continue;if(Math.abs(x/T-85)<4)continue;og.fillStyle=hq(k,443)<.5?'#e8c040':'#b08820';og.fillRect(x|0,y|0,3,2);og.fillStyle='#fff0a0';og.fillRect(x|0,y|0,1,1)}}
- /* corredores: tochas e estandartes; areia escorrendo do teto; poeira dourada */
- wtorch(30,36,0);wtorch(140,36,1);wtorch(58,103,0);wtorch(112,103,1);
- for(const [x,f] of[[79,false],[91,true]])aNear('banner',x,90,{m:0,bw:0,road:0,fit:0,flip:f});
- for(const [x,y] of[[30,50],[140,50],[85,70],[40,90],[130,90],[20,20],[150,20]])fx.sand.push([x*T+8,y*T-4,hq(x,y)*6.28]);
- for(let k=0;k<60;k++)fx.dust.push([(56+hq(k,451)*58)*T,(10+hq(k,452)*110)*T,hq(k,453)*6.28]);
+  rug(82,wy+7,88,54);for(const [x,y] of[[72,wy+7],[98,wy+7],[68,30],[102,30],[68,48],[102,48]])braz(x,y);
+  for(let k=0;k<120;k++){const x=(64+hq(k,441)*42)*T,y=(wy+6+hq(k,442)*12)*T;if(!F[Math.floor(y/T)*W+Math.floor(x/T)])continue;if(Math.abs(x/T-85)<4)continue;og.fillStyle=hq(k,443)<.5?'#e8c040':'#b08820';og.fillRect(x|0,y|0,3,2);og.fillStyle='#fff0a0';og.fillRect(x|0,y|0,1,1)}}
+ /* ===== as oito áreas de caça: tapete no meio, dois braseiros, e um tema na beirada (o meio livre) ===== */
+ const coin=(x,y,gem)=>{const c=gem?[[200,40,40],[40,150,190],[60,170,80]][(hq(x,y)*3)|0]:(hq(x,y)<.5?[232,190,70]:[176,136,40]);og.fillStyle='rgb('+c+')';og.fillRect(x|0,y|0,3,2);og.fillStyle='#fff0a0';og.fillRect(x|0,y|0,1,1)};
+ const edgePt=(r,k,q)=>{const [x0,y0,x1,y1]=r,side=(hq(k,q*3)*4)|0,t=hq(q,k*7);let x,y;
+  if(side==0){x=x0+1+t*(x1-x0-1);y=y0+1.2+hq(q,k)*2}else if(side==1){x=x0+1+t*(x1-x0-1);y=y1-1.5+hq(q,k)*1.5}else if(side==2){x=x0+1+hq(q,k)*2.5;y=y0+1+t*(y1-y0-1)}else{x=x1-1.5+hq(q,k)*1.5;y=y0+1+t*(y1-y0-1)}return [x*T,y*T]};
+ ROOMS.forEach((r,k)=>{const [x0,y0,x1,y1]=r,cx=(x0+x1)>>1,cy=(y0+y1)>>1;rug(cx-5,cy-3,cx+5,cy+2);braz(cx-10,y0+4);braz(cx+10,y0+4);
+  fx.beam.push([cx*T+8,(cy-1)*T]);dark.push([cx*T+8,cy*T,80,.45]);
+  if(k==0){for(const [x,y] of[[x0+4,y0+4],[x1-4,y0+4],[x0+4,y1-2],[x1-4,y1-2]])if(free(x,y))aPut('tp_obelisk',x,y,{bw:0,res:0});
+   for(let q=0;q<30;q++){const [x,y]=edgePt(r,k,q);if(!F[Math.floor(y/T)*W+Math.floor(x/T)])continue;og.fillStyle='rgb(70,46,26)';og.fillRect(x-1,y-1,9,5);og.fillStyle='rgb(226,206,160)';og.fillRect(x,y,7,3);og.fillStyle='rgb(150,120,80)';og.fillRect(x,y,1,3);og.fillRect(x+6,y,1,3)}}
+  else if(k==1){for(let x=x0+3;x<=x1-3;x+=2)for(const y of[y0+3,y1-2])if(free(x,y)&&hq(x,y)>.2)aPut(hq(x,y*3)<.2?'jar_broken':'jar',x,y,{bw:0,res:0,flip:hq(y,x)<.5})}
+  else if(k==2){for(const [x,y] of[[x0+5,y0+5],[x1-5,y0+5],[x0+5,y1-3],[x1-5,y1-3]])if(free(x,y))aPut('tp_obelisk',x,y,{bw:0,res:0});
+   for(const [n,dx,dy] of[['tp_block2',3,10],['tp_block1',37,14],['tp_block3',20,22]])if(free(x0+dx,y0+dy))aPut(n,x0+dx,y0+dy,{bw:0,res:0})}
+  else if(k==3){for(let x=x0+4;x<=x1-4;x+=4)if(free(x,y0+3))aPut(hq(x,5)<.25?'tp_king_broken':'tp_king',x,y0+3,{bw:0,res:0,flip:x>cx})}
+  else if(k==4||k==5){for(let q=0;q<140;q++){const [x,y]=edgePt(r,k,q);if(!F[Math.floor(y/T)*W+Math.floor(x/T)])continue;for(let j=0;j<5;j++)coin(x+(hq(q,j)-.5)*10,y+(hq(j,q)-.5)*6,k==4&&j==0)}
+   for(const [dx,dy] of[[3,4],[37,4],[3,21],[37,21]])if(free(x0+dx,y0+dy))aPut('ci_chest',x0+dx,y0+dy,{bw:0,res:0,flip:dx>20})}
+  else if(k==6){for(let x=x0+6;x<=x1-6;x+=5){col(x,y0+4,hq(x,1)<.35?'tp_column_broken':'tp_column');col(x,y1-3,hq(x,2)<.35?'tp_column_broken':'tp_column')}
+   for(const [n,dx,dy] of[['tp_block2',8,8],['tp_block3',32,17],['tp_block1',12,18]])if(free(x0+dx,y0+dy))aPut(n,x0+dx,y0+dy,{bw:0,res:0})}
+  else{for(const [n,dx,dy] of[['tp_block3',5,5],['tp_block2',35,6],['tp_block1',6,20],['tp_block3',34,20],['tp_block1',16,4]])if(free(x0+dx,y0+dy))aPut(n,x0+dx,y0+dy,{bw:0,res:0,flip:hq(dx,dy)<.5});
+   for(let py=y0*T;py<(y1+1)*T;py++)for(let px=x0*T;px<(x1+1)*T;px++){const ex=Math.abs(px-(cx+.5)*T)/((x1-x0+1)*T/2),ey=Math.abs(py-(cy+.5)*T)/((y1-y0+1)*T/2),e=Math.max(ex,ey);
+    if(e<.72||!F[Math.floor(py/T)*W+Math.floor(px/T)])continue;const n=vn(px,py,22,427);if(n+(e-.72)*1.2<.72)continue;og.fillStyle='rgba(222,184,124,'+Math.min(.85,(n-.6)*3).toFixed(2)+')';og.fillRect(px,py,1,1)}}});
+ /* corredores: tochas; areia escorrendo do teto; poeira dourada */
+ for(const [x,y] of[[52,18],[118,18],[52,50],[118,50],[64,82],[106,82],[54,114],[116,114]])wtorch(x,y,x>85?1:0);
+ for(const [x,y] of[[26,36],[144,36],[26,68],[144,68],[26,100],[144,100],[85,70]])fx.sand.push([x*T+8,y*T-4,hq(x,y)*6.28]);
+ for(let k=0;k<60;k++)fx.dust.push([(60+hq(k,451)*50)*T,(10+hq(k,452)*110)*T,hq(k,453)*6.28]);
  /* hieróglifos na face de todos os muros (na faixa de blocos, embaixo do friso) */
  for(let y=1;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(!F[k]||F[k-W]||hq(x,y*5)>.75)continue;
   for(let q=0;q<3;q++){const px=x*T+2+q*5,py=y*T-9+(hq(q,x)*2|0),t=hq(x*3+q,y);og.fillStyle='rgba(80,50,26,.7)';
