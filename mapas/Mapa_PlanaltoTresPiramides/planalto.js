@@ -167,7 +167,10 @@ function pyramidPlateau(){
   aRes(tx+x0-1,ty-br,tx+x1+1,ty+1);return c};
  /* ===== A Grande Pirâmide, no fim da avenida (a entrada escura no meio da escadaria: futura masmorra, ainda sem porta) ===== */
  fx.glint=[];fx.sandfall=[];const tip=(e,dy)=>[e.x+(e.sw>>1),e.y-e.sh+dy];
- big('tp_pyramid_big',GP[0],GP[1]+9,-9,9,11);{const e=last();fx.glint.push([...tip(e,14),0]);dark.push([e.x+(e.sw>>1),e.y-e.sh*.48,90,.7]);
+ big('tp_pyramid_big',GP[0],GP[1]+9,-9,9,11);
+ /* o pé da escadaria (x 74-76, linha 34, na praça) é a porta para o Interior da Grande Pirâmide (gp): chegando nos degraus,
+    o jogador entra (a pirâmide toda bloqueia, para ninguém ficar escondido atrás do desenho) */
+ const doors=[{m:'gp',cells:[74,34,75,34,76,34],x:60*16+8,y:115*16}];dark.push([75*T+8,34*T,60,.6]);{const e=last();fx.glint.push([...tip(e,14),0]);dark.push([e.x+(e.sw>>1),e.y-e.sh*.48,90,.7]);
   for(const [u,v] of[[.5,.48],[.5,.62],[.5,.76],[.3,.62],[.7,.62],[.22,.78],[.78,.78]])fx.sandfall.push([e.x+e.sw*u,e.y-e.sh+e.sh*v,u])}
  /* Pirâmide Menor (inteira) e Pirâmide Desabada (com blocos caídos), nos cantos do norte */
  big('tp_pyramid',PM[0],PM[1]+5,-3,3,5);{const e=last();fx.glint.push([...tip(e,8),1.7]);for(const u of[.35,.65])fx.sandfall.push([e.x+e.sw*u,e.y-e.sh+e.sh*.55,u])}
@@ -258,4 +261,4 @@ function pyramidPlateau(){
   zones:{names:zn,z:Z},
   /* passagem: borda sul (colunas 71-79) para a Cidade dos Mercadores (cm), chegando na borda norte dela, mesma coluna */
   portals:{trig:[{k:'edge',m:'cm',y:40,dx:0}],cells:[71,72,73,74,75,76,77,78,79].flatMap(x=>[x,H-1,0])},
-  doors:[]}}
+  doors}}
