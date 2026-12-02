@@ -56,7 +56,7 @@ void fragment() {
 		// lajes do templo com rejunte e areia por cima
 		int row = int(floor(Y / 16.0)), off = (row & 1) * 12, u = (x + off) % 24, v = y % 16;
 		float id = hq(int(floor(float(x + off) / 24.0)), row);
-		c = vec3(id < 0.33 ? 178.0  :  id < 0.66 ? 166.0 : 190.0, id < 0.33 ? 150.0  :  id < 0.66 ? 138.0 : 162.0, id < 0.33 ? 112.0  :  id < 0.66 ? 100.0 : 122.0);
+		c = vec3(id < 0.33 ? 196.0  :  id < 0.66 ? 184.0 : 206.0, id < 0.33 ? 142.0  :  id < 0.66 ? 130.0 : 152.0, id < 0.33 ? 84.0  :  id < 0.66 ? 74.0 : 92.0);
 		float k = grain * (0.94 + 0.1 * hq(int(id * 99.0), 3));
 		if (u == 0 || v == 0) { c = vec3(92.0, 74.0, 56.0); k = grain; } else if (u == 1 || v == 1) k *= 1.1; else if (u == 23 || v == 15) k *= 0.86;
 		c *= k;
