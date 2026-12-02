@@ -97,13 +97,13 @@ TB = dict(
  fx.glint=[];fx.mist=[];fx.crystal=[];
  const water=(x0,y0,x1,y1,bridge)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(bridge&&x>=bridge[0]&&x<=bridge[1])continue;if(F[y*W+x])S[y*W+x]=1}
   for(let py=y0*T-2;py<(y1+1)*T+2;py++)for(let px=x0*T-2;px<(x1+1)*T+2;px++){const tx=Math.floor(px/T);if(bridge&&tx>=bridge[0]&&tx<=bridge[1])continue;
-   const e=Math.min(px-(x0*T-2),(x1+1)*T+1-px,py-(y0*T-2),(y1+1)*T+1-py);let c;if(e<2)c=[70,48,30];else if(e<4)c=[206,164,66];else{const w=Math.sin(px*.2+py*.6+vn(px,py,30,471)*6);c=[18+10*(e<8),48+14*(e<8),40+14*(e<8)];if(w>.93)c=[90,150,120]}
+   const e=Math.min(px-(x0*T-2),(x1+1)*T+1-px,py-(y0*T-2),(y1+1)*T+1-py);let c;if(e<2)c=[70,48,30];else if(e<4)c=[206,164,66];else{/* água parada e funda: mais clara e esverdeada na beira, escura no meio, com leve variação */const d=Math.min(1,(e-4)/14),n=vn(px,py,22,471)*.6+vn(px,py,7,475)*.4;c=[40-22*d+8*n,78-36*d+10*n,74-28*d+10*n];if(e<6)c=c.map(t=>t*1.25)}
    P(c,px,py)}
   for(let k=0;k<Math.max(3,((x1-x0)*(y1-y0))/6|0);k++)fx.glint.push([(x0+.5+hq(k,x0+472)*(x1-x0))*T,(y0+.3+hq(y0,k+473)*(y1-y0+.4))*T,hq(k,474)*6.28])};
  water(60,44,110,46,[82,88]);
  /* a ponte de granito sobre o canal, com mureta */
  for(let py=44*T-4;py<47*T+4;py++)for(let px=82*T-3;px<89*T+3;px++){const m=px<82*T||px>=89*T;P(m?[120,84,52]:[200,156,100].map(t=>t*(.92+.12*hq(px,py))*(((py+2)%10)==0?.75:1)),px,py)}
- for(const k of[0,3,4,7]){const [x0,y0,x1,y1]=ROOMS[k],L=k<4;water(L?x0+2:x1-6,k%4==0?y0+3:y1-4,L?x0+6:x1-2,k%4==0?y0+5:y1-2,null)}
+ for(const k of[0,3,4,7]){const [x0,y0,x1,y1]=ROOMS[k],L=k<4,cy=(y0+y1)>>1;water(L?x0+2:x1-6,cy-2,L?x0+6:x1-2,cy+2,null)}   /* na parede de fora, no meio da altura (longe dos obeliscos dos cantos) */
  /* névoa verde saindo do chão em volta do altar e nos corredores */
  for(let k=0;k<10;k++)fx.mist.push([(70+hq(k,481)*30)*T,(12+hq(k,482)*14)*T,hq(k,483)*6.28]);
  for(const [x,y] of[[52,20],[118,20],[52,52],[118,52],[64,84],[106,84],[54,116],[116,116],[85,74],[26,36],[144,36],[26,68],[144,68],[26,100],[144,100]])fx.mist.push([x*T+8,y*T+8,hq(x,y)*6.28]);

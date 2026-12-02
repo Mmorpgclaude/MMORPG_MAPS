@@ -70,11 +70,11 @@ func glow(_a: float) -> void:
 		if not inview(M[0], M[1], 80): continue
 		var u := fmod(tt * 0.05 + M[2] * 0.159, 1.0)
 		ell(M[0] + sin(tt * 0.2 + M[2]) * 10.0, M[1] - u * 26.0, 30.0, 8.0, Color(1.0, 0.92, 0.75, 0.12 * sin(u * PI)), false, 18)
-	# reflexos tremendo na água ritual (D.glint [x, y, fase])
+	# brilhos discretos na água parada (D.glint [x, y, fase])
 	for P in D.get("glint", []):
 		if not inview(P[0], P[1], 30): continue
-		var a := 0.5 + 0.5 * sin(tt * 2.1 + P[2] * 3.0)
-		fr(Color(0.8, 0.95, 1.0, 0.45 * a), roundi(P[0] + sin(tt * 0.7 + P[2]) * 3.0), roundi(P[1]), 4 + int(a * 5.0), 1)
+		var a := pow(maxf(0.0, sin(tt * 0.9 + P[2] * 3.0)), 4.0)
+		fr(Color(0.9, 0.97, 1.0, 0.5 * a), roundi(P[0]), roundi(P[1]), 1, 1)
 	# chamas das velas dos nichos piscando (D.crystal [x, y, fase])
 	for C in D.get("crystal", []):
 		if not inview(C[0], C[1], 20): continue
