@@ -27,7 +27,7 @@ estrada que já subia para o norte, com uma placa "Planalto das Três Pirâmides
 | # | Zona | Onde | O que tem |
 |---|---|---|---|
 | 0 | Planalto das Três Pirâmides | o resto | areia aberta entre as zonas, dunas altas soltas |
-| 1 | Avenida dos Reis | x 71-79, da entrada até a Grande Pirâmide | estrada de lajes **inteira** (desenhada no `ov`) e uma **praça de lajes com um mosaico de sol** turquesa e ouro na frente da Grande Pirâmide; dos dois lados, **estátuas de reis**, **obeliscos** e **braseiros acesos** alternados (uma estátua quebrada) |
+| 1 | Avenida dos Reis | x 71-79, da entrada até a Grande Pirâmide | estrada de lajes **inteira** (desenhada no `ov`) e uma **praça de lajes** na frente da Grande Pirâmide; dos dois lados, **estátuas de reis**, **obeliscos** e **braseiros acesos** alternados (uma estátua quebrada) |
 | 2 | A Grande Pirâmide | (75, 24) | a pirâmide grande no fim da avenida, com a **escadaria e a entrada escura** (luz fraca na entrada); **futura masmorra: ainda não há porta** |
 | 3 | Pirâmide Menor | (28, 26) | a pirâmide inteira |
 | 4 | Pirâmide Desabada | (122, 26) | a pirâmide com o topo e um lado caídos e **blocos caídos** espalhados em volta (`tp_block1/2/3`, recortados da própria peça; bloqueiam) |

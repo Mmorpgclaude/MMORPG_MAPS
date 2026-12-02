@@ -174,20 +174,16 @@ function pyramidPlateau(){
  big('tp_pyramid_ruin',PD[0],PD[1]+5,-4,4,5);{const e=last();fx.glint.push([...tip(e,14),3.1]);fx.sandfall.push([e.x+e.sw*.4,e.y-e.sh+e.sh*.5,.4])}
  /* blocos caídos da Pirâmide Desabada espalhados em volta dela (bloqueiam) */
  for(const [n,dx,dy] of[['tp_block1',-8,1],['tp_block2',7,2],['tp_block3',-5,4],['tp_block1',4,5],['tp_block3',9,-2],['tp_block2',-9,-3]]){const x=PD[0]+dx,y=PD[1]+5+dy,i=y*W+x;if(F[i]&&!S[i])aPut(n,x,y,{bw:0,res:0,flip:hq(x,y)<.5})}
-  /* ===== a Avenida dos Reis inteira (lajes, no ov, por cima do chão) e a praça na frente da Grande Pirâmide com um mosaico
-    de pastilhas turquesa e ouro ===== */
+  /* ===== a Avenida dos Reis inteira (lajes, no ov, por cima do chão) e a praça de lajes na frente da Grande Pirâmide ===== */
  {const og=oc.getContext('2d'),id=og.getImageData(0,0,FW,FH),Dd=id.data;
   const slab=(x,y,sw,shh,plaza)=>{const row=Math.floor(y/shh),off=(row&1)*(sw>>1),u=(x+off)%sw,v=y%shh,idd=hq(Math.floor((x+off)/sw),row),grain=.93+.14*hq(x,y)*hq(x+1,y>>1);
    let cc=[[200,166,114],[214,180,126],[188,154,102]][(idd*3)|0],k=grain*(.95+.1*hq(idd*99|0,3));if(u==0||v==0)cc=[136,104,68];else if(u==1||v==1)k*=1.1;else if(u==sw-1||v==shh-1)k*=.85;
    return ds5b(cc[0]*k,cc[1]*k,cc[2]*k,x,y,1)};
   const set=(x,y,c)=>{const o=(y*FW+x)*4;Dd[o]=c[0];Dd[o+1]=c[1];Dd[o+2]=c[2];Dd[o+3]=255};
   for(let y=34*T;y<FH;y++)for(let x=72*T-4;x<79*T+4;x++){if(!F[Math.floor(y/T)*W+Math.floor(x/T)])continue;const e=(x<72*T||x>=79*T)?hq(x>>1,y>>1)<.5:true;if(e)set(x,y,slab(x,y,16,16,false))}
-  const PX0=63*T,PX1=88*T,PY0=33*T,PY1=41*T,mx=75*T+8,my=37*T;
+  const PX0=63*T,PX1=88*T,PY0=33*T,PY1=41*T;
   for(let y=PY0;y<PY1;y++)for(let x=PX0;x<PX1;x++){if(!F[Math.floor(y/T)*W+Math.floor(x/T)])continue;const edge=x<PX0+3||x>=PX1-3||y<PY0+3||y>=PY1-3;if(edge&&hq(x>>1,y>>1)<.4)continue;
-   let c=slab(x,y,28,22,true);const u=(x-mx)/1.9,v=y-my,rr=Math.hypot(u,v),an=Math.atan2(v,u);
-   if(rr<56){const ci=Math.floor(x/4),cj=Math.floor(y/4);let m=null;const fr2=((an/6.283*12)%1+1)%1;
-    if(rr<12)m=[232,190,70];else if(rr<16)m=[42,150,140];else if(rr<44&&Math.abs(fr2-.5)<.18*(1-rr/60))m=rr<30?[232,190,70]:[42,150,140];else if(rr>50&&rr<55)m=[42,150,140];
-    if(m&&hq(ci,cj*3)>.1){const kk=.86+.18*hq(ci,cj*7)*(x%4==0||y%4==0?.7:1);c=[m[0]*kk,m[1]*kk,m[2]*kk];if(x%4==0||y%4==0)c=c.map(t=>t*.7)}}
+   const c=slab(x,y,28,22,true);
    set(x,y,c.map(t=>Math.max(0,Math.min(255,t))|0))}
   og.putImageData(id,0,0)}
  /* ===== Avenida dos Reis: dos dois lados, estátuas de reis, obeliscos e braseiros alternados ===== */
