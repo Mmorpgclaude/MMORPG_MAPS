@@ -31,7 +31,7 @@ function pyramidPlateau(){
  /* ===== a planta ===== */
  const GP=[75,24],PM=[28,26],PD=[122,26],SPH=[92,56];
  /* zonas abertas [x, y, rx, ry, zona] e áreas de caça (zona 9 a 12) */
- const ZA=[[75,26,22,14,2],[28,28,16,12,3],[122,28,16,12,4],[93,58,10,8,5],[124,64,16,11,6],[50,92,11,8,7],[75,108,10,7,8],
+ const ZA=[[75,24,26,16,2],[28,28,16,12,3],[122,28,16,12,4],[93,58,10,8,5],[124,64,16,11,6],[50,92,11,8,7],[75,108,10,7,8],
    [32,62,17,13,9],[22,96,15,12,10],[106,100,17,11,11],[136,88,9,11,12]];
  const HC=ZA.filter(z=>z[4]>=9);
  /* a Avenida dos Reis (lajes) e a praça na frente da Grande Pirâmide */
@@ -167,8 +167,8 @@ function pyramidPlateau(){
   aRes(tx+x0-1,ty-br,tx+x1+1,ty+1);return c};
  /* ===== A Grande Pirâmide, no fim da avenida (a entrada escura no meio da escadaria: futura masmorra, ainda sem porta) ===== */
  fx.glint=[];fx.sandfall=[];const tip=(e,dy)=>[e.x+(e.sw>>1),e.y-e.sh+dy];
- big('tp_pyramid_big',GP[0],GP[1]+9,-6,6,8);{const e=last();fx.glint.push([...tip(e,10),0]);
-  for(const [u,v] of[[.5,.48],[.5,.62],[.5,.76],[.3,.62],[.7,.62],[.22,.78],[.78,.78]])fx.sandfall.push([e.x+e.sw*u,e.y-e.sh+e.sh*v,u])}dark.push([GP[0]*T+8,(GP[1]+3)*T,70,.7]);
+ big('tp_pyramid_big',GP[0],GP[1]+9,-9,9,11);{const e=last();fx.glint.push([...tip(e,14),0]);dark.push([e.x+(e.sw>>1),e.y-e.sh*.48,90,.7]);
+  for(const [u,v] of[[.5,.48],[.5,.62],[.5,.76],[.3,.62],[.7,.62],[.22,.78],[.78,.78]])fx.sandfall.push([e.x+e.sw*u,e.y-e.sh+e.sh*v,u])}
  /* Pirâmide Menor (inteira) e Pirâmide Desabada (com blocos caídos), nos cantos do norte */
  big('tp_pyramid',PM[0],PM[1]+5,-3,3,5);{const e=last();fx.glint.push([...tip(e,8),1.7]);for(const u of[.35,.65])fx.sandfall.push([e.x+e.sw*u,e.y-e.sh+e.sh*.55,u])}
  big('tp_pyramid_ruin',PD[0],PD[1]+5,-4,4,5);{const e=last();fx.glint.push([...tip(e,14),3.1]);fx.sandfall.push([e.x+e.sw*.4,e.y-e.sh+e.sh*.5,.4])}
