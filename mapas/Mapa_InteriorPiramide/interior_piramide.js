@@ -194,6 +194,38 @@ function pyramidInterior(){
   const st=['jar','jar','jar_broken','ci_chest','goods','tp_block1'];
   for(let q=0;q<6;q++){const side=q%2,x=side?x1-1-(hq(k,q)*3|0):x0+1+(hq(k,q)*3|0),y=y0+5+(q>>1)*4+(hq(q,k)*2|0);const n=st[(k+q)%st.length];
    if(free(x,y))aPut(n,x,y,{bw:0,res:0,flip:side==1})}});
+ /* ===== um tema para cada câmara, só na beirada (o meio e o tapete ficam livres) ===== */
+ const coin=(x,y,gem)=>{const c=gem?[[200,40,40],[40,150,190],[60,170,80]][(hq(x,y)*3)|0]:(hq(x,y)<.5?[232,190,70]:[176,136,40]);og.fillStyle='rgb('+c+')';og.fillRect(x|0,y|0,3,2);og.fillStyle='#fff0a0';og.fillRect(x|0,y|0,1,1)};
+ const edgePt=(r,k,q)=>{const [x0,y0,x1,y1]=r,side=(hq(k,q*3)*4)|0,t=hq(q,k*7);let x,y;
+  if(side==0){x=x0+1+t*(x1-x0-1);y=y0+1.2+hq(q,k)*2}else if(side==1){x=x0+1+t*(x1-x0-1);y=y1-1.5+hq(q,k)*1.5}else if(side==2){x=x0+1+hq(q,k)*2.5;y=y0+1+t*(y1-y0-1)}else{x=x1-1.5+hq(q,k)*1.5;y=y0+1+t*(y1-y0-1)}return [x*T,y*T]};
+ /* Câmara dos Tesouros (oeste, 3ª) e Câmara das Joias (leste, 3ª): moedas e joias espalhadas junto das paredes, baús abertos */
+ for(const k of[2,6]){const r=ROOMS[k];for(let q=0;q<140;q++){const [x,y]=edgePt(r,k,q);if(!F[Math.floor(y/T)*W+Math.floor(x/T)])continue;for(let j=0;j<5;j++)coin(x+(hq(q,j)-.5)*10,y+(hq(j,q)-.5)*6,k==6&&j==0)}
+  for(const [dx,dy] of[[2,3],[r[2]-r[0]-2,3],[2,r[3]-r[1]-2]]){const x=r[0]+dx,y=r[1]+dy;if(free(x,y))aPut('ci_chest',x,y,{bw:0,res:0,flip:dx>5})}}
+ /* Câmara dos Jarros (leste, 2ª): fileiras de jarros nas paredes de cima e de baixo */
+ {const r=ROOMS[5];for(let x=r[0]+5;x<=r[2]-5;x+=2)for(const y of[r[1]+2,r[3]-1]){if(free(x,y)&&hq(x,y)>.15)aPut(hq(x,y*3)<.2?'jar_broken':'jar',x,y,{bw:0,res:0,flip:hq(y,x)<.5})}}
+ /* Salão das Colunas (leste, 1ª): mais colunas, algumas caídas, e blocos do teto no chão */
+ {const r=ROOMS[4];for(let x=r[0]+6;x<=r[2]-6;x+=5){col(x,r[1]+2,hq(x,1)<.35?'tp_column_broken':'tp_column');col(x,r[3]-1,hq(x,2)<.35?'tp_column_broken':'tp_column')}
+  for(const [dx,dy,n] of[[6,6,'tp_block2'],[22,13,'tp_block3'],[9,14,'tp_block1'],[24,5,'tp_block2']]){const x=r[0]+dx,y=r[1]+dy;if(free(x,y))aPut(n,x,y,{bw:0,res:0})}}
+ /* Salão dos Escribas (oeste, 2ª): pergaminhos e tábuas espalhados no chão junto das paredes (no ov) e obeliscos */
+ {const r=ROOMS[1];for(let q=0;q<26;q++){const [x,y]=edgePt(r,1,q);if(!F[Math.floor(y/T)*W+Math.floor(x/T)])continue;
+   if(q%2){og.fillStyle='rgb(70,46,26)';og.fillRect(x-1,y-1,9,5);og.fillStyle='rgb(226,206,160)';og.fillRect(x,y,7,3);og.fillStyle='rgb(150,120,80)';og.fillRect(x,y,1,3);og.fillRect(x+6,y,1,3);og.fillStyle='rgb(90,60,40)';og.fillRect(x+2,y+1,3,1)}
+   else{og.fillStyle='rgb(60,40,24)';og.fillRect(x-1,y-1,7,6);og.fillStyle='rgb(150,112,70)';og.fillRect(x,y,5,4);og.fillStyle='rgb(90,62,36)';og.fillRect(x+1,y+1,3,1);og.fillRect(x+1,y+3,2,1)}}
+  for(const dx of[8,20]){const x=r[0]+dx,y=r[1]+2;if(free(x,y))aPut('tp_obelisk',x,y,{bw:0,res:0})}}
+ /* Salão dos Sarcófagos (oeste, 4ª): blocos caídos e poeira grossa (areia no ov) nos cantos */
+ {const r=ROOMS[3];for(const [dx,dy,n] of[[5,5,'tp_block3'],[23,6,'tp_block2'],[6,15,'tp_block1'],[22,15,'tp_block3'],[12,4,'tp_block1']]){const x=r[0]+dx,y=r[1]+dy;if(free(x,y))aPut(n,x,y,{bw:0,res:0,flip:hq(x,y)<.5})}
+  for(let py=r[1]*T;py<(r[3]+1)*T;py++)for(let px=r[0]*T;px<(r[2]+1)*T;px++){const cx=(r[0]+r[2]+1)*T/2,cy=(r[1]+r[3]+1)*T/2,e=Math.max(Math.abs(px-cx)/((r[2]-r[0]+1)*T/2),Math.abs(py-cy)/((r[3]-r[1]+1)*T/2));
+   if(e<.72||!F[Math.floor(py/T)*W+Math.floor(px/T)])continue;const n=vn(px,py,22,427);if(n+(e-.72)*1.2<.72)continue;og.fillStyle='rgba(222,184,124,'+Math.min(.85,(n-.6)*3).toFixed(2)+')';og.fillRect(px,py,1,1)}}
+ /* Salão dos Guardiões (leste, 4ª): estátuas de reis em fila na parede de cima */
+ {const r=ROOMS[7];for(let x=r[0]+6;x<=r[2]-6;x+=4){const y=r[1]+2;if(free(x,y))aPut(hq(x,5)<.25?'tp_king_broken':'tp_king',x,y,{bw:0,res:0,flip:x>(r[0]+r[2])/2})}}
+ /* areia escorrendo de frestas do teto em algumas câmaras */
+ for(const k of[1,3,4,6]){const r=ROOMS[k];for(const fx2 of[.3,.7]){const x=Math.round(r[0]+(r[2]-r[0])*fx2);fx.sand.push([x*T+8,r[1]*T-4,hq(k,fx2*10)*6.28])}}
+ /* poeira dourada no ar da nave e o raio de luz do trono descendo pelo tapete */
+ for(let k=0;k<40;k++)fx.dust.push([(52+hq(k,431)*16)*T,(28+hq(k,432)*70)*T,hq(k,433)*6.28]);
+ for(const y of[34,52,70,88]){fx.beam.push([60*T+8,y*T]);dark.push([60*T+8,y*T,70,.45])}
+ /* hieróglifos na face de todos os muros (na faixa de blocos, embaixo do friso) */
+ for(let y=1;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(!F[k]||F[k-W]||hq(x,y*5)>.75)continue;
+  for(let q=0;q<3;q++){const px=x*T+2+q*5,py=y*T-9+(hq(q,x)*2|0),t=hq(x*3+q,y);og.fillStyle='rgba(80,50,26,.7)';
+   if(t<.25){og.fillRect(px,py,1,5);og.fillRect(px,py,3,1)}else if(t<.5){og.fillRect(px,py+1,3,3)}else if(t<.75){og.fillRect(px+1,py,1,5);og.fillRect(px,py+2,3,1)}else{og.fillRect(px,py,3,1);og.fillRect(px,py+4,3,1);og.fillRect(px+1,py+1,1,3)}}}
  /* poeira no ar e areia escorrendo do teto */
  for(let k=0;k<90;k++){const x=4+hq(k,61)*(W-8)|0,y=4+hq(k,62)*(H-8)|0;if(F[y*W+x])fx.dust.push([x*T+8,y*T+8,hq(k,63)*6.28])}
  for(let k=0;k<200&&fx.sand.length<16;k++){const x=4+hq(k,64)*(W-8)|0,y=4+hq(k,65)*(H-8)|0;if(F[y*W+x]&&!F[(y-1)*W+x])fx.sand.push([x*T+8,y*T-4,hq(k,66)*6.28])}

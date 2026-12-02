@@ -39,6 +39,22 @@ corredores curtos. Nas paredes, **blocos de arenito com um friso turquesa e ouro
 no lado norte e a face da frente no lado sul; fora dos muros é escuro. O muro cobre a borda do chão (uns 6 px), onde o
 shader ondula a borda.
 
+### Temas das câmaras (só na beirada)
+
+| Câmara | Tema |
+|---|---|
+| Câmara dos Tesouros (oeste, 3ª) | **moedas de ouro** espalhadas junto das paredes (no `ov`) e **baús abertos** |
+| Câmara das Joias (leste, 3ª) | moedas e **joias coloridas** junto das paredes, baús abertos |
+| Câmara dos Jarros (leste, 2ª) | **fileiras de jarros** nas paredes de cima e de baixo |
+| Salão das Colunas (leste, 1ª) | **mais colunas** (algumas quebradas) nas paredes e **blocos do teto** caídos |
+| Salão dos Escribas (oeste, 2ª) | **pergaminhos e tábuas** espalhados no chão junto das paredes (no `ov`) e dois obeliscos |
+| Salão dos Sarcófagos (oeste, 4ª) | **blocos caídos** e **poeira grossa** de areia nos cantos (no `ov`) |
+| Salão dos Guardiões (leste, 4ª) | **estátuas de reis em fila** na parede de cima |
+
+Também: **areia escorrendo** de frestas do teto em quatro câmaras (`fx.sand`), **poeira dourada** flutuando na nave
+(`fx.dust`), o **raio de luz** caindo em quatro pontos do tapete da nave (`fx.beam`, com luz) e **hieróglifos** na face de
+todos os muros, embaixo do friso (no `ov`).
+
 ## Chefão (para quem integrar)
 
 - **Onde nasce:** na frente do trono, no alto da escadinha, tile **(60, 20)**.
