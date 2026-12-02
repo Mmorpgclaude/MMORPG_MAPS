@@ -34,7 +34,10 @@
 As **oito câmaras** (faixas y 8-26, 32-50, 56-74, 80-98): um **tapete de mosaico** no meio (anda-se por cima), colunas nos
 cantos, um braseiro, duas tochas de parede, e jarros, baús e mercadorias encostados nas paredes; o meio fica livre para
 caçar. Cada câmara liga à nave por um corredor com **colunas guardando a boca**, e às câmaras de cima e de baixo por
-corredores curtos. Nas paredes, **blocos de arenito com um friso turquesa e ouro** (no `ov`).
+corredores curtos. Nas paredes, **blocos de arenito com um friso turquesa e ouro** (no `ov`). Em volta de todas as salas e corredores corre um
+**muro de blocos** (no `ov`, pedido do Ricardo, para parecer uma barreira): o topo do muro em volta de tudo, a face com o friso
+no lado norte e a face da frente no lado sul; fora dos muros é escuro. O muro cobre a borda do chão (uns 6 px), onde o
+shader ondula a borda.
 
 ## Chefão (para quem integrar)
 

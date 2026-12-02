@@ -52,11 +52,11 @@
   "nome": "Cidade dos Mercadores"
  },
  {
-  "id": "gp",
-  "nome": "Interior da Grande Pirâmide"
- },
- {
   "id": "tp",
   "nome": "Planalto das Três Pirâmides"
+ },
+ {
+  "id": "gp",
+  "nome": "Interior da Grande Pirâmide"
  }
 ]
