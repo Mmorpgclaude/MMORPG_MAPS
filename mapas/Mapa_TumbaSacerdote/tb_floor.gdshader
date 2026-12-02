@@ -39,7 +39,7 @@ void fragment() {
 		if (dn > 0) {
 			int lay = int(floor((Y + vn(X, Y, 30.0, 76) * 8.0) / 5.0)) % 4;
 			vec3 cr;
-			if (lay == 0) cr = vec3(150.0, 104.0, 70.0); else if (lay == 1) cr = vec3(170.0, 124.0, 84.0); else if (lay == 2) cr = vec3(128.0, 88.0, 60.0); else cr = vec3(184.0, 140.0, 96.0);
+			if (lay == 0) cr = vec3(98.0, 58.0, 50.0); else if (lay == 1) cr = vec3(114.0, 70.0, 60.0); else if (lay == 2) cr = vec3(82.0, 48.0, 42.0); else cr = vec3(128.0, 82.0, 70.0);
 			float k = 0.62 + 0.38 * float(dn) / 14.0;
 			if (dn < 3) k *= 0.62;
 			if (hq(x >> 1, y) < 0.05) k *= 0.8;
@@ -51,25 +51,25 @@ void fragment() {
 	} else if (tp == 1) {
 		// areia acumulada com ondulações
 		float n = vn(X, Y, 30.0, 79), rip = sin((X * 0.35 + Y * 0.9 + vn(X, Y, 40.0, 74) * 14.0) * 0.55), k = (0.92 + 0.08 * rip) * grain;
-		c = vec3((170.0 + 26.0 * n) * k, (134.0 + 22.0 * n) * k, (88.0 + 16.0 * n) * k);
+		c = vec3((120.0 + 18.0 * n) * k, (80.0 + 14.0 * n) * k, (68.0 + 12.0 * n) * k);
 	} else if (tp == 2) {
 		// lajes do templo com rejunte e areia por cima
 		int row = int(floor(Y / 16.0)), off = (row & 1) * 12, u = (x + off) % 24, v = y % 16;
 		float id = hq(int(floor(float(x + off) / 24.0)), row);
-		c = vec3(id < 0.33 ? 196.0  :  id < 0.66 ? 184.0 : 206.0, id < 0.33 ? 142.0  :  id < 0.66 ? 130.0 : 152.0, id < 0.33 ? 84.0  :  id < 0.66 ? 74.0 : 92.0);
+		c = vec3(id < 0.33 ? 138.0  :  id < 0.66 ? 126.0 : 148.0, id < 0.33 ? 88.0  :  id < 0.66 ? 80.0 : 96.0, id < 0.33 ? 74.0  :  id < 0.66 ? 66.0 : 80.0);
 		float k = grain * (0.94 + 0.1 * hq(int(id * 99.0), 3));
 		if (u == 0 || v == 0) { c = vec3(92.0, 74.0, 56.0); k = grain; } else if (u == 1 || v == 1) k *= 1.1; else if (u == 23 || v == 15) k *= 0.86;
 		c *= k;
 		float s = vn(X, Y, 26.0, 75);
-		if (s > 0.62) { float t = clamp((s - 0.62) * 6.0, 0.0, 1.0); c += (vec3(176.0, 140.0, 92.0) - c) * t; }
+		if (s > 0.62) { float t = clamp((s - 0.62) * 6.0, 0.0, 1.0); c += (vec3(112.0, 72.0, 62.0) - c) * t; }
 	} else {
 		// chão de arenito escuro com cascalho
 		float n = vn(X, Y, 10.0, 70) * 0.6 + vn(X, Y, 34.0, 71) * 0.4;
-		c = vec3((92.0 + 40.0 * n) * grain, (70.0 + 30.0 * n) * grain, (50.0 + 22.0 * n) * grain);
+		c = vec3((70.0 + 40.0 * n) * grain, (48.0 + 30.0 * n) * grain, (42.0 + 22.0 * n) * grain);
 		vec2 cc; vec4 v = vorC(X, Y, 7.0, 72, cc);
 		if (hq(int(v.x), 3) < 0.25 && v.z < 2.2) { float L = clamp(0.6 - ((X - cc.x) + (Y - cc.y)) * 0.3, 0.0, 1.0); c = vec3((110.0 + 60.0 * L) * grain, (88.0 + 48.0 * L) * grain, (66.0 + 36.0 * L) * grain); }
 		float s = vn(X, Y, 22.0, 73);
-		if (s > 0.6) { float t = clamp((s - 0.6) * 5.0, 0.0, 1.0); c += (vec3(170.0, 134.0, 88.0) - c) * t; }
+		if (s > 0.6) { float t = clamp((s - 0.6) * 5.0, 0.0, 1.0); c += (vec3(112.0, 72.0, 62.0) - c) * t; }
 	}
 	if (tp != 3) {
 		int dd = 99;
