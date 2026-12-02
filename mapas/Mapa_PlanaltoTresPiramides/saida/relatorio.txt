@@ -5,6 +5,6 @@ OK    tamanho 150×120 (padrão de área aberta)
 OK    chão com 2400×1920 px (16 px por tile)
 OK    gen_data com 1 texel por tile
 OK    passagem {"k": "edge", "m": "cm", "y": 40, "dx": 0}: 9 células na borda, livres
-OK    11189 de 11189 tiles livres alcançáveis a partir da passagem
+OK    11192 de 11192 tiles livres alcançáveis a partir da passagem
 OK    arte recortada com no máximo 128 cores (maior peça: 128)
 objetos: 73 · zonas: Planalto das Três Pirâmides, Avenida dos Reis, A Grande Pirâmide, Pirâmide Menor, Pirâmide Desabada, Esfinge Enterrada, Templo do Sol, Acampamento dos Arqueólogos, Posto dos Guardas, Pátio das Tumbas, Campo dos Obeliscos, Mar de Dunas, Oásis Seco

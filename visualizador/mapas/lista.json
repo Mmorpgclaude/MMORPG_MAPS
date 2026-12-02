@@ -52,11 +52,15 @@
   "nome": "Cidade dos Mercadores"
  },
  {
-  "id": "tp",
-  "nome": "Planalto das Três Pirâmides"
- },
- {
   "id": "gp",
   "nome": "Interior da Grande Pirâmide"
+ },
+ {
+  "id": "tb",
+  "nome": "Tumba do Sacerdote"
+ },
+ {
+  "id": "tp",
+  "nome": "Planalto das Três Pirâmides"
  }
 ]
