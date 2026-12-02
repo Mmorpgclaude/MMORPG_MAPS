@@ -136,8 +136,10 @@ TB = dict(
   for(let py=ya;py<yb;py++){const d=Math.min(py-ya,yb-1-py),w=8+Math.min(10,d>>1)+(hq(py>>1,k)*4|0);for(let i=0;i<w;i++){const px=wx-dir*(14-i);P(i<2?[30,20,12]:[16,11,8],px,py)}}
   for(let q=0;q<90;q++){const t=hq(q,k*3),px=wx+dir*(1+t*t*80),py=ya-4+hq(k,q*5)*(yb-ya+8),w=3+(hq(q,k)*7|0),h=2+(hq(k,q)*5|0);
    P([70,48,30],px-1,py-1);for(let j=0;j<h;j++)for(let i=0;i<w;i++)P([200,152,96].map(t=>t*(.8+.25*hq(px+i,py+j))),px+i,py+j)}
-  for(const [n,dx,dy] of[['tp_block2',1,3],['tp_block3',2,5],['tp_block1',1,7],['tp_block2',3,8],['tp_block3',1,10],['tp_block1',4,4],['tp_block1',5,9]]){const x=L?x0+dx:x1-dx,y=cy+dy;if(free(x,y))aPut(n,x,y,{bw:0,res:0,flip:!L})}
-  fx.sand.push([wx+dir*8,ya,hq(k,9)*6.28])}
+  for(const [n,dx,dy] of(k==6?[['tp_block2',1,2],['tp_block3',2,1],['tp_block1',1,11],['tp_block2',3,11]]:[['tp_block2',1,3],['tp_block3',2,5],['tp_block1',1,7],['tp_block2',3,8],['tp_block3',1,10],['tp_block1',4,4],['tp_block1',5,9]])){const x=L?x0+dx:x1-dx,y=cy+dy;if(free(x,y))aPut(n,x,y,{bw:0,res:0,flip:!L})}
+  fx.sand.push([wx+dir*8,ya,hq(k,9)*6.28]);
+  /* o rombo do Salão das Colunas é a passagem para as Catacumbas do Sacerdote (cb): os tiles do pé do muro, no meio do rombo */
+  if(k==6){const cells=[];for(let y=cy+4;y<=cy+8;y++){S[y*W+x1]=0;cells.push(x1,y)}DOORS.push({m:'cb',cells,x:60*16+8,y:115*16});dark.push([wx-8,(cy+6)*T,60,.6])}}
  /* ===== teias nos cantos de todas as salas e poeira grossa acumulada nos cantos (no ov) ===== */
  for(const [x0,y0,x1,y1] of SALAS){for(const [cxp,cyp,sx,sy] of[[x0*T,y0*T,1,1],[(x1+1)*T,y0*T,-1,1],[x0*T,(y1+1)*T,1,-1],[(x1+1)*T,(y1+1)*T,-1,-1]]){
    const R=26+hq(cxp,cyp)*12;

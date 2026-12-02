@@ -60,6 +60,10 @@
   "nome": "Planalto das Três Pirâmides"
  },
  {
+  "id": "cb",
+  "nome": "Catacumbas do Sacerdote"
+ },
+ {
   "id": "tb",
   "nome": "Tumba do Sacerdote"
  }
