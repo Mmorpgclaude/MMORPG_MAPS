@@ -263,7 +263,7 @@ function priestTomb(){
     aceso de cada lado; a porta são os tiles do vão, no pé da parede ===== */
  {const [x0,y0,x1,y1]=ROOMS[6],c=ART.tb_portal;put(mkA('tb_portal'),134*T-(c.width>>1),y0*T+2);
   for(const x of[130,138]){aPut('tp_brazier',x,y0+1,{bw:0,res:0});const e=last(),px=e.x+(e.sw>>1),py=e.y-e.sh+6;fx.fire.push([px,py]);dark.push([px,py,110,1])}
-  dark.push([134*T,y0*T-20,60,.6]);const cells=[];for(let x=133;x<=134;x++){S[y0*W+x]=0;cells.push(x,y0)}DOORS.push({m:'cb',cells,x:60*16+8,y:115*16})}
+  dark.push([134*T,y0*T-20,60,.6]);const cells=[];for(let x=133;x<=134;x++){S[y0*W+x]=0;cells.push(x,y0)}DOORS.push({m:'cb',cells,x:60*16+8,y:145*16})}
  /* ===== teias nos cantos de todas as salas e poeira grossa acumulada nos cantos (no ov) ===== */
  for(const [x0,y0,x1,y1] of SALAS){for(const [cxp,cyp,sx,sy] of[[x0*T,y0*T,1,1],[(x1+1)*T,y0*T,-1,1],[x0*T,(y1+1)*T,1,-1],[(x1+1)*T,(y1+1)*T,-1,-1]]){
    const R=26+hq(cxp,cyp)*12;

@@ -58,7 +58,7 @@ do teto e poeira dourada.
 - **Passagem para as Catacumbas do Sacerdote** (`cb`): no **muro de cima do Salão das Colunas**, um **portal** com a cabeça
   do faraó sobre o vão escuro, entre duas colunas (`tb_portal`, recortado da imagem do Ricardo,
   `Assets_Tumba/referencia_entrada_catacumbas.jpg`, em 0,6 e 128 cores; simétrico: a peça é refeita espelhando a metade direita em volta do eixo do rosto, então o rosto e as laterais ficam inteiros e iguais), com um **braseiro aceso** de cada lado. A porta são
-  os tiles do vão, no pé da parede (133-134, 72), campo `doors`, chegando lá em (60, 115). Nada é posto na frente.
+  os tiles do vão, no pé da parede (133-134, 72), campo `doors`, chegando lá em (60, 145). Nada é posto na frente.
 - **Teias** nos quatro cantos de todas as salas e **poeira grossa** acumulada nos cantos (no `ov`).
 
 - **Peças da folha do sarcófago** (`Assets_Tumba/folha_tumba.png`, gerada pelo Ricardo com `PROMPT_ASSETS_TUMBA.md`;

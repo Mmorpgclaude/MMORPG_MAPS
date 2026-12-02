@@ -2,14 +2,14 @@
    As catacumbas atrás do muro desabado da Tumba do Sacerdote: corredores estreitos de pedra com as paredes cheias de
    lóculos (gavetas funerárias) e velas, ligando SEIS criptas para caçar (três de cada lado) e, no fundo, a Cripta do
    Sacerdote Eterno. Mais escuro e apertado que a tumba.
-   Entrada e saída: a porta do rombo do muro de cima do Salão das Colunas, na Tumba do Sacerdote (tb), no Acampamento leva para cá (chega em (60, 115)); a saída é a borda sul (colunas 56-63),
-   que volta para a frente da porta. Lugar de dentro: tamanho livre (120 × 120).
+   Entrada e saída: a porta do rombo do muro de cima do Salão das Colunas, na Tumba do Sacerdote (tb), no Acampamento leva para cá (chega em (60, 145)); a saída é a borda sul (colunas 56-63),
+   que volta para a frente da porta. Lugar de dentro: tamanho livre (120 × 150).
    Chão: pintor por pixel de caverna (o mesmo nas duas cavernas do Acampamento), espelhado em cb_floor.gdshader.
    gen_data: R = andável, G = distância até o caminho principal × 10, B = tipo do chão × 40
    (0 chão de arenito com cascalho, 1 areia acumulada, 2 lajes do templo, 3 rocha: parede e teto). 1 tile = 16 px.
    Objetos: peças prontas do kit (exemplo_deserto/arte), colocadas pelo ajudante do Deserto. Sem animais nem ossadas. */
 function priestCatacombs(){
- const T=16,W=120,H=120,FW=W*T,FH=H*T;
+ const T=16,W=120,H=150,FW=W*T,FH=H*T;
  const vn=(x,y,s,sd)=>{const X=x/s,Y=y/s,x0=Math.floor(X),y0=Math.floor(Y),fx=X-x0,fy=Y-y0,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),
   a=hq(x0+sd*131,y0),b=hq(x0+1+sd*131,y0),c=hq(x0+sd*131,y0+1),d=hq(x0+1+sd*131,y0+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
  const vorC=(x,y,s,sd)=>{const gx=Math.floor(x/s),gy=Math.floor(y/s);let d1=1e9,d2=1e9,id=0,ccx=0,ccy=0;
@@ -20,11 +20,11 @@ function priestCatacombs(){
  const fx={dust:[],sand:[],fire:[],lamp:[],glint:[]};
  const DOORS=[];   /* portas para outros lugares de dentro (escadas) */
  const put=(cv,x,ybase,lb)=>{const e={img:cv,x:Math.round(x),y:ybase,z:ybase-cv.height+2,sw:cv.width,sh:cv.height};if(lb)e.lb=lb;ents.push(e)};
- const zn=['Catacumbas do Sacerdote','Entrada das Catacumbas','Corredor dos Lóculos','Cripta das Velas','Cripta dos Vasos','Cripta Desabada','Cripta das Oferendas','Cripta dos Selos','Cripta Alagada','Cripta do Sacerdote Eterno','Câmara Secreta'];
+ const zn=['Catacumbas do Sacerdote','Entrada das Catacumbas','Corredor dos Lóculos','Cripta das Velas','Cripta dos Vasos','Cripta Desabada','Cripta das Oferendas','Cripta dos Selos','Cripta Alagada','Cripta do Sacerdote Eterno','Câmara Secreta','Cripta dos Guardiões','Cripta dos Escribas','Cripta das Colunas','Cripta dos Sarcófagos'];
  /* ===== grade: rocha em tudo, os salões e os túneis são escavados ===== */
  const TY=new Uint8Array(W*H).fill(3),SL=new Uint8Array(W*H);
  const HALLS=[[60,111,6,8,1,1],[60,60,2,44,2,1],[22,88,17,11,3,1],[22,60,17,11,4,1],[22,32,17,11,5,1],[98,88,17,11,6,1],[98,60,17,11,7,1],[98,32,17,11,8,1],[60,11,18,8,9,1]];   /* [x, y, rx, ry, zona, lajes] */
- const TUN=[[60,119,60,4],[38,88,82,88],[38,60,82,60],[38,32,82,32]];       /* túneis entre os salões: [x0, y0, x1, y1, largura] */
+ const TUN=[[60,149,60,4],[38,116,82,116],[38,88,82,88],[38,60,82,60],[38,32,82,32]];       /* túneis entre os salões: [x0, y0, x1, y1, largura] */
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=x*16,Y=y*16;
   for(const [hx,hy,rx,ry,zz,sl] of HALLS){const e=Math.hypot((x-hx)/rx,(y-hy)/ry)+(vn(X,Y,46,540)-.5)*.42;if(e<1){TY[y*W+x]=0;Z[y*W+x]=zz;if(sl&&e<.86)SL[y*W+x]=1}}}
  for(const [ax,ay,bx,by,w] of TUN){const n=Math.ceil(Math.hypot(bx-ax,by-ay)*2);for(let s2=0;s2<=n;s2++){const x=ax+(bx-ax)*s2/n,y=ay+(by-ay)*s2/n,r=w+(vn(x*16,y*16,60,540+1)-.5)*1.4;
@@ -39,10 +39,12 @@ function priestCatacombs(){
   for(let i=0;i<W*H;i++)if(TY[i]!=3&&!seen[i])TY[i]=3}
  for(let i=0;i<W*H;i++){TY[i]=3;Z[i]=0}
  const RM=(x0,y0,x1,y1,z,t)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){TY[y*W+x]=t;if(z>=0)Z[y*W+x]=z}};
- RM(54,103,66,H-1,1,2);RM(58,20,62,103,2,2);RM(42,3,78,19,9,2);
- [[78,99],[50,71],[22,43]].forEach(([a,b],k)=>{RM(5,a,39,b,3+k,2);RM(81,a,115,b,6+k,2);const c=(a+b)>>1;RM(39,c-1,58,c+1,-1,2);RM(62,c-1,81,c+1,-1,2)});
- for(const [a,b] of[[71,78],[43,50]]){RM(20,a,24,b,-1,2);RM(96,a,100,b,-1,2)}
- RM(12,104,32,114,10,2);RM(22,99,23,104,-1,2);   /* a Câmara Secreta, atrás da Cripta das Velas, por uma fenda estreita */
+ RM(54,131,66,H-1,1,2);RM(58,20,62,131,2,2);RM(42,3,78,19,9,2);
+ [[78,99],[50,71],[22,43],[106,127]].forEach(([a,b],k)=>{const z=k<3?[3+k,6+k]:[11,12];RM(5,a,39,b,z[0],2);RM(81,a,115,b,z[1],2);const c=(a+b)>>1;RM(39,c-1,58,c+1,-1,2);RM(62,c-1,81,c+1,-1,2)});
+ for(const [a,b] of[[71,78],[43,50],[99,106],[15,22]]){RM(20,a,24,b,-1,2);RM(96,a,100,b,-1,2)}
+ /* as duas criptas do alto, dos lados da Cripta do Sacerdote Eterno, ligadas a ela e às criptas de baixo */
+ RM(5,2,37,15,13,2);RM(83,2,115,15,14,2);RM(37,8,42,10,-1,2);RM(78,8,83,10,-1,2);
+ RM(12,132,32,142,10,2);RM(22,127,23,132,-1,2);   /* a Câmara Secreta, atrás da Cripta dos Guardiões, por uma fenda estreita */
  for(let x=0;x<W;x++)if(x<56||x>63)TY[(H-1)*W+x]=3;
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(TY[i]!=2||Z[i]<3)continue;let dw=9;for(let d=1;d<9;d++){if(TY[i-d]==3||TY[i+d]==3||TY[i-d*W]==3||TY[i+d*W]==3){dw=d;break}}
   if(vn(x*16,y*16,40,546)+(dw<2?.2:0)>.9)TY[i]=1}
@@ -163,8 +165,8 @@ function priestCatacombs(){
    if(b<2)c=[110,76,40];else if(b<4)c=[206,164,66];else if(b<5)c=[70,52,40];else{const yy=((py-y0*T)+Math.round(Math.sin((px-x0*T)*.26)*3)+120)%12;
     c=yy<2?[206,164,66]:yy<6?[96,110,140]:yy<7?[206,164,66]:[64,72,100];if(hq(px>>1,py>>1)<.06)c=c.map(t=>t*.8)}P(c.map(t=>t*(.94+.08*hq(px,py))),px,py)}};
  fx.glint=[];fx.mist=[];fx.crystal=[];
- const ROOMS=[[5,78,39,99],[5,50,39,71],[5,22,39,43],[81,78,115,99],[81,50,115,71],[81,22,115,43]];
- const SALAS=[[54,103,66,119],[42,3,78,19],...ROOMS];
+ const ROOMS=[[5,78,39,99],[5,50,39,71],[5,22,39,43],[81,78,115,99],[81,50,115,71],[81,22,115,43],[5,106,39,127],[81,106,115,127],[5,2,37,15],[83,2,115,15]];
+ const SALAS=[[54,131,66,149],[42,3,78,19],...ROOMS];
  /* ===== os lóculos: as paredes dos corredores (e das criptas) cheias de gavetas funerárias escavadas na rocha, em fileiras,
     com uma vela ou um jarro em algumas (no ov, sobre a rocha, de lado de quem anda) ===== */
  for(let ty=0;ty<H;ty++)for(let tx=0;tx<W;tx++){if(F[ty*W+tx])continue;let near=false;for(const d of[1,2])for(const s2 of[-1,1]){const n=ty*W+tx+s2*d;if(tx+s2*d>=0&&tx+s2*d<W&&F[n])near=true}
@@ -175,13 +177,13 @@ function priestCatacombs(){
     P([200,200,190],px,py);P([200,200,190],px,py+1);P([255,210,110],px,py-1);fx.crystal.push([px,py-1,hq(px,py)*6.28])}}}
  /* em todas as salas: colunas na parede de cima e tochas */
  SALAS.forEach(([x0,y0,x1,y1])=>{for(let x=x0+4;x<=x1-4;x+=6)if(F[(y0)*W+x]&&!F[(y0-1)*W+x])col(x,y0)});
- for(const [x,y] of[[57,40],[63,40],[57,70],[63,70],[57,95],[63,95]])wtorch(x,y,x>60?1:0);
+ for(const [x,y] of[[57,40],[63,40],[57,70],[63,70],[57,95],[63,95],[57,122],[63,122]])wtorch(x,y,x>60?1:0);
  /* ===== Entrada: os degraus (no ov) e dois incensários ===== */
- {for(let py=106*T;py<117*T;py++)for(let px=56*T;px<65*T;px++){const f=(py-106*T)%12;P((f<2?[226,186,124]:f<9?[190,146,92]:[120,84,52]).map(t=>t*(.94+.08*hq(px,py))),px,py)}
-  for(const x of[55,65])if(free(x,104)){aPut('tb_incense',x,104,{bw:0,res:0});const e=last(),px=e.x+(e.sw>>1),py=e.y-e.sh+6;fx.fire.push([px,py]);dark.push([px,py,90,1])}}
+ {for(let py=134*T;py<145*T;py++)for(let px=56*T;px<65*T;px++){const f=(py-134*T)%12;P((f<2?[226,186,124]:f<9?[190,146,92]:[120,84,52]).map(t=>t*(.94+.08*hq(px,py))),px,py)}
+  for(const x of[55,65])if(free(x,132)){aPut('tb_incense',x,132,{bw:0,res:0});const e=last(),px=e.x+(e.sw>>1),py=e.y-e.sh+6;fx.fire.push([px,py]);dark.push([px,py,90,1])}}
  /* ===== as seis criptas de caça: o meio livre; sarcófagos de pé na parede de cima, um braseiro, e um tema cada ===== */
  ROOMS.forEach((r,k)=>{const [x0,y0,x1,y1]=r,cx=(x0+x1)>>1,cy=(y0+y1)>>1;
-  for(let x=x0+3;x<=x1-3;x+=5)if((k==5?(x>x0+12&&x<x1-12):k==2?Math.abs(x-cx)>8:true)&&free(x,y0+1))aPut('tb_sarc_up',x,y0+1,{bw:0,res:0,flip:x>cx});
+  for(let x=x0+3;x<=x1-3;x+=5)if((k==5?(x>x0+12&&x<x1-12):k==2?Math.abs(x-cx)>8:k<8)&&free(x,y0+1))aPut('tb_sarc_up',x,y0+1,{bw:0,res:0,flip:x>cx});
   braz(x0+3,cy);braz(x1-3,cy);fx.beam.push([cx*T+8,(cy-1)*T]);dark.push([cx*T+8,cy*T,70,.4]);
   if(k==0){for(let q=0;q<10;q++){const x=x0+2+q*3,y=y1-1;if(free(x,y)&&q%2==0){aPut('tb_incense',x,y,{bw:0,res:0});const e=last(),px=e.x+(e.sw>>1),py=e.y-e.sh+6;fx.fire.push([px,py]);dark.push([px,py,70,.9])}}}
   else if(k==1){for(let x=x0+2;x<=x1-2;x+=2){const y=y1-1;if(free(x,y))aPut(hq(x,y)<.35?'tb_canopic1':hq(x,y)<.6?'tb_canopic2':'jar',x,y,{bw:0,res:0})}}
@@ -191,6 +193,12 @@ function priestCatacombs(){
   else if(k==4){for(const [x,y] of[[x0+3,y0+5],[x1-3,y0+5],[x0+3,y1-2],[x1-3,y1-2]])if(free(x,y))aPut('tp_obelisk',x,y,{bw:0,res:0});
    for(let py=(cy-3)*T;py<(cy+4)*T;py++)for(let px=(cx-6)*T;px<(cx+7)*T;px++){const u=Math.abs((px-(cx*T+8))/1.6),v=Math.abs(py-(cy*T+8)),m=u+v;
     if(Math.abs(m-40)<1||Math.abs(m-26)<.8||(m<40&&(u<.7||v<.7)))P([206,164,66],px,py)}}   /* um selo em losango (sem círculo) */
+  else if(k==6){for(let x=x0+4;x<=x1-4;x+=4)if(free(x,y1-1))aPut(hq(x,5)<.25?'tp_king_broken':'tp_king',x,y1-1,{bw:0,res:0,flip:x>cx})}
+  else if(k==7){for(const [x,y] of[[x0+4,y1-2],[x1-4,y1-2]])if(free(x,y))aPut('tp_obelisk',x,y,{bw:0,res:0});
+   for(let q=0;q<40;q++){const x=(x0+2+hq(q,741)*(x1-x0-4))*T,y=(y0+3+hq(742,q)*(y1-y0-5))*T;if(Math.abs(x/T-cx)<9&&Math.abs(y/T-cy)<5)continue;if(!F[Math.floor(y/T)*W+Math.floor(x/T)])continue;
+    og.fillStyle='rgb(70,46,26)';og.fillRect(x-1,y-1,9,5);og.fillStyle='rgb(226,206,160)';og.fillRect(x,y,7,3);og.fillStyle='rgb(150,120,80)';og.fillRect(x,y,1,3);og.fillRect(x+6,y,1,3)}}
+  else if(k==8){for(let x=x0+5;x<=x1-5;x+=5){col(x,y1-1,hq(x,1)<.35?'tp_column_broken':'tp_column')}for(const [n,dx,dy] of[['tp_block2',6,6],['tp_block1',26,9]])if(free(x0+dx,y0+dy))aPut(n,x0+dx,y0+dy,{bw:0,res:0})}
+  else if(k==9){for(const [x,y,f] of[[x0+6,y1-2,false],[x1-6,y1-2,true]])if(free(x,y))aPut('tb_sarc_open',x,y,{bw:2,br:2,res:1,flip:f})}
   else if(false){for(const [a,b,c2,d2] of[[x0+2,y1-5,x0+9,y1-1],[x1-9,y1-5,x1-2,y1-1]]){for(let y=b;y<=d2;y++)for(let x=a;x<=c2;x++)if(F[y*W+x])S[y*W+x]=1;
      for(let py=b*T-2;py<(d2+1)*T+2;py++)for(let px=a*T-2;px<(c2+1)*T+2;px++){const e=Math.min(px-(a*T-2),(c2+1)*T+1-px,py-(b*T-2),(d2+1)*T+1-py);let c;
       if(e<2)c=[70,48,30];else if(e<4)c=[206,164,66];else{const dd=Math.min(1,(e-4)/14),n=vn(px,py,22,571)*.6+vn(px,py,7,575)*.4;c=[40-22*dd+8*n,78-36*dd+10*n,74-28*dd+10*n];if(e<6)c=c.map(t=>t*1.25)}P(c,px,py)}
@@ -205,16 +213,16 @@ function priestCatacombs(){
   for(const dx of[-7,7])if(free(60+dx,y0+3))aPut('tb_canopic2',60+dx,y0+3,{bw:0,res:0});
   for(let k=0;k<12;k++)fx.mist.push([(44+hq(k,581)*32)*T,(y0+4+hq(k,582)*12)*T,hq(k,583)*6.28])}
  /* névoa nos corredores, teias nos cantos das criptas, poeira no ar */
- for(const y of[30,50,80,98])fx.mist.push([60*T+8,y*T,hq(y,1)*6.28]);
+ for(const y of[30,50,80,98,112,124])fx.mist.push([60*T+8,y*T,hq(y,1)*6.28]);
  for(const [x0,y0,x1,y1] of SALAS)for(const [cxp,cyp,sx,sy] of[[x0*T,y0*T,1,1],[(x1+1)*T,y0*T,-1,1],[x0*T,(y1+1)*T,1,-1],[(x1+1)*T,(y1+1)*T,-1,-1]]){const R=22+hq(cxp,cyp)*10;
   for(let a=0;a<=5;a++){const an=a/5*Math.PI/2;for(let r=0;r<R;r++){og.fillStyle='rgba(240,236,228,.5)';og.fillRect(cxp+sx*Math.cos(an)*r|0,cyp+sy*Math.sin(an)*r|0,1,1)}}
   for(const rr of[R*.35,R*.6,R*.85])for(let a=0;a<30;a++){const an=a/29*Math.PI/2,sag=1-.12*Math.sin(an*4);og.fillStyle='rgba(240,236,228,.45)';og.fillRect(cxp+sx*Math.cos(an)*rr*sag|0,cyp+sy*Math.sin(an)*rr*sag|0,1,1)}}
- for(let k=0;k<50;k++)fx.dust.push([(6+hq(k,591)*108)*T,(6+hq(k,592)*108)*T,hq(k,593)*6.28]);
+ for(let k=0;k<50;k++)fx.dust.push([(6+hq(k,591)*108)*T,(6+hq(k,592)*138)*T,hq(k,593)*6.28]);
  /* ===== corredores mais vivos: velas no chão encostadas nas paredes do corredor, poças de cera e jarros quebrados ===== */
  {const candle=(px,py,k)=>{for(let j=-2;j<=2;j++)for(let i=-4;i<=4;i++){if((i*i)/16+(j*j)/4>1)continue;P([232,222,196].map(t=>t*(.85+.15*hq(px+i,py+j))),px+i,py+j)}
    const n=1+(hq(k,px)*3|0);for(let q=0;q<n;q++){const cx=px-3+q*3,h=4+(hq(q,k)*5|0);for(let y=0;y<h;y++){P([236,230,214],cx,py-1-y);P([206,198,180],cx+1,py-1-y)}P([255,210,110],cx,py-2-h);fx.crystal.push([cx,py-2-h,hq(cx,k)*6.28])}};
-  let k=0;for(let y=24;y<=100;y+=3){for(const x of[58,62]){if(!F[y*W+x]||hq(x,y)>.55)continue;candle(x*T+(x<60?5:11),y*T+10,k++)}}
-  for(const [x0,y0,x1,y1] of[[39,31,58,33],[62,31,81,33],[39,59,58,61],[62,59,81,61],[39,87,58,89],[62,87,81,89]])for(let x=x0+2;x<=x1-2;x+=4)if(hq(x,y0)<.5)candle(x*T+8,y0*T+5,k++);
+  let k=0;for(let y=24;y<=128;y+=3){for(const x of[58,62]){if(!F[y*W+x]||hq(x,y)>.55)continue;candle(x*T+(x<60?5:11),y*T+10,k++)}}
+  for(const [x0,y0,x1,y1] of[[39,31,58,33],[62,31,81,33],[39,59,58,61],[62,59,81,61],[39,87,58,89],[62,87,81,89],[39,115,58,117],[62,115,81,117]])for(let x=x0+2;x<=x1-2;x+=4)if(hq(x,y0)<.5)candle(x*T+8,y0*T+5,k++);
   for(const [x,y] of[[58,46],[62,76],[58,92],[62,26],[44,32],[76,60],[48,88]])if(free(x,y))aPut('jar_broken',x,y,{bw:0,res:0,flip:x>60})}
  /* ===== Cripta Desabada: o teto caiu na beirada de cima — um monte de entulho grande, um raio de luz pelo buraco e areia
     caindo sem parar ===== */
@@ -234,10 +242,10 @@ function priestCatacombs(){
   for(let k=0;k<6;k++)fx.mist.push([(x0+4+hq(k,721)*(x1-x0-8))*T,(y0+4+hq(k,722)*(y1-y0-6))*T,hq(k,723)*6.28])}
  /* ===== Câmara Secreta: atrás da Cripta das Velas, por uma fenda estreita na parede de baixo (x 22-23): baús de tesouro,
     moedas e vasos, com um raio de luz ===== */
- {const [x0,y0,x1,y1]=[12,104,32,114];for(const [x,y] of[[14,106],[30,106],[14,113],[30,113],[22,106]])if(free(x,y))aPut('ci_chest',x,y,{bw:0,res:0,flip:x>22});
-  for(const [x,y,n] of[[18,106,'tb_canopic1'],[26,106,'tb_canopic2']])if(free(x,y))aPut(n,x,y,{bw:0,res:0});
+ {const [x0,y0,x1,y1]=[12,132,32,142];for(const [x,y] of[[14,134],[30,134],[14,141],[30,141],[22,134]])if(free(x,y))aPut('ci_chest',x,y,{bw:0,res:0,flip:x>22});
+  for(const [x,y,n] of[[18,134,'tb_canopic1'],[26,134,'tb_canopic2']])if(free(x,y))aPut(n,x,y,{bw:0,res:0});
   for(let k=0;k<140;k++){const x=(x0+1+hq(k,731)*(x1-x0-2))*T,y=(y0+1+hq(k,732)*(y1-y0-2))*T;if(!F[Math.floor(y/T)*W+Math.floor(x/T)])continue;og.fillStyle=hq(k,733)<.5?'#e8c040':'#b08820';og.fillRect(x|0,y|0,3,2);og.fillStyle='#fff0a0';og.fillRect(x|0,y|0,1,1)}
-  fx.beam.push([22*T+8,108*T]);dark.push([22*T+8,109*T,90,.8])}
+  fx.beam.push([22*T+8,136*T]);dark.push([22*T+8,137*T,90,.8])}
  /* hieróglifos na face de todos os muros (na faixa de blocos, embaixo do friso) */
  for(let y=1;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(!F[k]||F[k-W]||hq(x,y*5)>.75)continue;
   for(let q=0;q<3;q++){const px=x*T+2+q*5,py=y*T-9+(hq(q,x)*2|0),t=hq(x*3+q,y);og.fillStyle='rgba(80,50,26,.7)';
