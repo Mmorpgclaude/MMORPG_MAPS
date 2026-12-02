@@ -34,7 +34,9 @@
 | 9 | Cripta do Sacerdote Eterno | x 42-78, y 3-19 | o **sarcófago do sacerdote** no estrado, **sarcófagos abertos** dos lados, vasos canópicos, incensários, raio de luz e névoa; o meio livre, **pronta para um chefão** |
 
 **São 10 criptas de caça** (pedido do Ricardo): quatro de cada lado em quatro faixas, e duas no alto, dos lados da Cripta do
-Sacerdote Eterno (ligadas a ela e às criptas de baixo). Em quase todas as criptas de caça: **sarcófagos de pé** em fila na parede de cima, dois braseiros, um raio de luz, **teias** nos
+Sacerdote Eterno (ligadas a ela e às criptas de baixo). **Cada cripta tem só o seu tema, sem repetir** (pedido do Ricardo): a fileira de sarcófagos de pé ficou só na Cripta dos
+Sarcófagos, os braseiros só nas Criptas das Oferendas e dos Selos, e nada fica a menos de 3 tiles da boca de um corredor
+(a frente das passagens é livre). Antes, em quase todas as criptas de caça: **sarcófagos de pé** em fila na parede de cima, dois braseiros, um raio de luz, **teias** nos
 cantos; o meio fica livre. As criptas de cada lado se ligam entre si e ao corredor.
 
 | 11 | Cripta dos Guardiões, **caça** | x 5-39, y 106-127 | **estátuas de reis em fila** na parede de baixo |
