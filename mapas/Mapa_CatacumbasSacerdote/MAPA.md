@@ -2,7 +2,7 @@
 
 - **Nome:** Catacumbas do Sacerdote
 - **Id:** `cb` (não está na lista dos ids usados)
-- **Tipo:** masmorra (lugar de dentro), atrás do **muro desabado do Salão das Colunas** da **Tumba do Sacerdote** (`tb`),
+- **Tipo:** masmorra (lugar de dentro), atrás do **muro de cima, desabado, do Salão das Colunas** da **Tumba do Sacerdote** (`tb`),
   no Planalto das Três Pirâmides; aparece só como ícone no Mapa do Mundo.
 - **Tamanho:** 120 × 120 tiles (o `preview.py` dá "AVISO tamanho": esperado em lugar de dentro).
 - **Gerador:** `catacumbas.js`, função `priestCatacombs()`, gerado por `visualizador_ferramentas/gera_catacumbas.py` (o
@@ -14,10 +14,10 @@
 
 ## Entrada e saída
 
-- **Entra:** pelo **rombo do muro desabado do Salão das Colunas**, na Tumba do Sacerdote (`tb`), tiles (164, 88-92) de lá
+- **Entra:** pelo **rombo no muro de cima do Salão das Colunas**, na Tumba do Sacerdote (`tb`), tiles (131-136, 72) de lá
   (campo `doors`). Chega aqui em **(60, 115)**, na Entrada.
-- **Sai:** pela **borda sul, colunas 56-63**: `{k:'edge', m:'tb', x:2584, y:1448}` — volta para a Tumba, no tile (161, 90),
-  dentro do Salão das Colunas, na frente do rombo.
+- **Sai:** pela **borda sul, colunas 56-63**: `{k:'edge', m:'tb', x:2136, y:1208}` — volta para a Tumba, no tile (133, 75),
+  dentro do Salão das Colunas, logo abaixo do rombo.
 
 ## Áreas (zonas)
 

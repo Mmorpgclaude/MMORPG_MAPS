@@ -2,7 +2,7 @@
    As catacumbas atrás do muro desabado da Tumba do Sacerdote: corredores estreitos de pedra com as paredes cheias de
    lóculos (gavetas funerárias) e velas, ligando SEIS criptas para caçar (três de cada lado) e, no fundo, a Cripta do
    Sacerdote Eterno. Mais escuro e apertado que a tumba.
-   Entrada e saída: a porta do rombo do muro desabado do Salão das Colunas, na Tumba do Sacerdote (tb), no Acampamento leva para cá (chega em (60, 115)); a saída é a borda sul (colunas 56-63),
+   Entrada e saída: a porta do rombo do muro de cima do Salão das Colunas, na Tumba do Sacerdote (tb), no Acampamento leva para cá (chega em (60, 115)); a saída é a borda sul (colunas 56-63),
    que volta para a frente da porta. Lugar de dentro: tamanho livre (120 × 120).
    Chão: pintor por pixel de caverna (o mesmo nas duas cavernas do Acampamento), espelhado em cb_floor.gdshader.
    gen_data: R = andável, G = distância até o caminho principal × 10, B = tipo do chão × 40
@@ -221,4 +221,4 @@ function priestCatacombs(){
  return {gen:{data:genD,ov:oc.toDataURL('image/png')},W,H,floor:fc.toDataURL('image/png'),S,ents:ents.map(e=>({x:e.x,y:e.y,z:e.z,sw:e.sw,sh:e.sh,lb:e.lb,url:e.img.toDataURL('image/png')})),fx,dark,
   zones:{names:zn,z:Z},doors:DOORS,fxImg:typeof FXIMG!='undefined'?FXIMG:undefined,
   /* saída: a borda sul (colunas 56-63) volta para o mapa de cima, na frente da porta (px) */
-  portals:{trig:[{k:'edge',m:'tb',x:161*16+8,y:90*16+8}],cells:[56,57,58,59,60,61,62,63].flatMap(x=>[x,H-1,0])}}}
+  portals:{trig:[{k:'edge',m:'tb',x:133*16+8,y:75*16+8}],cells:[56,57,58,59,60,61,62,63].flatMap(x=>[x,H-1,0])}}}

@@ -25,7 +25,7 @@ BASE = BASE.replace(RUG_OLD, RUG_NEW)
 
 CB = dict(
  ID='cb', MS='tb', W=120, H=120, CH=115, FN='priestCatacombs', NOME='Catacumbas do Sacerdote',
- PORTA='do rombo do muro desabado do Salão das Colunas, na Tumba do Sacerdote (tb),',
+ PORTA='do rombo do muro de cima do Salão das Colunas, na Tumba do Sacerdote (tb),',
  DESC='''   As catacumbas atrás do muro desabado da Tumba do Sacerdote: corredores estreitos de pedra com as paredes cheias de
    lóculos (gavetas funerárias) e velas, ligando SEIS criptas para caçar (três de cada lado) e, no fundo, a Cripta do
    Sacerdote Eterno. Mais escuro e apertado que a tumba.''',
@@ -42,7 +42,7 @@ CB = dict(
   if(vn(x*16,y*16,40,546)+(dw<2?.2:0)>.9)TY[i]=1}""",
  SD=540, R0='[130,92,62]', R1='[148,106,72]', R2='[110,78,54]', R3='[160,120,84]',
  SLR='id<.33?168:id<.66?156:178', SLG='id<.33?120:id<.66?110:130', SLB='id<.33?74:id<.66?66:82',
- FR=84, FG=62, FB=44, VX='161*16+8', VY='90*16+8',
+ FR=84, FG=62, FB=44, VX='133*16+8', VY='75*16+8',
  OBJ=BASE + """ fx.glint=[];fx.mist=[];fx.crystal=[];
  const ROOMS=[[5,78,39,99],[5,50,39,71],[5,22,39,43],[81,78,115,99],[81,50,115,71],[81,22,115,43]];
  const SALAS=[[54,103,66,119],[42,3,78,19],...ROOMS];

@@ -20,6 +20,9 @@ RUG_OLD = """const u=((px-x0*T)%16)-8,v=((py-y0*T)%16)-8,d=Math.abs(u)+Math.abs(
 RUG_NEW = """const yy=((py-y0*T)+Math.round(Math.sin((px-x0*T)*.26)*3)+120)%12;
     c=yy<2?[206,164,66]:yy<6?[96,110,140]:yy<7?[206,164,66]:[64,72,100];"""
 assert RUG_OLD in BASE
+# lugares onde nada é posto (a passagem para as Catacumbas, no muro de cima do Salão das Colunas)
+BASE = BASE.replace("const free=(x,y)=>F[y*W+x]&&!S[y*W+x];", "const NOPUT=new Set();for(let y=72;y<=79;y++)for(let x=127;x<=140;x++)NOPUT.add(x+','+y);aRes(127,72,140,79);const free=(x,y)=>F[y*W+x]&&!S[y*W+x]&&!NOPUT.has(x+','+y);")
+assert 'NOPUT' in BASE
 BASE = BASE.replace(RUG_OLD, RUG_NEW)
 
 TB = dict(
@@ -53,8 +56,8 @@ TB = dict(
  const ROOMS=[[6,8,46,32],[6,40,46,64],[6,72,46,96],[6,104,46,128],[124,8,164,32],[124,40,164,64],[124,72,164,96],[124,104,164,128]];
  const SALAS=[[62,92,108,123],[58,8,112,56],...ROOMS];
  /* em todas as salas: colunas encostadas nas paredes (nunca na boca dos corredores) e tochas */
- const RUIN=new Set(['6,40','124,72']);   /* paredes laterais com o muro caído: sem colunas no trecho do rombo */
- SALAS.forEach(([x0,y0,x1,y1],k)=>{for(let x=x0+5;x<=x1-5;x+=7){if(wallN(x,y0+1))col(x,y0+1);if(wallS(x,y1))col(x,y1,hq(x,k)<.25?'tp_column_broken':'tp_column')}
+ const RUIN=new Set(['6,40']);   /* paredes laterais com o muro caído: sem colunas no trecho do rombo */
+ SALAS.forEach(([x0,y0,x1,y1],k)=>{for(let x=x0+5;x<=x1-5;x+=7){if(x0==124&&y0==72&&x>=128&&x<=139)continue;if(wallN(x,y0+1))col(x,y0+1);if(wallS(x,y1))col(x,y1,hq(x,k)<.25?'tp_column_broken':'tp_column')}
   const ru=RUIN.has(x0+','+y0),cy=(y0+y1)>>1;for(let y=y0+6;y<=y1-4;y+=7){if(ru&&y>=cy&&y<=cy+12)continue;if(wallW(x0,y))col(x0,y);if(wallE(x1,y))col(x1,y)}
   const cx=(x0+x1)>>1;wtorch(cx-8,y0+1,0);wtorch(cx+8,y0+1,1)});
  /* ===== Sala das Oferendas ===== */
@@ -132,14 +135,22 @@ TB = dict(
  {const [x0,y0,x1,y1]=ROOMS[1];for(const x of[x0+10,x1-10])if(free(x,y0+6))aPut('tb_canopic2',x,y0+6,{bw:0,res:0})}
  /* ===== muro desabado para dentro em duas áreas de caça (Câmara dos Vasos, a oeste, e Salão das Colunas, a leste): um rombo
     no muro de fora (no ov), blocos caídos e entulho no chão (os blocos bloqueiam) ===== */
- for(const k of[1,6]){const [x0,y0,x1,y1]=ROOMS[k],L=k<4,cy=(y0+y1)>>1,wx=L?x0*T:(x1+1)*T,dir=L?1:-1,ya=(cy+1)*T+8,yb=(cy+11)*T;
+ for(const k of[1]){const [x0,y0,x1,y1]=ROOMS[k],L=k<4,cy=(y0+y1)>>1,wx=L?x0*T:(x1+1)*T,dir=L?1:-1,ya=(cy+1)*T+8,yb=(cy+11)*T;
   for(let py=ya;py<yb;py++){const d=Math.min(py-ya,yb-1-py),w=8+Math.min(10,d>>1)+(hq(py>>1,k)*4|0);for(let i=0;i<w;i++){const px=wx-dir*(14-i);P(i<2?[30,20,12]:[16,11,8],px,py)}}
   for(let q=0;q<90;q++){const t=hq(q,k*3),px=wx+dir*(1+t*t*80),py=ya-4+hq(k,q*5)*(yb-ya+8),w=3+(hq(q,k)*7|0),h=2+(hq(k,q)*5|0);
    P([70,48,30],px-1,py-1);for(let j=0;j<h;j++)for(let i=0;i<w;i++)P([200,152,96].map(t=>t*(.8+.25*hq(px+i,py+j))),px+i,py+j)}
   for(const [n,dx,dy] of(k==6?[['tp_block2',1,2],['tp_block3',2,1],['tp_block1',1,11],['tp_block2',3,11]]:[['tp_block2',1,3],['tp_block3',2,5],['tp_block1',1,7],['tp_block2',3,8],['tp_block3',1,10],['tp_block1',4,4],['tp_block1',5,9]])){const x=L?x0+dx:x1-dx,y=cy+dy;if(free(x,y))aPut(n,x,y,{bw:0,res:0,flip:!L})}
   fx.sand.push([wx+dir*8,ya,hq(k,9)*6.28]);
-  /* o rombo do Salão das Colunas é a passagem para as Catacumbas do Sacerdote (cb): os tiles do pé do muro, no meio do rombo */
-  if(k==6){const cells=[];for(let y=cy+4;y<=cy+8;y++){S[y*W+x1]=0;cells.push(x1,y)}DOORS.push({m:'cb',cells,x:60*16+8,y:115*16});dark.push([wx-8,(cy+6)*T,60,.6])}}
+}
+ /* ===== Salão das Colunas: o muro de cima desabou (x 130-137) e abriu a passagem para as Catacumbas do Sacerdote (cb): um rombo
+    escuro na parede com o friso (no ov), entulho e blocos caídos dos lados; a porta são os tiles do pé da parede no rombo ===== */
+ {const [x0,y0,x1,y1]=ROOMS[6],xa=130*T,xb=138*T,top=y0*T-30;
+  for(let px=xa;px<xb;px++){const d=Math.min(px-xa,xb-1-px),hh=14+Math.min(16,d>>1)+(hq(px>>1,7)*4|0);for(let py=y0*T-hh;py<y0*T;py++)P(py>y0*T-3?[30,20,12]:[16,11,8],px,py)}
+  for(let q=0;q<80;q++){const t=hq(q,61),px=xa-30+hq(q,62)*(xb-xa+60),py=y0*T+t*t*90,w=3+(hq(q,63)*7|0),h=2+(hq(q,64)*5|0);if(px>xa+20&&px<xb-20&&py<y0*T+40)continue;
+   P([70,48,30],px-1,py-1);for(let j=0;j<h;j++)for(let i=0;i<w;i++)P([200,152,96].map(t2=>t2*(.8+.25*hq(px+i,py+j))),px+i,py+j)}
+  for(const [n,x,y] of[['tp_block2',129,y0+1],['tp_block3',128,y0+2],['tp_block1',138,y0+1],['tp_block2',139,y0+2]])if(F[y*W+x])aPut(n,x,y,{bw:0,res:0,flip:x>133});
+  fx.sand.push([134*T,y0*T-20,1.1]);dark.push([134*T,y0*T,60,.6]);
+  const cells=[];for(let x=131;x<=136;x++){S[y0*W+x]=0;cells.push(x,y0)}DOORS.push({m:'cb',cells,x:60*16+8,y:115*16})}
  /* ===== teias nos cantos de todas as salas e poeira grossa acumulada nos cantos (no ov) ===== */
  for(const [x0,y0,x1,y1] of SALAS){for(const [cxp,cyp,sx,sy] of[[x0*T,y0*T,1,1],[(x1+1)*T,y0*T,-1,1],[x0*T,(y1+1)*T,1,-1],[(x1+1)*T,(y1+1)*T,-1,-1]]){
    const R=26+hq(cxp,cyp)*12;

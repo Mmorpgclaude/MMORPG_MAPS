@@ -4,7 +4,7 @@ OK    S e zonas com W×H valores
 AVISO tamanho 120×120 (só lugar de dentro pode ter outro tamanho)
 OK    chão com 1920×1920 px (16 px por tile)
 OK    gen_data com 1 texel por tile
-OK    passagem {"k": "edge", "m": "tb", "x": 2584, "y": 1448}: 8 células na borda, livres
+OK    passagem {"k": "edge", "m": "tb", "x": 2136, "y": 1208}: 8 células na borda, livres
 OK    6081 de 6081 tiles livres alcançáveis a partir da passagem
 OK    arte recortada com no máximo 128 cores (maior peça: 128)
 objetos: 125 · zonas: Catacumbas do Sacerdote, Entrada das Catacumbas, Corredor dos Lóculos, Cripta das Velas, Cripta dos Vasos, Cripta Desabada, Cripta das Oferendas, Cripta dos Selos, Cripta Alagada, Cripta do Sacerdote Eterno
