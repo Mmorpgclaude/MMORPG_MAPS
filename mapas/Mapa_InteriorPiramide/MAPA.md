@@ -55,6 +55,15 @@ Também: **areia escorrendo** de frestas do teto em quatro câmaras (`fx.sand`),
 (`fx.dust`), o **raio de luz** caindo em quatro pontos do tapete da nave (`fx.beam`, com luz) e **hieróglifos** na face de
 todos os muros, embaixo do friso (no `ov`).
 
+### Mais vida nas salas grandes
+
+- Em cada câmara: **colunas encostadas** nas paredes de cima, de baixo e dos lados (nunca na boca dos corredores), **mais
+  jarros e baús** nas paredes laterais, um **raio de luz** do teto caindo sobre o tapete, e no chão (no `ov`) **rachaduras
+  nas lajes**, **manchas de areia** e **cacos de cerâmica**, mais perto das paredes.
+- Nos corredores: **tochas** nas paredes dos corredores nave ↔ câmaras, **estandartes** na boca de cada um (do lado da nave)
+  e areia escorrendo do teto nos corredores entre as câmaras.
+- **Pátio do trono**: um tapete atravessado dos dois lados da escadinha e mais quatro braseiros em volta dela.
+
 ## Chefão (para quem integrar)
 
 - **Onde nasce:** na frente do trono, no alto da escadinha, tile **(82, 26)**.

@@ -224,6 +224,30 @@ function pyramidInterior(){
  /* poeira dourada no ar da nave e o raio de luz do trono descendo pelo tapete */
  for(let k=0;k<60;k++)fx.dust.push([(70+hq(k,431)*24)*T,(40+hq(k,432)*95)*T,hq(k,433)*6.28]);
  for(const y of[50,75,100,125]){fx.beam.push([82*T+8,y*T]);dark.push([82*T+8,y*T,80,.45])}
+ /* ===== mais vida nas salas grandes (o meio de cada câmara continua livre) ===== */
+ const wallN=(x,y)=>!F[(y-2)*W+x]&&!F[(y-2)*W+x-1]&&!F[(y-2)*W+x+1],wallS=(x,y)=>!F[(y+1)*W+x]&&!F[(y+1)*W+x-1]&&!F[(y+1)*W+x+1];
+ const wallW=(x,y)=>!F[y*W+x-1]&&!F[(y-1)*W+x-1]&&!F[(y+1)*W+x-1],wallE=(x,y)=>!F[y*W+x+1]&&!F[(y-1)*W+x+1]&&!F[(y+1)*W+x+1];
+ ROOMS.forEach(([x0,y0,x1,y1],k)=>{const cx=(x0+x1)>>1,cy=(y0+y1)>>1;
+  /* colunas encostadas nas paredes de cima e de baixo, e nas laterais (nunca na boca dos corredores) */
+  for(let x=x0+7;x<=x1-7;x+=6){if(wallN(x,y0+1))col(x,y0+1);if(wallS(x,y1))col(x,y1,hq(x,k)<.25?'tp_column_broken':'tp_column')}
+  for(let y=y0+7;y<=y1-5;y+=6){if(wallW(x0,y))col(x0,y);if(wallE(x1,y))col(x1,y)}
+  /* mais jarros e baús junto das paredes laterais */
+  const st=['jar','jar_broken','ci_chest','goods','jar'];
+  for(let q=0;q<6;q++){const side=q%2,x=side?x1-2:x0+2,y=y0+8+q*3;if(free(x,y)&&(side?wallE(x1,y):wallW(x0,y)))aPut(st[(k+q)%st.length],x,y,{bw:0,res:0,flip:side==1})}
+  /* raio de luz do teto caindo sobre o tapete da câmara */
+  fx.beam.push([cx*T+8,(cy-1)*T]);dark.push([cx*T+8,cy*T,90,.5]);
+  /* rachaduras nas lajes, manchas de areia e cacos de cerâmica no chão (no ov), mais perto das paredes */
+  for(let q=0;q<10;q++){let x=(x0+2+hq(k*13+q,501)*(x1-x0-4))*T,y=(y0+2+hq(q,k*7+502)*(y1-y0-4))*T;const ex=Math.abs(x/T-cx)/(x1-x0)*2,ey=Math.abs(y/T-cy)/(y1-y0)*2;if(Math.max(ex,ey)<.45)continue;
+   og.strokeStyle='rgba(70,46,26,.6)';og.lineWidth=1;og.beginPath();og.moveTo(x,y);for(let s2=0;s2<5;s2++){x+=(hq(q,s2+k)-.5)*14;y+=(hq(s2,q+k)-.3)*10;og.lineTo(x,y)}og.stroke()}
+  for(let q=0;q<18;q++){const x=(x0+1.5+hq(k+q,503)*(x1-x0-3))*T,y=(y0+1.5+hq(q,k+504)*(y1-y0-3))*T,ex=Math.abs(x/T-cx)/(x1-x0)*2,ey=Math.abs(y/T-cy)/(y1-y0)*2;if(Math.max(ex,ey)<.55)continue;
+   if(q%3==0){og.fillStyle='rgb(60,34,20)';og.fillRect(x-1,y-1,5,4);og.fillStyle=hq(q,k)<.5?'rgb(168,86,48)':'rgb(140,70,40)';og.fillRect(x,y,3,2);og.fillStyle='rgb(200,120,70)';og.fillRect(x,y,1,1)}
+   else{for(let j=-4;j<=4;j++)for(let i=-9;i<=9;i++){if((i*i)/81+(j*j)/16>1||hq(x+i,y+j)<.3)continue;og.fillStyle='rgba(226,190,130,.5)';og.fillRect(x+i,y+j,1,1)}}}});
+ /* corredores: tochas nas paredes e estandartes na boca de cada corredor, do lado da nave */
+ for(const c of[23,57,91,125]){wtorch(51,c-4,0);wtorch(113,c-4,1);
+  for(const [x,f] of[[63,false],[101,true]])aNear('banner',x,c-6,{m:0,bw:0,road:0,fit:0,flip:f})}
+ for(const [a,b] of[[36,44],[70,78],[104,112]])for(const x of[24,140])fx.sand.push([x*T+8,a*T,hq(a,x)*6.28]);
+ /* pátio na frente do trono: um tapete atravessado de lado a lado e mais braseiros em volta da escadinha */
+ rug(58,33,72,35);rug(92,33,106,35);braz(70,24);braz(94,24);braz(70,33);braz(94,33);
  /* hieróglifos na face de todos os muros (na faixa de blocos, embaixo do friso) */
  for(let y=1;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(!F[k]||F[k-W]||hq(x,y*5)>.75)continue;
   for(let q=0;q<3;q++){const px=x*T+2+q*5,py=y*T-9+(hq(q,x)*2|0),t=hq(x*3+q,y);og.fillStyle='rgba(80,50,26,.7)';
