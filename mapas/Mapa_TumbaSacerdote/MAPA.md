@@ -9,7 +9,7 @@
   molde das cavernas. **Mesmo padrão do Interior da Grande Pirâmide**: salas retas de lajes, muro de blocos em volta, friso
   turquesa e ouro, hieróglifos e tapetes de mosaico (esse código é lido do `gera_piramide.py`).
 - **Chão:** `tb_floor.gdshader`. Conferido no Godot 4.7.2 (ver o comando de conferência).
-- **Efeitos:** `fx_tb.gd`: poeira, areia do teto, chamas rituais verdes, raio de luz, névoa verde, reflexos na água e velas.
+- **Efeitos:** `fx_tb.gd`: poeira, areia do teto, fogo dos braseiros, raio de luz, névoa, reflexos na água e velas.
 - **Sem animais.**
 
 ## Entrada e saída
@@ -44,17 +44,13 @@ Em cada área de caça: tapete de mosaico no meio, dois braseiros, um raio de lu
 salas, **colunas encostadas** nas paredes (nunca na boca dos corredores) e tochas; tochas nos corredores, areia escorrendo
 do teto e poeira dourada.
 
-## Visual próprio (diferente da pirâmide, pedido do Ricardo)
+## O que a diferencia da pirâmide (mesmas cores, pedido do Ricardo)
 
-- **Granito escuro avermelhado** no chão (lajes) e nas paredes; **poeira avermelhada** no lugar da areia amarela (no pintor e
-  no shader); mais escura (`escuro` 0,72 no visualizador).
-- **Friso verde e prata** nas paredes e **tapetes de ondas verde e prata** (no lugar dos losangos azuis da pirâmide).
-- **Chamas rituais verdes**: as tochas e os braseiros têm o fogo retingido de verde, e o `fx_tb.gd` desenha o fogo e o brilho
-  em verde.
-- **Água ritual**: um **canal** atravessando a Câmara Funerária (y 44-46) com uma **ponte de granito** no meio (x 82-88), e
+- **Tapetes de ondas** (ouro e azul) no lugar dos losangos.
+- **Água ritual**: um **canal** atravessando a Câmara Funerária (y 44-46) com uma **ponte de arenito** no meio (x 82-88), e
   **piscinas sagradas** nos cantos de quatro áreas de caça; a água bloqueia; reflexos tremendo (`fx.glint`).
-- **Névoa verde** saindo do chão em volta do altar e nos corredores (`fx.mist`).
-- **Nichos** escavados na face dos muros, com um jarro e uma **vela verde** acesa (`fx.crystal`) dentro.
+- **Névoa clara** saindo do chão em volta do altar e nos corredores (`fx.mist`).
+- **Nichos** escavados na face dos muros, com um jarro e uma **vela acesa** dentro (`fx.crystal`).
 
 ## Chefão (para quem integrar)
 

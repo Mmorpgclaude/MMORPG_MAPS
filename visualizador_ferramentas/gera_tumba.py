@@ -13,19 +13,14 @@ i = gp.index(' OBJ=""" const og'); j = gp.index(' rug(78,42,86,134)', i)
 BASE = gp[i + len(' OBJ="""'):j]          # tochas, braseiros, colunas, paredes com friso, o muro e os tapetes
 k = gp.index(' /* hieróglifos na face de todos os muros'); l = gp.index('""")', k)
 GLIFOS = gp[k:l]
-# a Tumba do Sacerdote tem cara própria (pedido do Ricardo: diferente da pirâmide): pedra escura avermelhada (granito), friso
-# verde e prata, tapetes de ondas verdes e prata. Troca as cores e o desenho do tapete no código lido da pirâmide.
+# a Tumba do Sacerdote usa as cores da pirâmide (pedido do Ricardo), mas com coisas diferentes: o tapete tem desenho de ondas
+# (no lugar dos losangos), água ritual, névoa e nichos com velas.
 RUG_OLD = """const u=((px-x0*T)%16)-8,v=((py-y0*T)%16)-8,d=Math.abs(u)+Math.abs(v);
     c=d<3?[206,164,66]:d<6?[96,110,140]:d<7?[206,164,66]:[64,72,100];"""
 RUG_NEW = """const yy=((py-y0*T)+Math.round(Math.sin((px-x0*T)*.26)*3)+120)%12;
-    c=yy<2?[176,180,186]:yy<6?[60,120,80]:yy<7?[176,180,186]:[34,58,42];"""
+    c=yy<2?[206,164,66]:yy<6?[96,110,140]:yy<7?[206,164,66]:[64,72,100];"""
 assert RUG_OLD in BASE
 BASE = BASE.replace(RUG_OLD, RUG_NEW)
-for a_, b_ in [('[206,164,66]', '[176,180,186]'), ('[42,140,130]', '[46,128,70]'), ('[200,152,96]', '[132,80,66]'), ('[112,76,44]', '[64,36,30]'),
-               ('[218,172,112]', '[150,94,80]'), ('[128,90,54]', '[78,44,36]'), ('[176,128,80]', '[112,66,54]'), ('[92,62,36]', '[52,28,24]'),
-               ('[58,36,20]', '[34,18,14]'), ('[60,40,24]', '[30,20,16]'), ('[110,76,40]', '[60,40,34]'), ('[70,52,40]', '[40,28,24]'),
-               ('[96,64,38]', '[58,32,28]'), ('[226,186,124]', '[150,104,90]'), ('[190,146,92]', '[118,74,62]'), ('[120,84,52]', '[64,38,32]')]:
-    BASE = BASE.replace(a_, b_)
 
 TB = dict(
  ID='tb', MS='tp', W=170, H=140, CH=134, FN='priestTomb', NOME='Tumba do Sacerdote',
@@ -47,11 +42,11 @@ TB = dict(
  for(let x=0;x<W;x++)if(x<81||x>88)TY[(H-1)*W+x]=3;
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(TY[i]!=2||Z[i]<4)continue;let dw=9;for(let d=1;d<9;d++){if(TY[i-d]==3||TY[i+d]==3||TY[i-d*W]==3||TY[i+d*W]==3){dw=d;break}}
   if(vn(x*16,y*16,40,446)+(dw<2?.2:0)>.9)TY[i]=1}""",
- SD=440, R0='[98,58,50]', R1='[114,70,60]', R2='[82,48,42]', R3='[128,82,70]',
- SLR='id<.33?138:id<.66?126:148', SLG='id<.33?88:id<.66?80:96', SLB='id<.33?74:id<.66?66:80',
- FR=70, FG=48, FB=42, VX='44*16+8', VY='58*16+8',
+ SD=440, R0='[150,104,70]', R1='[170,124,84]', R2='[128,88,60]', R3='[184,140,96]',
+ SLR='id<.33?196:id<.66?184:206', SLG='id<.33?142:id<.66?130:152', SLB='id<.33?84:id<.66?74:92',
+ FR=92, FG=70, FB=50, VX='44*16+8', VY='58*16+8',
  OBJ=BASE + """ /* ===== a Escadaria: os degraus (no ov) e braseiros ===== */
- {for(let py=126*T;py<137*T;py++)for(let px=80*T;px<91*T;px++){const f=(py-126*T)%12;P((f<2?[150,104,90]:f<9?[118,74,62]:[64,38,32]).map(t=>t*(.94+.08*hq(px,py))),px,py)}
+ {for(let py=126*T;py<137*T;py++)for(let px=80*T;px<91*T;px++){const f=(py-126*T)%12;P((f<2?[226,186,124]:f<9?[190,146,92]:[120,84,52]).map(t=>t*(.94+.08*hq(px,py))),px,py)}
   braz(76,122);braz(94,122)}
  const wallN=(x,y)=>!F[(y-2)*W+x]&&!F[(y-2)*W+x-1]&&!F[(y-2)*W+x+1],wallS=(x,y)=>!F[(y+1)*W+x]&&!F[(y+1)*W+x-1]&&!F[(y+1)*W+x+1];
  const wallW=(x,y)=>!F[y*W+x-1]&&!F[(y-1)*W+x-1]&&!F[(y+1)*W+x-1],wallE=(x,y)=>!F[y*W+x+1]&&!F[(y-1)*W+x+1]&&!F[(y+1)*W+x+1];
@@ -102,21 +97,21 @@ TB = dict(
  fx.glint=[];fx.mist=[];fx.crystal=[];
  const water=(x0,y0,x1,y1,bridge)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(bridge&&x>=bridge[0]&&x<=bridge[1])continue;if(F[y*W+x])S[y*W+x]=1}
   for(let py=y0*T-2;py<(y1+1)*T+2;py++)for(let px=x0*T-2;px<(x1+1)*T+2;px++){const tx=Math.floor(px/T);if(bridge&&tx>=bridge[0]&&tx<=bridge[1])continue;
-   const e=Math.min(px-(x0*T-2),(x1+1)*T+1-px,py-(y0*T-2),(y1+1)*T+1-py);let c;if(e<2)c=[40,22,18];else if(e<4)c=[150,104,90];else{const w=Math.sin(px*.2+py*.6+vn(px,py,30,471)*6);c=[18+10*(e<8),48+14*(e<8),40+14*(e<8)];if(w>.93)c=[90,150,120]}
+   const e=Math.min(px-(x0*T-2),(x1+1)*T+1-px,py-(y0*T-2),(y1+1)*T+1-py);let c;if(e<2)c=[70,48,30];else if(e<4)c=[206,164,66];else{const w=Math.sin(px*.2+py*.6+vn(px,py,30,471)*6);c=[18+10*(e<8),48+14*(e<8),40+14*(e<8)];if(w>.93)c=[90,150,120]}
    P(c,px,py)}
   for(let k=0;k<Math.max(3,((x1-x0)*(y1-y0))/6|0);k++)fx.glint.push([(x0+.5+hq(k,x0+472)*(x1-x0))*T,(y0+.3+hq(y0,k+473)*(y1-y0+.4))*T,hq(k,474)*6.28])};
  water(60,44,110,46,[82,88]);
  /* a ponte de granito sobre o canal, com mureta */
- for(let py=44*T-4;py<47*T+4;py++)for(let px=82*T-3;px<89*T+3;px++){const m=px<82*T||px>=89*T;P(m?[64,38,32]:[132,84,70].map(t=>t*(.92+.12*hq(px,py))*(((py+2)%10)==0?.75:1)),px,py)}
+ for(let py=44*T-4;py<47*T+4;py++)for(let px=82*T-3;px<89*T+3;px++){const m=px<82*T||px>=89*T;P(m?[120,84,52]:[200,156,100].map(t=>t*(.92+.12*hq(px,py))*(((py+2)%10)==0?.75:1)),px,py)}
  for(const k of[0,3,4,7]){const [x0,y0,x1,y1]=ROOMS[k],L=k<4;water(L?x0+2:x1-6,k%4==0?y0+3:y1-4,L?x0+6:x1-2,k%4==0?y0+5:y1-2,null)}
  /* névoa verde saindo do chão em volta do altar e nos corredores */
  for(let k=0;k<10;k++)fx.mist.push([(70+hq(k,481)*30)*T,(12+hq(k,482)*14)*T,hq(k,483)*6.28]);
  for(const [x,y] of[[52,20],[118,20],[52,52],[118,52],[64,84],[106,84],[54,116],[116,116],[85,74],[26,36],[144,36],[26,68],[144,68],[26,100],[144,100]])fx.mist.push([x*T+8,y*T+8,hq(x,y)*6.28]);
  /* nichos nas paredes: buracos em arco na face dos muros, com um jarro e uma vela verde dentro */
  for(let y=1;y<H;y++)for(let x=2;x<W-2;x++){const k=y*W+x;if(!F[k]||F[k-W]||F[k-W-1]||F[k-W+1]||hq(x*7,y*3)>.22||S[k])continue;
-  const nx=x*T+4,ny=y*T-14;for(let py=ny;py<ny+11;py++)for(let px=nx;px<nx+8;px++){const top=py-ny<3&&Math.abs(px-nx-3.5)>3-(py-ny);if(top)continue;P(py==ny+10?[90,56,46]:[22,12,10],px,py)}
+  const nx=x*T+4,ny=y*T-14;for(let py=ny;py<ny+11;py++)for(let px=nx;px<nx+8;px++){const top=py-ny<3&&Math.abs(px-nx-3.5)>3-(py-ny);if(top)continue;P(py==ny+10?[206,164,66]:[40,26,16],px,py)}
   if(hq(x,y)<.5){P([120,60,40],nx+2,ny+6);P([120,60,40],nx+3,ny+6);P([150,80,50],nx+2,ny+7);P([150,80,50],nx+3,ny+7);P([150,80,50],nx+4,ny+7);P([120,60,40],nx+3,ny+8)}
-  P([200,200,190],nx+5,ny+8);P([200,200,190],nx+5,ny+9);P([110,255,150],nx+5,ny+7);fx.crystal.push([nx+5,ny+7,hq(x,y)*6.28])}
+  P([200,200,190],nx+5,ny+8);P([200,200,190],nx+5,ny+9);P([255,210,110],nx+5,ny+7);fx.crystal.push([nx+5,ny+7,hq(x,y)*6.28])}
 """ + GLIFOS)
 
 d = dict(TB); d['HELPER'] = HELPER
@@ -129,20 +124,10 @@ for a_, b_ in [('for(let x=55;x<=64;x++){if(y==H-1&&(x<56||x>63))continue;', 'fo
                ('a borda sul (colunas 56-63)', 'a borda sul (colunas 81-88)')]:
     assert a_ in js, a_
     js = js.replace(a_, b_)
-# poeira de granito avermelhada no lugar da areia amarela (no pintor e no shader, iguais)
-for a_, b_ in [('r+=(176-r)*t;g+=(140-g)*t;b+=(92-b)*t', 'r+=(112-r)*t;g+=(72-g)*t;b+=(62-b)*t'),
-               ('r=(170+26*n)*k;g=(134+22*n)*k;b=(88+16*n)*k', 'r=(120+18*n)*k;g=(80+14*n)*k;b=(68+12*n)*k'),
-               ('r+=(170-r)*t;g+=(134-g)*t;b+=(88-b)*t', 'r+=(112-r)*t;g+=(72-g)*t;b+=(62-b)*t')]:
-    assert a_ in js, a_
-    js = js.replace(a_, b_)
 open(os.path.join(RAIZ, 'mapas', pasta, 'tumba_sacerdote.js'), 'w', encoding='utf-8').write(js)
 e = dict(TB)
 for k in ('R0', 'R1', 'R2', 'R3'): e[k] = gl(TB[k])
 for k in ('SLR', 'SLG', 'SLB'): e[k] = glx(TB[k])
 sh = SHADER % e
-for a_, b_ in [('vec3(176.0, 140.0, 92.0)', 'vec3(112.0, 72.0, 62.0)'), ('vec3((170.0 + 26.0 * n) * k, (134.0 + 22.0 * n) * k, (88.0 + 16.0 * n) * k)', 'vec3((120.0 + 18.0 * n) * k, (80.0 + 14.0 * n) * k, (68.0 + 12.0 * n) * k)'),
-               ('vec3(170.0, 134.0, 88.0)', 'vec3(112.0, 72.0, 62.0)')]:
-    assert a_ in sh, a_
-    sh = sh.replace(a_, b_)
 open(os.path.join(RAIZ, 'mapas', pasta, 'tb_floor.gdshader'), 'w', encoding='utf-8').write(sh)
 print('gerado', pasta)

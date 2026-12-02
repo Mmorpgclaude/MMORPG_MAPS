@@ -62,20 +62,20 @@ function priestTomb(){
   if(tp==3){/* rocha: a face da parede (camadas de arenito) até 14 px acima do chão, e o teto escuro acima dela */
    let dn=0;for(let k=1;k<=14;k++){if(PT(X,Y+k)!=3){dn=k;break}}
    if(dn>0){const lay=Math.floor((Y+vn(X,Y,30,76)*8)/5)%4;let cr,cg,cb;
-    if(lay==0){cr=[98,58,50]}else if(lay==1){cr=[114,70,60]}else if(lay==2){cr=[82,48,42]}else{cr=[128,82,70]}
+    if(lay==0){cr=[150,104,70]}else if(lay==1){cr=[170,124,84]}else if(lay==2){cr=[128,88,60]}else{cr=[184,140,96]}
     let k=.62+.38*dn/14;if(dn<3)k*=.62;if(hq(x>>1,y)<.05)k*=.8;r=cr[0]*k*grain;g=cr[1]*k*grain;b=cr[2]*k*grain}
    else{const n=vn(X,Y,40,77)*.7+vn(X,Y,9,78)*.3;r=(30+22*n)*grain;g=(22+16*n)*grain;b=(20+12*n)*grain}}
   else if(tp==1){/* areia acumulada com ondulações */
-   const n=vn(X,Y,30,79),rip=Math.sin((X*.35+Y*.9+vn(X,Y,40,74)*14)*.55),k=(.92+.08*rip)*grain;r=(120+18*n)*k;g=(80+14*n)*k;b=(68+12*n)*k}
+   const n=vn(X,Y,30,79),rip=Math.sin((X*.35+Y*.9+vn(X,Y,40,74)*14)*.55),k=(.92+.08*rip)*grain;r=(170+26*n)*k;g=(134+22*n)*k;b=(88+16*n)*k}
   else if(tp==2){/* lajes do templo com rejunte e areia por cima */
    const row=Math.floor(Y/16),off=(row&1)*12,u=(x+off)%24,v=y%16,id=hq(Math.floor((x+off)/24),row);
-   r=id<.33?138:id<.66?126:148;g=id<.33?88:id<.66?80:96;b=id<.33?74:id<.66?66:80;let k=grain*(.94+.1*hq((id*99)|0,3));
+   r=id<.33?196:id<.66?184:206;g=id<.33?142:id<.66?130:152;b=id<.33?84:id<.66?74:92;let k=grain*(.94+.1*hq((id*99)|0,3));
    if(u==0||v==0){r=92;g=74;b=56;k=grain}else if(u==1||v==1)k*=1.1;else if(u==23||v==15)k*=.86;
-   r*=k;g*=k;b*=k;const s=vn(X,Y,26,75);if(s>.62){const t=clamp((s-.62)*6,0,1);r+=(112-r)*t;g+=(72-g)*t;b+=(62-b)*t}}
+   r*=k;g*=k;b*=k;const s=vn(X,Y,26,75);if(s>.62){const t=clamp((s-.62)*6,0,1);r+=(176-r)*t;g+=(140-g)*t;b+=(92-b)*t}}
   else{/* chão de arenito escuro com cascalho */
-   const n=vn(X,Y,10,70)*.6+vn(X,Y,34,71)*.4;r=(70+40*n)*grain;g=(48+30*n)*grain;b=(42+22*n)*grain;
+   const n=vn(X,Y,10,70)*.6+vn(X,Y,34,71)*.4;r=(92+40*n)*grain;g=(70+30*n)*grain;b=(50+22*n)*grain;
    const v=vorC(X,Y,7,72);if(hq(v[0],3)<.25&&v[2]<2.2){const L=clamp(.6-((X-v[3])+(Y-v[4]))*.3,0,1);r=(110+60*L)*grain;g=(88+48*L)*grain;b=(66+36*L)*grain}
-   const s=vn(X,Y,22,73);if(s>.6){const t=clamp((s-.6)*5,0,1);r+=(112-r)*t;g+=(72-g)*t;b+=(62-b)*t}}
+   const s=vn(X,Y,22,73);if(s>.6){const t=clamp((s-.6)*5,0,1);r+=(170-r)*t;g+=(134-g)*t;b+=(88-b)*t}}
   if(tp!=3){let dd=99;for(let k=1;k<=10;k++){if(PT(X,Y-k)==3){dd=k;break}}if(dd<10){const kk=.55+.45*dd/10;r*=kk;g*=kk;b*=kk}}
   return [clamp(r,0,255)|0,clamp(g,0,255)|0,clamp(b,0,255)|0]};
  const [fc]=cmCv(FW,FH),fcx=fc.getContext('2d'),im=fcx.createImageData(FW,FH),Dd=im.data;
@@ -132,8 +132,8 @@ function priestTomb(){
  /* as paredes do templo (no ov, sobre a face de rocha): blocos de arenito com o friso turquesa e ouro no alto */
  for(let y=1;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(!F[k]||F[k-W])continue;
   for(let py=y*T-16;py<y*T;py++)for(let px=x*T;px<x*T+16;px++){const fy=py-(y*T-16),g=.92+.12*hq(px,py);let c;
-   if(fy<2)c=[34,18,14];else if(fy<6){const sq=(px>>2)&1;c=(px&3)==0||fy==5?[30,20,16]:sq?[46,128,70]:[176,180,186]}
-   else{const row=(fy-6)/5|0,off=row&1?6:0,bx=(px+off)%12;c=(bx==0||(fy-6)%5==0)?[64,36,30]:[132,80,66].map(v=>v*g*(1-(fy-6)/10*.25))}P(c,px,py)}}
+   if(fy<2)c=[58,36,20];else if(fy<6){const sq=(px>>2)&1;c=(px&3)==0||fy==5?[60,40,24]:sq?[42,140,130]:[206,164,66]}
+   else{const row=(fy-6)/5|0,off=row&1?6:0,bx=(px+off)%12;c=(bx==0||(fy-6)%5==0)?[112,76,44]:[200,152,96].map(v=>v*g*(1-(fy-6)/10*.25))}P(c,px,py)}}
  /* a barreira: um muro de blocos de arenito em volta de todas as salas e corredores (no ov). O topo do muro (12 px) corre em
     volta de tudo; no lado norte fica em cima da face com o friso, no lado sul o muro mostra também a face da frente; fora dos
     muros é escuro. Cobre a borda do chão (o shader ondula a borda em uns 7 px). */
@@ -144,11 +144,11 @@ function priestTomb(){
    for(let y=FH-1;y>=0;y--)for(let x=FW-1;x>=0;x--){const i=y*FW+x;let v=A[i];if(x<FW-1)v=Math.min(v,A[i+1]+1);if(y<FH-1){v=Math.min(v,A[i+FW]+1);if(x<FW-1)v=Math.min(v,A[i+FW+1]+1.41);if(x>0)v=Math.min(v,A[i+FW-1]+1.41)}A[i]=v}};
   ch(dR);ch(dF);
   const set=(i,c)=>{Dd[i*4]=c[0];Dd[i*4+1]=c[1];Dd[i*4+2]=c[2];Dd[i*4+3]=255};
-  const cap=(x,y,edge)=>{const row=(y/6)|0,bx=(x+(row&1?6:0))%12,g=.9+.14*hq(x,y)*hq(x>>2,y>>1);let c=(bx==0||y%6==0)?[78,44,36]:[150,94,80].map(v=>v*g);if(edge)c=[34,22,14];return c};
-  const front=(x,y,k)=>{const row=(y/5)|0,bx=(x+(row&1?6:0))%12,g=.9+.12*hq(x,y);let c=(bx==0||y%5==0)?[52,28,24]:[112,66,54].map(v=>v*g*(1-k*.35));return c};
+  const cap=(x,y,edge)=>{const row=(y/6)|0,bx=(x+(row&1?6:0))%12,g=.9+.14*hq(x,y)*hq(x>>2,y>>1);let c=(bx==0||y%6==0)?[128,90,54]:[218,172,112].map(v=>v*g);if(edge)c=[34,22,14];return c};
+  const front=(x,y,k)=>{const row=(y/5)|0,bx=(x+(row&1?6:0))%12,g=.9+.12*hq(x,y);let c=(bx==0||y%5==0)?[92,62,36]:[176,128,80].map(v=>v*g*(1-k*.35));return c};
   for(let y=0;y<FH;y++)for(let x=0;x<FW;x++){const i=y*FW+x;
    if(fl(x,y)){if(dF[i]>6)continue;let up=99;for(let k=1;k<=6;k++)if(!fl(x,y-k)){up=k;break}
-    if(up<=6){set(i,[58,32,28].map(v=>v*(.8+.2*up/6)));continue}set(i,cap(x,y,false));continue}
+    if(up<=6){set(i,[96,64,38].map(v=>v*(.8+.2*up/6)));continue}set(i,cap(x,y,false));continue}
    let dn=99;for(let k=1;k<=28;k++)if(fl(x,y+k)){dn=k;break}
    if(dn<=16)continue;                                   /* a face norte com o friso, já desenhada */
    if(dn<=28){set(i,cap(x,y,dn>=27));continue}            /* o topo do muro em cima da face norte */
@@ -162,10 +162,10 @@ function priestTomb(){
  /* tapetes de mosaico no chão (no ov, planos; anda-se por cima): losangos ouro e azul-ardósia, borda de ouro */
  const rug=(x0,y0,x1,y1)=>{for(let py=y0*T;py<(y1+1)*T;py++)for(let px=x0*T;px<(x1+1)*T;px++){if(!F[Math.floor(py/T)*W+Math.floor(px/T)])continue;
    const bx=Math.min(px-x0*T,(x1+1)*T-1-px),by=Math.min(py-y0*T,(y1+1)*T-1-py),b=Math.min(bx,by);let c;
-   if(b<2)c=[60,40,34];else if(b<4)c=[176,180,186];else if(b<5)c=[40,28,24];else{const yy=((py-y0*T)+Math.round(Math.sin((px-x0*T)*.26)*3)+120)%12;
-    c=yy<2?[176,180,186]:yy<6?[60,120,80]:yy<7?[176,180,186]:[34,58,42];if(hq(px>>1,py>>1)<.06)c=c.map(t=>t*.8)}P(c.map(t=>t*(.94+.08*hq(px,py))),px,py)}};
+   if(b<2)c=[110,76,40];else if(b<4)c=[206,164,66];else if(b<5)c=[70,52,40];else{const yy=((py-y0*T)+Math.round(Math.sin((px-x0*T)*.26)*3)+120)%12;
+    c=yy<2?[206,164,66]:yy<6?[96,110,140]:yy<7?[206,164,66]:[64,72,100];if(hq(px>>1,py>>1)<.06)c=c.map(t=>t*.8)}P(c.map(t=>t*(.94+.08*hq(px,py))),px,py)}};
  /* ===== a Escadaria: os degraus (no ov) e braseiros ===== */
- {for(let py=126*T;py<137*T;py++)for(let px=80*T;px<91*T;px++){const f=(py-126*T)%12;P((f<2?[150,104,90]:f<9?[118,74,62]:[64,38,32]).map(t=>t*(.94+.08*hq(px,py))),px,py)}
+ {for(let py=126*T;py<137*T;py++)for(let px=80*T;px<91*T;px++){const f=(py-126*T)%12;P((f<2?[226,186,124]:f<9?[190,146,92]:[120,84,52]).map(t=>t*(.94+.08*hq(px,py))),px,py)}
   braz(76,122);braz(94,122)}
  const wallN=(x,y)=>!F[(y-2)*W+x]&&!F[(y-2)*W+x-1]&&!F[(y-2)*W+x+1],wallS=(x,y)=>!F[(y+1)*W+x]&&!F[(y+1)*W+x-1]&&!F[(y+1)*W+x+1];
  const wallW=(x,y)=>!F[y*W+x-1]&&!F[(y-1)*W+x-1]&&!F[(y+1)*W+x-1],wallE=(x,y)=>!F[y*W+x+1]&&!F[(y-1)*W+x+1]&&!F[(y+1)*W+x+1];
@@ -216,21 +216,21 @@ function priestTomb(){
  fx.glint=[];fx.mist=[];fx.crystal=[];
  const water=(x0,y0,x1,y1,bridge)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(bridge&&x>=bridge[0]&&x<=bridge[1])continue;if(F[y*W+x])S[y*W+x]=1}
   for(let py=y0*T-2;py<(y1+1)*T+2;py++)for(let px=x0*T-2;px<(x1+1)*T+2;px++){const tx=Math.floor(px/T);if(bridge&&tx>=bridge[0]&&tx<=bridge[1])continue;
-   const e=Math.min(px-(x0*T-2),(x1+1)*T+1-px,py-(y0*T-2),(y1+1)*T+1-py);let c;if(e<2)c=[40,22,18];else if(e<4)c=[150,104,90];else{const w=Math.sin(px*.2+py*.6+vn(px,py,30,471)*6);c=[18+10*(e<8),48+14*(e<8),40+14*(e<8)];if(w>.93)c=[90,150,120]}
+   const e=Math.min(px-(x0*T-2),(x1+1)*T+1-px,py-(y0*T-2),(y1+1)*T+1-py);let c;if(e<2)c=[70,48,30];else if(e<4)c=[206,164,66];else{const w=Math.sin(px*.2+py*.6+vn(px,py,30,471)*6);c=[18+10*(e<8),48+14*(e<8),40+14*(e<8)];if(w>.93)c=[90,150,120]}
    P(c,px,py)}
   for(let k=0;k<Math.max(3,((x1-x0)*(y1-y0))/6|0);k++)fx.glint.push([(x0+.5+hq(k,x0+472)*(x1-x0))*T,(y0+.3+hq(y0,k+473)*(y1-y0+.4))*T,hq(k,474)*6.28])};
  water(60,44,110,46,[82,88]);
  /* a ponte de granito sobre o canal, com mureta */
- for(let py=44*T-4;py<47*T+4;py++)for(let px=82*T-3;px<89*T+3;px++){const m=px<82*T||px>=89*T;P(m?[64,38,32]:[132,84,70].map(t=>t*(.92+.12*hq(px,py))*(((py+2)%10)==0?.75:1)),px,py)}
+ for(let py=44*T-4;py<47*T+4;py++)for(let px=82*T-3;px<89*T+3;px++){const m=px<82*T||px>=89*T;P(m?[120,84,52]:[200,156,100].map(t=>t*(.92+.12*hq(px,py))*(((py+2)%10)==0?.75:1)),px,py)}
  for(const k of[0,3,4,7]){const [x0,y0,x1,y1]=ROOMS[k],L=k<4;water(L?x0+2:x1-6,k%4==0?y0+3:y1-4,L?x0+6:x1-2,k%4==0?y0+5:y1-2,null)}
  /* névoa verde saindo do chão em volta do altar e nos corredores */
  for(let k=0;k<10;k++)fx.mist.push([(70+hq(k,481)*30)*T,(12+hq(k,482)*14)*T,hq(k,483)*6.28]);
  for(const [x,y] of[[52,20],[118,20],[52,52],[118,52],[64,84],[106,84],[54,116],[116,116],[85,74],[26,36],[144,36],[26,68],[144,68],[26,100],[144,100]])fx.mist.push([x*T+8,y*T+8,hq(x,y)*6.28]);
  /* nichos nas paredes: buracos em arco na face dos muros, com um jarro e uma vela verde dentro */
  for(let y=1;y<H;y++)for(let x=2;x<W-2;x++){const k=y*W+x;if(!F[k]||F[k-W]||F[k-W-1]||F[k-W+1]||hq(x*7,y*3)>.22||S[k])continue;
-  const nx=x*T+4,ny=y*T-14;for(let py=ny;py<ny+11;py++)for(let px=nx;px<nx+8;px++){const top=py-ny<3&&Math.abs(px-nx-3.5)>3-(py-ny);if(top)continue;P(py==ny+10?[90,56,46]:[22,12,10],px,py)}
+  const nx=x*T+4,ny=y*T-14;for(let py=ny;py<ny+11;py++)for(let px=nx;px<nx+8;px++){const top=py-ny<3&&Math.abs(px-nx-3.5)>3-(py-ny);if(top)continue;P(py==ny+10?[206,164,66]:[40,26,16],px,py)}
   if(hq(x,y)<.5){P([120,60,40],nx+2,ny+6);P([120,60,40],nx+3,ny+6);P([150,80,50],nx+2,ny+7);P([150,80,50],nx+3,ny+7);P([150,80,50],nx+4,ny+7);P([120,60,40],nx+3,ny+8)}
-  P([200,200,190],nx+5,ny+8);P([200,200,190],nx+5,ny+9);P([110,255,150],nx+5,ny+7);fx.crystal.push([nx+5,ny+7,hq(x,y)*6.28])}
+  P([200,200,190],nx+5,ny+8);P([200,200,190],nx+5,ny+9);P([255,210,110],nx+5,ny+7);fx.crystal.push([nx+5,ny+7,hq(x,y)*6.28])}
  /* hieróglifos na face de todos os muros (na faixa de blocos, embaixo do friso) */
  for(let y=1;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(!F[k]||F[k-W]||hq(x,y*5)>.75)continue;
   for(let q=0;q<3;q++){const px=x*T+2+q*5,py=y*T-9+(hq(q,x)*2|0),t=hq(x*3+q,y);og.fillStyle='rgba(80,50,26,.7)';
