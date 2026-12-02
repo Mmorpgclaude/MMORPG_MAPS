@@ -209,7 +209,7 @@ function pyramidPlateau(){
  {const h=ZA[7];for(const a of[-2.5,-1.6,-.7]){const x=Math.round(h[0]+Math.cos(a)*h[2]*.95),y0=Math.round(h[1]+Math.sin(a)*h[3]*.95);
    let y=y0;while(y<h[1]&&!F[(y)*W+x])y++;if(y>=h[1])continue;big('tp_tomb',x,y+1,-2,2,2);
    /* a tumba do leste (44, 56) é a entrada da Tumba do Sacerdote (tb): o vão escuro (x 43-45, linha 56) é a porta */
-   if(a==-.7){for(let i=-1;i<=1;i++)S[(y+1)*W+x+i]=0;doors.push({m:'tb',cells:[x-1,y+1,x,y+1,x+1,y+1],x:60*16+8,y:78*16});dark.push([x*T+8,(y+1)*T-20,50,.6])}}}
+   if(a==-.7){for(let i=-1;i<=1;i++)S[(y+1)*W+x+i]=0;doors.push({m:'tb',cells:[x-1,y+1,x,y+1,x+1,y+1],x:85*16+8,y:134*16});dark.push([x*T+8,(y+1)*T-20,50,.6])}}}
  /* ===== Campo dos Obeliscos (caça): obeliscos tombados e de pé na beirada ===== */
  {const h=ZA[8];for(const [a,n] of[[-2.4,'tp_obelisk_fallen'],[-1.2,'tp_obelisk'],[-.2,'tp_obelisk_fallen'],[2.6,'tp_obelisk'],[1.6,'tp_obelisk_fallen']]){
    const x=Math.round(h[0]+Math.cos(a)*h[2]*.85),y=Math.round(h[1]+Math.sin(a)*h[3]*.85);aNear(n,x,y,{road:0,m:0,fit:n=='tp_obelisk'?0:1,bw:n=='tp_obelisk'?0:2})}}

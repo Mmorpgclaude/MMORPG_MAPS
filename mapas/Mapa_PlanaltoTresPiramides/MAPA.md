@@ -35,7 +35,7 @@ estrada que já subia para o norte, com uma placa "Planalto das Três Pirâmides
 | 6 | Templo do Sol | (124, 64) | o **altar com o disco de ouro**, uma **escadinha de lajes** subindo até ele e colunas (inteiras e quebradas) em semicírculo atrás |
 | 7 | Acampamento dos Arqueólogos | (50, 92) | tenda com mesa de mapas, **dois guindastes** levantando blocos, **pilhas de blocos** esperando, fogueira e jarros; dele sai o **rastro de um trenó** (dois sulcos na areia, no `ov`) que vai, pelo chão livre, até a Pirâmide Desabada |
 | 8 | Posto dos Guardas | (75, 108) | na entrada: tenda, fogueira, estandartes e a placa "Cidade dos Mercadores" |
-| 9 | Pátio das Tumbas | (32, 62), **caça** | **entradas de tumbas** escavadas nas paredes de areia em volta; a **tumba do leste** (44, 56) é a porta para a **Tumba do Sacerdote** (`tb`): o vão (x 43-45, linha 55), campo `doors`, chegando lá em (60, 78); as outras duas ainda sem porta (futuras masmorras); o meio livre |
+| 9 | Pátio das Tumbas | (32, 62), **caça** | **entradas de tumbas** escavadas nas paredes de areia em volta; a **tumba do leste** (44, 56) é a porta para a **Tumba do Sacerdote** (`tb`): o vão (x 43-45, linha 55), campo `doors`, chegando lá em (85, 134); as outras duas ainda sem porta (futuras masmorras); o meio livre |
 | 10 | Campo dos Obeliscos | (22, 96), **caça** | obeliscos tombados e de pé na beirada |
 | 11 | Mar de Dunas | (106, 100), **caça** | aberto, mato seco rolando, árvores mortas e redemoinhos na beirada |
 | 12 | Oásis Seco | (136, 88), **caça** | a lagoa que secou, **ocupando o oásis inteiro** (lama rachada com a borda mais clara, no `ov`; anda-se por cima), o **barco encalhado** e **palmeiras mortas** |
