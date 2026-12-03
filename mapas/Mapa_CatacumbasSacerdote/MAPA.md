@@ -64,3 +64,10 @@ da folha do Planalto (`tp_brazier`, `tp_column`, `tp_column_broken`, `tp_obelisk
 - Guardiões: degrau, estandartes + 2 lanternas · Escribas: nichos com baús e jarros + lanterna
 - Colunas: lanterna · Sarcófagos: única com fileira de sarcófagos no alto, incensos
 - Nada é colocado a até 3 tiles das passagens.
+
+## Identidade das Catacumbas (diferente da Tumba e da Pirâmide)
+- Nichos selados nas paredes: parte dos lóculos fechada com placa de reboco, lacre vermelho e hieróglifos azuis.
+- Mesas de embalsamar (`cb_embalm`, feita a partir da tb_table por `visualizador_ferramentas/arte_gerada/cb_mesa_embalsamar.py`):
+  duas, simétricas, nos cantos de baixo da Cripta do Sacerdote Eterno.
+- Altar dos quatro vasos canópicos no alto da Cripta das Colunas, entre dois lampiões.
+- Areia caindo de rachaduras do teto em 12 pontos (corredores e criptas), com luz pela rachadura e um monte de areia no chão.

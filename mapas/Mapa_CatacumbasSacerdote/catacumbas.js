@@ -181,7 +181,7 @@ function priestCatacombs(){
     com uma vela ou um jarro em algumas (no ov, sobre a rocha, de lado de quem anda) ===== */
  for(let ty=0;ty<H;ty++)for(let tx=0;tx<W;tx++){if(F[ty*W+tx])continue;let near=false;for(const d of[1,2])for(const s2 of[-1,1]){const n=ty*W+tx+s2*d;if(tx+s2*d>=0&&tx+s2*d<W&&F[n])near=true}
   if(!near)continue;for(let py=ty*T;py<ty*T+16;py++)for(let px=tx*T;px<tx*T+16;px++){const row=Math.floor(py/9),slot=Math.floor((px+(row&1)*7)/14),u=(px+(row&1)*7)%14,v=py%9;
-   let c=[150,110,72].map(t=>t*(.85+.15*hq(px>>1,py>>1)));if(u<1||v<1)c=[86,60,40];else if(u>1&&u<13&&v>1&&v<8){const k=hq(slot,row);c=k<.6?[24,16,10]:[176,150,110].map(t=>t*(.85+.15*hq(px,py)))}
+   let c=[150,110,72].map(t=>t*(.85+.15*hq(px>>1,py>>1)));if(u<1||v<1)c=[86,60,40];else if(u>1&&u<13&&v>1&&v<8){const k=hq(slot,row);c=k<.6?[24,16,10]:[176,150,110].map(t=>t*(.85+.15*hq(px,py)));if(k>=.6&&k<.8){const uu=u-7,vv=v-4;if(Math.abs(uu)<=1&&Math.abs(vv)<=1)c=[150,58,38];else if((u==3||u==11)&&v>2&&v<7&&(v+slot)%2)c=[60,80,130];else if(v==2||v==6)c=[150,124,86]}}
    P(c,px,py)}
   for(let q=0;q<2;q++){const row=Math.floor((ty*T+3+q*9)/9),slot=Math.floor((tx*T+8+(row&1)*7)/14);if(hq(slot,row)<.6&&hq(slot*3,row*7)<.25){const px=slot*14-(row&1)*7+7,py=row*9+5;
     P([200,200,190],px,py);P([200,200,190],px,py+1);P([255,210,110],px,py-1);fx.crystal.push([px,py-1,hq(px,py)*6.28])}}}
@@ -202,7 +202,10 @@ function priestCatacombs(){
   else if(k==6){for(const x of[x0+14,x1-14])if(free(x,y0+5))aPut('banner',x,y0+5,{bw:0,res:0,flip:x>cx});lit(x0+4,y0+6,'ci_lantern',110);lit(x1-4,y0+6,'ci_lantern',110)}   /* Guardiões: estandartes e lampião */
   else if(k==7){for(const x of[85,110])for(const q of[0,2])if(free(x+q,104))aPut(q?'jar':'ci_chest',x+q,104,{bw:0,res:0});lit(x1-4,y0+3,'ci_lantern',100)}   /* Escribas: baús e jarros nos nichos */
   else if(k==0){for(let x=x0+9;x<=x1-3;x+=4)lit(x,y0+2,'tb_incense',70)}                                                      /* Velas: incensários no alto também */
-  else if(k==8){lit(cx,y0+3,'ci_lantern',100)}else if(k==9){lit(cx,y0+6,'tb_incense',90)}
+  else if(k==8){for(let py=(y0+1)*T;py<(y0+4)*T+6;py++)for(let px=(cx-4)*T;px<(cx+5)*T;px++){const u=px%24,v=py%16,e=Math.min(px-(cx-4)*T,(cx+5)*T-1-px);let c=(u==0||v==0)?[120,84,52]:[214,170,110];
+    if(e<3)c=[206,164,66];if(py>=(y0+4)*T)c=py<(y0+4)*T+2?[226,186,124]:py<(y0+4)*T+5?[160,118,74]:[70,48,30];if(e<1)c=[70,48,30];P(c.map(t=>t*(.94+.08*hq(px,py))),px,py)}
+   for(const [dx,n] of[[-3,'tb_canopic1'],[-1,'tb_canopic2'],[1,'tb_canopic2'],[3,'tb_canopic1']])aPut(n,cx+dx,y0+3,{bw:0,res:0,flip:dx>0});
+   for(let x=cx-4;x<=cx+4;x++)S[(y0+3)*W+x]=1;dark.push([cx*T+8,(y0+2)*T,90,.85]);lit(x0+5,y0+3,'ci_lantern',100);lit(x1-5,y0+3,'ci_lantern',100)}else if(k==9){lit(cx,y0+6,'tb_incense',90)}
   if(k==3||k==4)braz(x0+3,cy),braz(x1-3,cy);fx.beam.push([cx*T+8,(cy-1)*T]);dark.push([cx*T+8,cy*T,70,.4]);
   if(k==0){for(let q=0;q<10;q++){const x=x0+2+q*3,y=y1-1;if(free(x,y)&&q%2==0){aPut('tb_incense',x,y,{bw:0,res:0});const e=last(),px=e.x+(e.sw>>1),py=e.y-e.sh+6;fx.fire.push([px,py]);dark.push([px,py,70,.9])}}}
   else if(k==1){for(let x=x0+2;x<=x1-2;x+=2){const y=y1-1;if(free(x,y))aPut(hq(x,y)<.35?'tb_canopic1':hq(x,y)<.6?'tb_canopic2':'jar',x,y,{bw:0,res:0})}}
@@ -230,7 +233,13 @@ function priestCatacombs(){
   for(const [x,f] of[[47,false],[73,true]])if(free(x,y0+5))aPut('tb_sarc_open',x,y0+5,{bw:2,br:2,res:1,flip:f});
   for(const dx of[-5,5])if(free(60+dx,y0+6)){aPut('tb_incense',60+dx,y0+6,{bw:0,res:0});const e=last(),px=e.x+(e.sw>>1),py=e.y-e.sh+6;fx.fire.push([px,py]);dark.push([px,py,90,1])}
   for(const dx of[-7,7])if(free(60+dx,y0+3))aPut('tb_canopic2',60+dx,y0+3,{bw:0,res:0});
+  for(const [x,f] of[[47,false],[73,true]])if(free(x,y1-2)){aPut('cb_embalm',x,y1-2,{bw:3,br:2,res:0,flip:f});dark.push([x*T+8,(y1-3)*T,80,.7])}
   for(let k=0;k<12;k++)fx.mist.push([(44+hq(k,581)*32)*T,(y0+4+hq(k,582)*12)*T,hq(k,583)*6.28])}
+ {const pile=(px,py)=>{for(let j=-8;j<=5;j++)for(let i=-17;i<=17;i++){const d=(i*i)/289+(j*j)/(j<0?64:25);if(d>1||hq(px+i,py+j)>1.25-d)continue;
+    const lit=(-i*.5-j*1.6)/14;let c=d>.8?[120,86,52]:lit>.25?[240,206,146]:lit>-.1?[222,184,122]:[188,146,92];if(j>=3&&d>.55)c=[108,76,46];
+    P(c.map(t=>t*(.94+.08*hq(px+i*3,py+j))),px+i,py+j)}
+   for(let q=0;q<14;q++){const i=(hq(q,px)*44-22)|0,j=(hq(py,q)*14-5)|0;P([214,176,116],px+i,py+j)}};
+  for(const [x,y] of[[59,36],[61,66],[59,101],[61,126],[46,31],[74,87],[30,52],[86,114],[8,54],[84,25],[46,117],[74,33]])if(F[y*W+x]){const px=x*T+8,py=y*T;fx.sand.push([px,py-30,hq(x,y)*6.28]);pile(px,py+6);dark.push([px,py,56,.75])}}
  /* névoa nos corredores, teias nos cantos das criptas, poeira no ar */
  for(const y of[30,50,80,98,112,124])fx.mist.push([60*T+8,y*T,hq(y,1)*6.28]);
  for(const [x0,y0,x1,y1] of SALAS)for(const [cxp,cyp,sx,sy] of[[x0*T,y0*T,1,1],[(x1+1)*T,y0*T,-1,1],[x0*T,(y1+1)*T,1,-1],[(x1+1)*T,(y1+1)*T,-1,-1]]){const R=22+hq(cxp,cyp)*10;
