@@ -57,3 +57,10 @@ Catacumbas são mais escuras (`escuro` 0,85 no visualizador), iluminadas pelas v
 Peças da folha do sarcófago da Tumba (`tb_sarc`, `tb_sarc_open`, `tb_sarc_up`, `tb_canopic1/2`, `tb_table`, `tb_incense`),
 da folha do Planalto (`tp_brazier`, `tp_column`, `tp_column_broken`, `tp_obelisk`, `tp_block1/2/3`), tochas das Cisternas
 (`ci_torch1/2`) e `jar` do kit (`firepit` vem do molde).
+
+## Formatos e itens únicos de cada cripta
+- Velas: sala estreita, incensos no alto · Vasos: formato em L, colunas quebradas + lanterna
+- Oferendas: octógono, mesa de oferendas + incensos · Selos: cruz, altar + feixe de luz
+- Guardiões: degrau, estandartes + 2 lanternas · Escribas: nichos com baús e jarros + lanterna
+- Colunas: lanterna · Sarcófagos: única com fileira de sarcófagos no alto, incensos
+- Nada é colocado a até 3 tiles das passagens.

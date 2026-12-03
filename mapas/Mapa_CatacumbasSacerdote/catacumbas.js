@@ -45,6 +45,14 @@ function priestCatacombs(){
  /* as duas criptas do alto, dos lados da Cripta do Sacerdote Eterno, ligadas a ela e às criptas de baixo */
  RM(5,2,37,15,13,2);RM(83,2,115,15,14,2);RM(37,8,42,10,-1,2);RM(78,8,83,10,-1,2);
  RM(12,132,32,142,10,2);RM(22,127,23,132,-1,2);   /* a Câmara Secreta, atrás da Cripta dos Guardiões, por uma fenda estreita */
+ /* cada cripta com um formato (pedido do Ricardo: não todas retângulos iguais); as passagens ficam abertas */
+ const ROCK=(x0,y0,x1,y1)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)TY[y*W+x]=3};
+ ROCK(5,78,10,99);                                                          /* Cripta das Velas: mais estreita, uma galeria */
+ ROCK(5,64,16,71);                                                          /* Cripta dos Vasos: em L */
+ for(let d=0;d<7;d++){ROCK(81,78+d,87-d,78+d);ROCK(109+d,78+d,115,78+d);ROCK(81,99-d,87-d,99-d);ROCK(109+d,99-d,115,99-d)}   /* Oferendas: octógono */
+ ROCK(81,50,89,55);ROCK(107,50,115,55);ROCK(81,66,89,71);ROCK(107,66,115,71);  /* Cripta dos Selos: em cruz */
+ ROCK(5,106,15,109);ROCK(29,106,39,109);                                    /* Cripta dos Guardiões: degrau no alto, dos lados */
+ for(const x of[84,109])for(let y=103;y<=105;y++)for(let q=0;q<4;q++)TY[y*W+x+q]=2;   /* Cripta dos Escribas: nichos (estantes) na parede de cima */
  for(let x=0;x<W;x++)if(x<56||x>63)TY[(H-1)*W+x]=3;
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(TY[i]!=2||Z[i]<3)continue;let dw=9;for(let d=1;d<9;d++){if(TY[i-d]==3||TY[i+d]==3||TY[i-d*W]==3||TY[i+d*W]==3){dw=d;break}}
   if(vn(x*16,y*16,40,546)+(dw<2?.2:0)>.9)TY[i]=1}
@@ -186,6 +194,15 @@ function priestCatacombs(){
  /* ===== as seis criptas de caça: o meio livre; sarcófagos de pé na parede de cima, um braseiro, e um tema cada ===== */
  ROOMS.forEach((r,k)=>{const [x0,y0,x1,y1]=r,cx=(x0+x1)>>1,cy=(y0+y1)>>1;
   if(k==9)for(let x=x0+3;x<=x1-3;x+=5)if(free(x,y0+1))aPut('tb_sarc_up',x,y0+1,{bw:0,res:0,flip:x>cx});
+  const lit=(x,y,n,rad)=>{if(!free(x,y))return;aPut(n,x,y,{bw:0,res:0});const e=last(),px=e.x+(e.sw>>1),py=e.y-e.sh+(n=='ci_lantern'?12:6);fx.fire.push([px,py]);dark.push([px,py,rad,1])};
+  /* no alto de cada cripta, uma coisa só dela */
+  if(k==1){for(const x of[x0+8,x1-8])col(x,y0+2,'tp_column_broken');lit(x0+4,y0+3,'ci_lantern',100)}                       /* Vasos: lampião entre colunas quebradas */
+  else if(k==3){if(free(cx,y0+2))aPut('tb_table',cx,y0+2,{bw:2,res:0});lit(cx-6,y0+3,'tb_incense',90);lit(cx+6,y0+3,'tb_incense',90)}   /* Oferendas: o altar das oferendas */
+  else if(k==4){if(free(cx,y0+3))aPut('tp_altar',cx,y0+3,{bw:2,br:2,res:0});fx.beam.push([cx*T+8,(y0+2)*T])}                   /* Selos: o altar do selo no braço de cima da cruz */
+  else if(k==6){for(const x of[x0+14,x1-14])if(free(x,y0+5))aPut('banner',x,y0+5,{bw:0,res:0,flip:x>cx});lit(x0+4,y0+6,'ci_lantern',110);lit(x1-4,y0+6,'ci_lantern',110)}   /* Guardiões: estandartes e lampião */
+  else if(k==7){for(const x of[85,110])for(const q of[0,2])if(free(x+q,104))aPut(q?'jar':'ci_chest',x+q,104,{bw:0,res:0});lit(x1-4,y0+3,'ci_lantern',100)}   /* Escribas: baús e jarros nos nichos */
+  else if(k==0){for(let x=x0+9;x<=x1-3;x+=4)lit(x,y0+2,'tb_incense',70)}                                                      /* Velas: incensários no alto também */
+  else if(k==8){lit(cx,y0+3,'ci_lantern',100)}else if(k==9){lit(cx,y0+6,'tb_incense',90)}
   if(k==3||k==4)braz(x0+3,cy),braz(x1-3,cy);fx.beam.push([cx*T+8,(cy-1)*T]);dark.push([cx*T+8,cy*T,70,.4]);
   if(k==0){for(let q=0;q<10;q++){const x=x0+2+q*3,y=y1-1;if(free(x,y)&&q%2==0){aPut('tb_incense',x,y,{bw:0,res:0});const e=last(),px=e.x+(e.sw>>1),py=e.y-e.sh+6;fx.fire.push([px,py]);dark.push([px,py,70,.9])}}}
   else if(k==1){for(let x=x0+2;x<=x1-2;x+=2){const y=y1-1;if(free(x,y))aPut(hq(x,y)<.35?'tb_canopic1':hq(x,y)<.6?'tb_canopic2':'jar',x,y,{bw:0,res:0})}}
